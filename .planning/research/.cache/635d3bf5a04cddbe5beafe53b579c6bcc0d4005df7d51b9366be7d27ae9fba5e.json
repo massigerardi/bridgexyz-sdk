@@ -1,0 +1,1 @@
+{"content":"Bridge.xyz publishes no rate-limit numbers; searches only surface bridgeapi.io (a different company). Treat 429 + Retry-After as possible but undocumented; SDK should surface Retry-After on APIError and not retry.","source":"web","provider":"websearch","confidence":"LOW","fetched_at":"2026-12-01T13:14:41.400Z","ttl":86400000,"kind":"web"}
