@@ -7,6 +7,9 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"time"
+
+	"github.com/massigerardi/bridge-sdk/shared"
 )
 
 // Request describes one API call. Path is already escaped, starts with "/"
@@ -18,7 +21,9 @@ type Request struct {
 }
 
 // Send executes request once and decodes a non-empty 2xx JSON body into out
-// when out is non-nil. A status of 300 or more is an error.
+// when out is non-nil. A status of 300 or more returns *shared.APIError
+// (CD-15). A 2xx or 5xx body that cannot be read, or a 2xx body that cannot be
+// decoded, returns *shared.UnreadableResponseError.
 func (c *Client) Send(ctx context.Context, request Request, out any) error {
 	target := c.baseURL() + request.Path
 	if len(request.Query) > 0 {
@@ -41,17 +46,28 @@ func (c *Client) Send(ctx context.Context, request Request, out any) error {
 
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
-		return fmt.Errorf("bridge: read %s %s response: %w", request.Method, request.Path, err)
+		readErr := fmt.Errorf("bridge: read %s %s response: %w", request.Method, request.Path, err)
+		if statusMayBeProcessed(response.StatusCode) {
+			return &shared.UnreadableResponseError{StatusCode: response.StatusCode, Err: readErr}
+		}
+		return readErr
 	}
 	if response.StatusCode >= 300 {
-		return fmt.Errorf("bridge: %s %s: HTTP %d", request.Method, request.Path, response.StatusCode)
+		return newAPIError(request.Method, request.Path, response.StatusCode, response.Header, body, time.Now())
 	}
 	if out != nil && len(body) > 0 {
 		if err := json.Unmarshal(body, out); err != nil {
-			return fmt.Errorf("bridge: decode %s %s response: %w", request.Method, request.Path, err)
+			decodeErr := fmt.Errorf("bridge: decode %s %s response: %w", request.Method, request.Path, err)
+			return &shared.UnreadableResponseError{StatusCode: response.StatusCode, Err: decodeErr}
 		}
 	}
 	return nil
+}
+
+// statusMayBeProcessed reports whether a response with status may come from a
+// request Bridge processed: a 2xx or a 5xx.
+func statusMayBeProcessed(status int) bool {
+	return (status >= 200 && status < 300) || (status >= 500 && status < 600)
 }
 
 // Get sends a GET request with query and decodes the response into out.
