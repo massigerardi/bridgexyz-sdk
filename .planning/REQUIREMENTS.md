@@ -27,7 +27,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Foundations
 
 - [x] **FND-01**: The module `github.com/massigerardi/bridge-sdk` declares `go 1.26` and depends on `github.com/shopspring/decimal` v1.6.0 as its only runtime dependency. Build, vet and offline tests pass on Go 1.26 and 1.27. `.golangci.yml` (v2.15) bans `http.DefaultClient` and the decimal package's global settings.
-- [ ] **FND-02**: Factory agents can read a tracked `AGENTS.md` with the package layout (one package per Bridge docs group, plus `shared`, `internal/*`, `webhook`), the naming grammar, the import direction (`root → services → internal → shared`, `webhook → shared` only), the fixture rules and the sandbox test rules.
+- [x] **FND-02**: Factory agents can read a tracked `AGENTS.md` with the package layout (one package per Bridge docs group, plus `shared`, `internal/*`, `webhook`), the naming grammar, the import direction (`root → services → internal → shared`, `webhook → shared` only), the fixture rules and the sandbox test rules.
 - [ ] **FND-03**: Developer creates a client with `bridge.New(apiKey, opts...) (*Client, error)`. `WithSandbox()` targets `https://api.sandbox.bridge.xyz/v0`, and the live host is the default. There is no base-URL option anywhere, even internally. `New` refuses, before any network call, a blank key, an `sk-test` key on the live host, or a non-`sk-test` key on the sandbox host. `WithHTTPClient` copies the caller's client. The default client has a timeout. The SDK sends `Api-Key` and a versioned `User-Agent`, never follows redirects (so `Api-Key` cannot leak to another host), and caps response bodies at 10 MiB.
 - [ ] **FND-04**: Developer gets `*shared.APIError{StatusCode, Code, Message, Source, RequestID, RetryAfter, RawBody, Method, Path}` for HTTP ≥ 400. It decodes all of Bridge's error envelope shapes (including `source.key` as an object or a string). `Error()` includes the method, path, status, code and request id, and **never** Bridge's message or the body. Developer also gets `*shared.ValidationError` for local validation failures and `*shared.UnreadableResponseError` when a 2xx/5xx body cannot be read (the write may have landed). Predicates `IsNotFound`, `IsUnauthorized`, `IsConflict`, `IsRateLimited`, `IsValidation` and `IsIdempotencyConflict` (Bridge's `Bad Idempotency Key` 422) work on wrapped errors.
 - [ ] **FND-05**: Developer works with SDK-owned value types in `shared`. `Amount` wraps `decimal.Decimal`, always encodes as a JSON string that keeps the caller's scale, decodes strings and numbers, and is unaffected by the decimal package's global settings. `Timestamp` decodes RFC 3339 and Unix-millisecond values. `Date` handles `yyyy-mm-dd`. `Nullable[T]` can send an explicit `null` for fields documented as clearable. Optional request amounts use `*Amount`.
@@ -231,7 +231,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SPEC-02 | Phase 1 | Pending |
 | SPEC-03 | Phase 1 | Pending |
 | FND-01 | Phase 1 | Complete |
-| FND-02 | Phase 1 | Pending |
+| FND-02 | Phase 1 | Complete |
 | FND-03 | Phase 1 | Pending |
 | FND-04 | Phase 1 | Pending |
 | FND-05 | Phase 1 | Pending |
