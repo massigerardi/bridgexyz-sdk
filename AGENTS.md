@@ -198,8 +198,8 @@ server := fakeserver.New(t, map[string]fakeserver.Route{"GET /exchange_rates": {
 client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
 ```
 
-- Route keys are the method, one space and the escaped path without the `/v0`
-  prefix and without the query.
+- Route keys are the method, one space and the escaped path
+  without the `/v0` prefix and without the query.
 - The fake server's RoundTripper asserts https, host `api.sandbox.bridge.xyz`
   and the `/v0/` prefix, and never reaches the network.
 - Its rules are independent of the transport: `Api-Key` equals
