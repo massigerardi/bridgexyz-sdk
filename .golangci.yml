@@ -1,0 +1,61 @@
+version: "2"
+run:
+  timeout: 5m
+linters:
+  default: standard            # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - noctx
+    - errorlint
+    - errname
+    - gosec
+    - musttag
+    - usestdlibvars
+    - modernize
+    - godoclint
+    - revive
+    - misspell
+    - unconvert
+    - unparam
+    - nolintlint
+    - perfsprint
+    - exhaustive               # IsTerminal() switches over status enums
+    - forbidigo                # bans below
+  settings:
+    govet:
+      enable-all: true
+      disable: [fieldalignment, shadow]
+    errcheck:
+      check-type-assertions: true
+    godoclint:
+      default: basic
+      enable: [require-doc]
+    modernize:
+      disable: [omitzero]      # would silently drop zero Amounts
+    exhaustive:
+      default-signifies-exhaustive: true   # open-set enums keep a default branch
+    forbidigo:
+      forbid:
+        - pattern: ^http\.DefaultClient$
+        - pattern: ^decimal\.(DivisionPrecision|PowPrecisionNegativeExponent|MarshalJSONWithoutQuotes|TrimTrailingZeros|UseScientificNotation|ExpMaxIterations|MaxDecodeExponent)$
+          msg: decimal package settings are process-wide; shared.Amount must not depend on them
+        - pattern: ^url\.JoinPath$
+          msg: paths are built from request.PathSegment; the net/url path-join helper cleans dot segments (FND-07)
+        - pattern: \.JoinPath$
+          msg: paths are built from request.PathSegment; the net/url path-join helper cleans dot segments (FND-07)
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+  exclusions:
+    presets: [std-error-handling, common-false-positives]   # not "comments": it hides missing godoc
+    rules:
+      - path: _test\.go
+        linters: [gosec, noctx, bodyclose, godoclint, unparam]
+      - path: ^examples/
+        linters: [godoclint]
+formatters:
+  enable: [gofmt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [github.com/massigerardi/bridge-sdk]
