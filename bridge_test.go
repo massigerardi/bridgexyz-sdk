@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"errors"
 	"io"
 	"net/http"
 	"strings"
@@ -78,5 +79,39 @@ func TestExchangeRatesGet_EndToEnd(t *testing.T) {
 	}
 	if !rate.SellRate.Equal(decimal.RequireFromString("19.900249")) {
 		t.Errorf("SellRate = %s, want 19.900249", rate.SellRate)
+	}
+}
+
+func TestExchangeRatesGet_NotFound(t *testing.T) {
+	const message = "Exchange rate not found"
+	double := roundTripFunc(func(request *http.Request) (*http.Response, error) {
+		return &http.Response{
+			StatusCode: http.StatusNotFound,
+			Header:     http.Header{"Content-Type": {"application/json"}, "X-Request-Id": {"req_404"}},
+			Body:       io.NopCloser(strings.NewReader(`{"code":"not_found","message":"` + message + `"}`)),
+			Request:    request,
+		}, nil
+	})
+
+	client, err := New("sk-test-tracer", WithSandbox(), WithHTTPClient(&http.Client{Transport: double}))
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	_, err = client.ExchangeRates.Get(t.Context(), shared.CurrencyUSD, shared.CurrencyMXN)
+	if !shared.IsNotFound(err) {
+		t.Fatalf("IsNotFound(%v) = false, want true", err)
+	}
+	apiErr, ok := errors.AsType[*shared.APIError](err)
+	if !ok {
+		t.Fatalf("error %v is not *shared.APIError", err)
+	}
+	if apiErr.StatusCode != http.StatusNotFound || apiErr.Code != "not_found" || apiErr.RequestID != "req_404" {
+		t.Errorf("APIError = %#v, want 404 not_found req_404", apiErr)
+	}
+	if apiErr.Method != http.MethodGet || apiErr.Path != "/exchange_rates" {
+		t.Errorf("request = %s %s, want GET /exchange_rates", apiErr.Method, apiErr.Path)
+	}
+	if strings.Contains(err.Error(), message) {
+		t.Errorf("Error() = %q contains Bridge's message", err.Error())
 	}
 }
