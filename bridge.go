@@ -2,43 +2,30 @@ package bridge
 
 import (
 	"net/http"
-	"time"
 
 	"github.com/massigerardi/bridge-sdk/exchangerates"
 	"github.com/massigerardi/bridge-sdk/internal/transport"
 )
 
-// defaultTimeout bounds every request when the caller supplies no HTTP client.
-const defaultTimeout = 30 * time.Second
+// Version is the SDK version sent in the User-Agent header as
+// bridge-sdk-go/<Version>. It is defined in internal/transport (CD-30).
+const Version = transport.Version
 
-// config collects the settings the options apply.
-type config struct {
-	sandbox    bool
-	httpClient *http.Client
-}
-
-// Option configures a Client built by New.
-type Option func(*config)
-
-// WithSandbox sends every request to the Bridge sandbox instead of the live API.
-func WithSandbox() Option {
-	return func(cfg *config) { cfg.sandbox = true }
-}
-
-// WithHTTPClient sends requests through a copy of httpClient instead of a
-// default client with a 30 second timeout. A nil httpClient makes New fail.
-func WithHTTPClient(httpClient *http.Client) Option {
-	return func(cfg *config) { cfg.httpClient = httpClient }
-}
-
-// Client is the entry point for all Bridge API operations.
+// Client is the entry point for all Bridge API operations. It is safe for
+// concurrent use.
 type Client struct {
 	http          *transport.Client
 	ExchangeRates *exchangerates.Service
 }
 
-// New returns a Client that authenticates with apiKey. It fails when
-// WithHTTPClient was given a nil client.
+// New returns a Client that authenticates with apiKey. Requests go to the
+// live API unless WithSandbox is given. No URL or host option exists, by
+// design.
+//
+// Before any network call, New refuses a blank apiKey
+// (shared.ErrAPIKeyRequired), an sk-test key without WithSandbox or any other
+// key with it (shared.ErrKeyHostMismatch), and a nil client given to
+// WithHTTPClient. It returns a nil Client on every error.
 func New(apiKey string, opts ...Option) (*Client, error) {
 	cfg := &config{httpClient: &http.Client{Timeout: defaultTimeout}}
 	for _, opt := range opts {
