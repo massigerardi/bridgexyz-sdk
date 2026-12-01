@@ -28,8 +28,9 @@ examples run as documented). `reviewer-ui` passes when nothing visual applies.
 - Schema map: `docs/SCHEMA-MAP.md`, with the operations table (every in-scope
   operation and its Go package and method) and the shared-types table. Its
   header documents the table grammar
-- Added by a later requirement: `docs/CONTRACT-DECISIONS.md` (spec ambiguities
-  and the behaviour chosen)
+- Contract decisions: `docs/CONTRACT-DECISIONS.md`, the log of
+  spec-versus-sandbox disagreements and the SDK behaviour chosen for each, with
+  stable `CD-n` ids
 
 ## Setup
 
