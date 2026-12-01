@@ -23,9 +23,13 @@ examples run as documented). `reviewer-ui` passes when nothing visual applies.
 
 - Plan: `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md`
 - Research: `.planning/research/`
-- Added by later requirements: the vendored Bridge OpenAPI spec under `spec/`,
-  `docs/SCHEMA-MAP.md` (every in-scope operation and its Go method) and
-  `docs/CONTRACT-DECISIONS.md` (spec ambiguities and the behaviour chosen)
+- Spec: the vendored Bridge OpenAPI spec `spec/bridge-openapi.json`, pinned by
+  fetch date and SHA-256 in `spec/README.md`
+- Schema map: `docs/SCHEMA-MAP.md`, with the operations table (every in-scope
+  operation and its Go package and method) and the shared-types table. Its
+  header documents the table grammar
+- Added by a later requirement: `docs/CONTRACT-DECISIONS.md` (spec ambiguities
+  and the behaviour chosen)
 
 ## Setup
 
