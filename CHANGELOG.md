@@ -10,3 +10,4 @@ All notable changes to this project are documented in this file. The format is b
 - `AGENTS.md` with the package layout, naming grammar, import direction, fixture rules and sandbox test rules, enforced by an import-direction test (FND-02).
 - Vendored Bridge OpenAPI spec pinned by date and SHA-256, and `docs/SCHEMA-MAP.md` mapping every in-scope operation to its Go package and method (SPEC-01).
 - `docs/CONTRACT-DECISIONS.md`, the log of spec-versus-sandbox disagreements and the SDK's chosen behaviour (SPEC-02).
+- Manual spec drift check `go run ./internal/cmd/specdrift`, which exits 1 only when in-scope paths or schemas change (SPEC-03).

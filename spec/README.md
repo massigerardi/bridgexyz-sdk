@@ -19,7 +19,19 @@ the SHA-256 above do.
 
 `go run ./internal/cmd/specdrift` compares the vendored file with the current
 `latest.json` for the operations in `docs/SCHEMA-MAP.md`. It is manual only and
-never runs in CI (D-13). The command arrives with SPEC-03.
+never runs in CI (D-13). Run it from the module root before a release.
+`go run ./internal/cmd/specdrift -current <file>` compares against a local file
+instead, with no network access.
+
+It ignores `description`, `summary`, `example` and `examples` keys, but not
+schema properties with those names (CD-27), and exits:
+
+- `0`: no in-scope structural change. When the SHA-256 differs anyway, it
+  prints a `notice:` line (wording, examples or out-of-scope changes only).
+- `1`: in-scope operations or components were added, removed or changed. Each
+  one is listed.
+- `2`: the check could not run (bad flags, an unreadable or invalid file, or a
+  fetch error).
 
 ## Re-vendoring
 
