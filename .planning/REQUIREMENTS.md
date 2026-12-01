@@ -227,12 +227,119 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| SPEC-01 | Phase 1 | Pending |
+| SPEC-02 | Phase 1 | Pending |
+| SPEC-03 | Phase 1 | Pending |
+| FND-01 | Phase 1 | Pending |
+| FND-02 | Phase 1 | Pending |
+| FND-03 | Phase 1 | Pending |
+| FND-04 | Phase 1 | Pending |
+| FND-05 | Phase 1 | Pending |
+| FND-06 | Phase 1 | Pending |
+| FND-07 | Phase 1 | Pending |
+| FND-08 | Phase 1 | Pending |
+| FND-09 | Phase 1 | Pending |
+| FND-10 | Phase 1 | Pending |
+| FND-11 | Phase 1 | Pending |
+| FND-12 | Phase 1 | Pending |
+| FND-13 | Phase 1 | Pending |
+| FND-14 | Phase 1 | Pending |
+| FND-15 | Phase 1 | Pending |
+| FND-16 | Phase 1 | Pending |
+| FX-01 | Phase 1 | Pending |
+| WHK-01 | Phase 2 | Pending |
+| WHK-02 | Phase 2 | Pending |
+| WHK-03 | Phase 2 | Pending |
+| WHK-04 | Phase 2 | Pending |
+| WHK-05 | Phase 2 | Pending |
+| WHK-06 | Phase 2 | Pending |
+| WHK-07 | Phase 2 | Pending |
+| CUS-01 | Phase 3 | Pending |
+| CUS-02 | Phase 3 | Pending |
+| CUS-03 | Phase 3 | Pending |
+| CUS-04 | Phase 3 | Pending |
+| CUS-05 | Phase 3 | Pending |
+| CUS-06 | Phase 3 | Pending |
+| CUS-07 | Phase 3 | Pending |
+| CUS-08 | Phase 3 | Pending |
+| CUS-09 | Phase 3 | Pending |
+| APR-01 | Phase 3 | Pending |
+| APR-02 | Phase 3 | Pending |
+| APR-03 | Phase 3 | Pending |
+| APR-04 | Phase 3 | Pending |
+| APR-05 | Phase 3 | Pending |
+| KYC-01 | Phase 3 | Pending |
+| KYC-02 | Phase 3 | Pending |
+| KYC-03 | Phase 3 | Pending |
+| EXT-01 | Phase 4 | Pending |
+| EXT-02 | Phase 4 | Pending |
+| EXT-03 | Phase 4 | Pending |
+| EXT-04 | Phase 4 | Pending |
+| EXT-05 | Phase 4 | Pending |
+| EXT-06 | Phase 4 | Pending |
+| EXT-07 | Phase 4 | Pending |
+| WAL-01 | Phase 4 | Pending |
+| WAL-02 | Phase 4 | Pending |
+| WAL-03 | Phase 4 | Pending |
+| WAL-04 | Phase 4 | Pending |
+| WAL-05 | Phase 4 | Pending |
+| WAL-06 | Phase 4 | Pending |
+| VAC-01 | Phase 4 | Pending |
+| VAC-02 | Phase 4 | Pending |
+| VAC-03 | Phase 4 | Pending |
+| VAC-04 | Phase 4 | Pending |
+| VAC-05 | Phase 4 | Pending |
+| VAC-06 | Phase 4 | Pending |
+| VAC-07 | Phase 4 | Pending |
+| VAC-08 | Phase 4 | Pending |
+| VAC-09 | Phase 4 | Pending |
+| TRF-01 | Phase 5 | Pending |
+| TRF-02 | Phase 5 | Pending |
+| TRF-03 | Phase 5 | Pending |
+| TRF-04 | Phase 5 | Pending |
+| TRF-05 | Phase 5 | Pending |
+| TRF-06 | Phase 5 | Pending |
+| TRF-07 | Phase 5 | Pending |
+| TRF-08 | Phase 5 | Pending |
+| TRF-09 | Phase 5 | Pending |
+| TRF-10 | Phase 5 | Pending |
+| LIQ-01 | Phase 5 | Pending |
+| LIQ-02 | Phase 5 | Pending |
+| LIQ-03 | Phase 5 | Pending |
+| LIQ-04 | Phase 5 | Pending |
+| LIQ-05 | Phase 5 | Pending |
+| LIQ-06 | Phase 5 | Pending |
+| LIQ-07 | Phase 5 | Pending |
+| LIQ-08 | Phase 5 | Pending |
+| LIQ-09 | Phase 5 | Pending |
+| MEM-01 | Phase 5 | Pending |
+| MEM-02 | Phase 5 | Pending |
+| MEM-03 | Phase 5 | Pending |
+| MEM-04 | Phase 5 | Pending |
+| MEM-05 | Phase 5 | Pending |
+| PFA-01 | Phase 5 | Pending |
+| PFA-02 | Phase 5 | Pending |
+| PFA-03 | Phase 5 | Pending |
+| WHM-01 | Phase 6 | Pending |
+| WHM-02 | Phase 6 | Pending |
+| WHM-03 | Phase 6 | Pending |
+| WHM-04 | Phase 6 | Pending |
+| WHM-05 | Phase 6 | Pending |
+| WHM-06 | Phase 6 | Pending |
+| WHM-07 | Phase 6 | Pending |
+| REL-01 | Phase 7 | Pending |
+| REL-02 | Phase 7 | Pending |
+| REL-03 | Phase 7 | Pending |
+| REL-04 | Phase 7 | Pending |
+| REL-05 | Phase 7 | Pending |
+| REL-06 | Phase 7 | Pending |
+| REL-07 | Phase 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 107 total
-- Mapped to phases: 0
-- Unmapped: 107 ⚠️
+- Mapped to phases: 107
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-01*
-*Last updated: 2026-12-01 after initial definition*
+*Last updated: 2026-12-01 after roadmap creation*
