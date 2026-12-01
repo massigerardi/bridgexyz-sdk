@@ -7,3 +7,4 @@ All notable changes to this project are documented in this file. The format is b
 ### Added
 
 - Module `github.com/massigerardi/bridge-sdk` on Go 1.26 with `shopspring/decimal` v1.6.0 as its only runtime dependency, golangci-lint config and CI on Go 1.26 and 1.27 (FND-01).
+- `AGENTS.md` with the package layout, naming grammar, import direction, fixture rules and sandbox test rules, enforced by an import-direction test (FND-02).
