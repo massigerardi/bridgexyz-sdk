@@ -31,7 +31,7 @@ type Amount struct{ decimal.Decimal }
 // MarshalJSON encodes the amount as a JSON string with its own scale and
 // without scientific notation.
 func (a Amount) MarshalJSON() ([]byte, error) {
-	return json.Marshal(a.Decimal.StringFixed(max(0, -a.Decimal.Exponent())))
+	return json.Marshal(a.StringFixed(max(0, -a.Exponent())))
 }
 
 // UnmarshalJSON decodes a JSON string holding a decimal, a JSON number, or
