@@ -564,17 +564,24 @@ Use typed `shared.Currency` positional parameters: Blinx calls `exchangeRates.ge
 | A7 | Live key prefix unknown, so the guard stays asymmetric | FND-03 | Already a project decision (STATE.md blocker) |
 | A8 | Lower-casing segments for the `simulate_` rule never blocks a legitimate live path | Pattern 4 | Fails closed. Bridge ids never start with `simulate_` |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+All five questions were resolved during planning by adopting the recommendation below each one. The plan and contract-decision ids that record each answer are listed with it.
 
 1. **`Client.Do` signature: FND-15 positional form or ARCHITECTURE's `RawRequest` struct?**
    - What we know: FND-15 says `Do(ctx, method, path, body, idempotencyKey, out)`. ARCHITECTURE Pattern 8 says `Do(ctx, RawRequest{Method, Path, Query, Body, IdempotencyKey}, out)`. The positional form has no query, and `GET /exchange_rates` needs one.
    - Recommendation: **keep FND-15's signature** (it is the reviewed requirement). Allow `path` to carry `?query`: `Do` splits at the first `?`, parses with `url.ParseQuery` (refusing on error), refuses `#`, and passes `url.Values` to `Send`, so the transport still owns every path check. This matches the sibling's `Do`. If the user prefers `RawRequest`, change FND-15's text before the job runs.
+   - **RESOLVED:** FND-15's positional signature is kept; the query travels in `path` after the first `?`, `#` and malformed queries are refused, and every check stays in `Send`. Recorded as CD-24 (plan 01-09) and implemented in plan 01-16.
 2. **Drift: do description-only changes count as "schema changed"?**
    - What we know: Bridge republishes almost daily with wording changes (FEATURES §0 diff). D-14 says exit 1 only on in-scope path or schema change.
    - Recommendation: compare twice. A structural diff (with `description`, `summary` and `example(s)` keys stripped) exits 1. A diff only in those keys prints a notice and exits 0. Confirm when the SPEC-03 job is specced.
+   - **RESOLVED:** specdrift compares with `description`, `summary`, `example` and `examples` stripped; a structural in-scope change exits 1, a description-only or out-of-scope change prints a notice with both SHA-256 values and exits 0, and an operational error exits 2. Recorded as CD-27 and implemented in plan 01-09.
 3. **`IsIdempotencyConflict` and the doc-listed 400 codes.** Bridge's docs (quoted in Blinx B9) list `400 duplicate_record` / `not_truly_idempotent` for a changed body. The sandbox returns 422 `Bad Idempotency Key`. Recommendation: match the sandbox shape only, record the doc variant in CONTRACT-DECISIONS, and revisit when one is observed.
+   - **RESOLVED:** `IsIdempotencyConflict` matches only 422 `Bad Idempotency Key`; the documented 400 codes are recorded in CD-14 (plan 01-09) and named in the predicate's godoc (plan 01-05).
 4. **Where does `scrubfixtures` live, and which job builds it?** Recommendation (discretion): FND-11 builds `internal/cmd/scrubfixtures` plus the leak scan, and ports `testdata/errors/*` with it. FND-04's own unit tests use inline literal JSON strings copied from the captures. FX-01 ports the exchange-rate capture with the tool. This satisfies D-09 ("every ported fixture is re-scrubbed by the tool").
+   - **RESOLVED:** FND-11 builds `internal/cmd/scrubfixtures` and the leak scan `TestFixtureLeakScan` in plan 01-13 and ports the ten `testdata/errors/*` fixtures with the tool in plan 01-14; FND-04's tests (plan 01-05) use inline literals; FX-01 ports the exchange-rate capture with the tool in plan 01-20. Fixture provenance is recorded per row in `testdata/README.md`, with CD-21 for the schema- and docs-derived fixtures.
 5. **CONTRACT-DECISIONS as a hotspot.** DoD item 4 has every job append rows, while the ROADMAP rule says a service job touches only `<service>/`, `testdata/...` and `CHANGELOG.md`. Recommendation: make the file append-only with stable IDs (`CD-n`, never renumbered), as the sibling does. Conflicts are then trivial row appends. Note this in AGENTS.md.
+   - **RESOLVED:** `docs/CONTRACT-DECISIONS.md` is append-only with stable `CD-n` ids that are never renumbered, and a job that collides renumbers only its own new rows. The rule is in the file's Rules paragraph (plan 01-09) and in AGENTS.md "Contract decisions and changelog" (plan 01-03). CHANGELOG.md gets the same one-line-per-job treatment plus `merge=union` (plan 01-02).
 
 ### CONTRACT-DECISIONS seed list (SPEC-02)
 Required by SPEC-02: keyless `verify`; undocumented `simulate_deposit` (×2); `payment_rails` as an array; the simulate KYC approval response shape; the empty DELETE transfer body; the `event_type` prefix form; the malformed drain, balance and prefunded-history list schemas; 200 vs 201 success codes; the idempotency key retention window (24 h documented, ≥128 h observed).
