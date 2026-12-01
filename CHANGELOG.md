@@ -12,3 +12,4 @@ All notable changes to this project are documented in this file. The format is b
 - `docs/CONTRACT-DECISIONS.md`, the log of spec-versus-sandbox disagreements and the SDK's chosen behaviour (SPEC-02).
 - Manual spec drift check `go run ./internal/cmd/specdrift`, which exits 1 only when in-scope paths or schemas change (SPEC-03).
 - Typed errors: `*shared.APIError` whose `Error()` never shows Bridge's message or body, predicates such as `IsNotFound` and `IsIdempotencyConflict`, sentinel errors, `*shared.ValidationError` and `*shared.UnreadableResponseError` (FND-04).
+- `bridge.New` key/host guard (`ErrAPIKeyRequired`, `ErrKeyHostMismatch`), `bridge.Version` in the `User-Agent`, no base-URL option, redirects never followed and response bodies capped at 10 MiB (FND-03).

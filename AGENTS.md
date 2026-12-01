@@ -121,7 +121,10 @@ Spec drift check, manual only and never run in CI (D-13):
   without a body use `PostBodiless`. GET, PUT and DELETE never carry a key.
 - No base URL exists anywhere: the host comes from the sandbox flag. No
   retries. Redirects are refused. Responses are capped at 10 MiB.
-  `Content-Type: application/json` goes on every request.
+  `Content-Type: application/json` goes on every request. `New` refuses a
+  blank key (`ErrAPIKeyRequired`), and refuses an `sk-test` key without
+  `WithSandbox` or a non-`sk-test` key with it (`ErrKeyHostMismatch`), before
+  any I/O.
 - Every caller-supplied path segment goes through `request.PathSegment`. Paths
   are joined with `request.Path` (never `JoinPath`). Queries are built from
   `url.Values` through the `internal/request` helpers.
