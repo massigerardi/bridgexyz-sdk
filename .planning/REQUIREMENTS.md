@@ -22,7 +22,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 - [x] **SPEC-01**: Maintainer can find the public Bridge OpenAPI spec vendored at `spec/bridge-openapi.json`, pinned by fetch date and SHA-256 in `spec/README.md` together with its source URL. `docs/SCHEMA-MAP.md` maps every in-scope operation to its method, path, spec component, Go package, Go method and Blinx facade method, if any.
 - [x] **SPEC-02**: Maintainer can consult `docs/CONTRACT-DECISIONS.md`, a log of every spec-vs-sandbox disagreement with the chosen SDK behaviour and a "sandbox-verified" column. It is seeded with the known ones: keyless `verify`, undocumented `simulate_deposit`, `payment_rails` as an array, the simulate KYC approval response shape, the empty DELETE transfer body, the `event_type` prefix form, the malformed drain, balance and prefunded-history list schemas, the 200 vs 201 success codes, and the idempotency key retention window.
-- [ ] **SPEC-03**: Maintainer can run a spec drift script (`go run ./internal/cmd/specdrift` or `scripts/specdrift`). It fetches the current `latest.json`, compares it with the vendored copy by SHA-256, and reports added, removed and changed paths and schemas in the in-scope groups. It exits non-zero on drift.
+- [x] **SPEC-03**: Maintainer can run a spec drift script (`go run ./internal/cmd/specdrift` or `scripts/specdrift`). It fetches the current `latest.json`, compares it with the vendored copy by SHA-256, and reports added, removed and changed paths and schemas in the in-scope groups. It exits non-zero on drift.
 
 ### Foundations
 
@@ -229,7 +229,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | SPEC-01 | Phase 1 | Complete |
 | SPEC-02 | Phase 1 | Complete |
-| SPEC-03 | Phase 1 | Pending |
+| SPEC-03 | Phase 1 | Complete |
 | FND-01 | Phase 1 | Complete |
 | FND-02 | Phase 1 | Complete |
 | FND-03 | Phase 1 | Pending |
