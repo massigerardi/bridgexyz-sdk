@@ -19,7 +19,7 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 <!-- v0.x scope. Hypotheses until verified against the sandbox. -->
 
 - [ ] **Foundations**: client with `New(apiKey, opts...)` and functional options, `Api-Key` auth, sandbox/live host chosen only by option (no base-URL override; tests inject `*http.Client`), key/host guard (an `sk-test` key on the live host, or a non-test key on the sandbox host, is refused before any network), typed `*APIError` / `*ValidationError`, decimal `Amount` type, tolerant timestamp type, path-segment escaping that refuses blank and dot-segment ids, response body size limit, secrets never leaked through `%v` or logs
-- [ ] **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. GET/PUT/DELETE never send one. No retry loop in the SDK
+- [ ] **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. Bodiless POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) still carry a key. GET/PUT/DELETE never send one. No retry loop in the SDK
 - [ ] **Customers**: create, get, list, update, delete, ToS links (`POST /customers/tos_links`, `GET /customers/{id}/tos_acceptance_link`), per-customer KYC link, sandbox-only `simulate_kyc_approval`
 - [ ] **Associated Persons**: list, create, get, update, delete (customer-scoped)
 - [ ] **KYC Links**: create, get, list
@@ -55,11 +55,12 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
   - `POST /customers/{c}/external_accounts/{e}/verify` answers 422 when an `Idempotency-Key` is set, and 200 without one. A repeat while a check is running answers 409.
   - The webhook signature covers SHA256(SHA256(`"<t>." + raw`)). Verifying the raw string fails every real delivery.
   - `simulate_deposit` on wallets and virtual accounts exists in the sandbox but is not in the public OpenAPI spec.
-  - The transfer dry run is `POST /transfers` with `dry_run: true`. It must use a different idempotency key from the real create, or the real create could replay the dry-run response.
+  - The transfer dry run is `POST /transfers` with `dry_run: true`, and it requires a key. In the sandbox, a real create that reused a dry-run key created a real transfer (Bridge does not store dry runs). The reverse order (a dry run after a create, with the same key) has not been tested and could replay the real transfer, so the two must use separate keys.
+  - Reusing a key with a different body answers a permanent 422 (`Bad Idempotency Key`). The sandbox held keys for at least 128 h, not the documented 24 h.
   - Sandbox keys start with `sk-test`. The live prefix is unverified.
   - `encodeURIComponent` alone lets `..` and blank ids rewrite paths, so ids must be validated as well as escaped.
 - **Future consumer.** Blinx's Bridge integration may be ported to Go. The SDK must cover everything the Blinx facade calls, with compatible semantics.
-- **Spec source.** The current public OpenAPI spec from Bridge's docs (apidocs.bridge.xyz), fetched and vendored into the repo as the reference. Blinx's copy (`blinx/service/docs/bridge/openapi.json`, "Bridge API 1") is a fallback for comparison. The sandbox is the final word when the two disagree.
+- **Spec source.** The current public OpenAPI spec, at `https://withbridge-image1-sv-usw2-monorail-openapi.s3.amazonaws.com/latest.json` (linked from `apidocs.bridge.xyz/llms.txt`). Its version field is always `"1"`, so it is pinned by date and SHA-256 (fetched 2026-12-01, saved at `.planning/research/bridge-openapi.json`). Blinx's copy (`blinx/service/docs/bridge/openapi.json`) has the same paths but older types (no SWIFT). The sandbox is the final word when the spec and the sandbox disagree.
 - **API conventions.** Base path `/v0`. `Api-Key` header. `Idempotency-Key` header on POST. Decimal amounts are sent as strings. Lists use cursor pagination (`limit`, `starting_after`, `ending_before`).
 - **Sibling pattern.** This mirrors `/Users/massi/Projects/ambulando/yellowcard-sdk`: the same layout conventions, opt-in sandbox test gating, typed errors, redaction, and release process.
 - **Execution model.** Work is built by the software factory (`factory` skill). `/factory from-gsd <phase>` queues each phase's requirements, one requirement per job, and each job goes through spec → build → 4-lens review → approve → merge to `main`. Requirements must therefore be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
