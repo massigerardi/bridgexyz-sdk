@@ -71,7 +71,7 @@ Spec drift check, manual only and never run in CI (D-13):
 
   | Package | Holds |
   |---|---|
-  | root `bridge` | `Client`, `New` and the options. Wiring only. |
+  | root `bridge` | `Client`, `New`, the options and `Client.Do`. Wiring only. |
   | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
   | `customers`, `associatedpersons`, `kyclinks`, `externalaccounts`, `wallets`, `virtualaccounts`, `transfers`, `liquidationaddresses`, `staticmemos`, `prefundedaccounts`, `exchangerates`, `webhooks` | The 12 services, one `Service` each with its own params, response types and paths. `webhooks` is the webhook management service (endpoints, events, logs) |
   | `webhook` | Inbound webhook verification and event decoding. It sends no request and has no network access |
@@ -113,7 +113,12 @@ Spec drift check, manual only and never run in CI (D-13):
   a row to both tables.
 - Every request goes through one choke point, `transport.Send`. Its policy runs
   before any network call, in this order: path check, method allowlist, body
-  rules, `simulate_` refusal on a live client, idempotency.
+  rules, `simulate_` refusal on a live client, idempotency. The path check also
+  refuses a segment that unescapes to a control character.
+- `Client.Do` is the escape hatch for unwrapped endpoints. It refuses `#`,
+  splits at the first `?`, parses the query with `url.ParseQuery` and
+  delegates everything else to `transport.Send`. It adds no check of its own
+  (CD-24).
 - The transport verbs are `Get`, `Post`, `PostBodiless`, `PostKeyless`, `Put`
   and `Delete`. A POST needs a caller-supplied `shared.IdempotencyKey`; the SDK
   never generates one. The only keyless POST is

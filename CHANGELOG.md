@@ -23,3 +23,4 @@ All notable changes to this project are documented in this file. The format is b
 - Root `Client` pre-wired with all 12 service fields, each backed by its own package (FND-14).
 - `RawJSON()` on response types gives the raw bytes for fields the SDK does not model yet, and those bytes never print (FND-16).
 - `shared.Page[T]`, `shared.CursorParams` with local validation and the `pagination.All` iterator with Bridge's stop rules (FND-13).
+- `Client.Do` calls any Bridge endpoint through the same guarded transport, and path segments that unescape to control characters are refused (FND-15).
