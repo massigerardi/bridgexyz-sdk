@@ -16,8 +16,8 @@ var (
 	// ErrSandboxOnly is returned when a sandbox-only (simulate) endpoint is
 	// called on a live client.
 	ErrSandboxOnly = errors.New("bridge: sandbox-only endpoint refused on a live client")
-	// ErrIdempotencyKeyRequired is returned when a POST carries a missing or
-	// blank idempotency key.
+	// ErrIdempotencyKeyRequired is returned when a POST carries a missing,
+	// blank or invalid idempotency key (see IdempotencyKey.Valid).
 	ErrIdempotencyKeyRequired = errors.New("bridge: POST requires a non-blank idempotency key")
 	// ErrIdempotencyKeyNotAllowed is returned when a request that must be
 	// keyless carries an idempotency key.
