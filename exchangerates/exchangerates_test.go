@@ -3,6 +3,7 @@ package exchangerates_test
 import (
 	"errors"
 	"maps"
+	"net/http"
 	"os"
 	"slices"
 	"testing"
@@ -65,7 +66,7 @@ func assertOneRequest(t *testing.T, server *fakeserver.Server, rawQuery string) 
 		t.Fatalf("recorded %d requests, want 1", len(recorded))
 	}
 	got := recorded[0]
-	if got.Method != "GET" || got.Path != "/exchange_rates" {
+	if got.Method != http.MethodGet || got.Path != "/exchange_rates" {
 		t.Errorf("request = %s %s, want GET /exchange_rates", got.Method, got.Path)
 	}
 	if got.RawQuery != rawQuery {
