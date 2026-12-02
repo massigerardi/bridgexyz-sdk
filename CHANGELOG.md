@@ -21,3 +21,4 @@ All notable changes to this project are documented in this file. The format is b
 - Offline test harness: a fake Bridge server with its own header rules, a fixture scrub tool, a fixture leak scan and the Phase 1 error fixtures (FND-11).
 - Opt-in sandbox test harness gated by `BRIDGE_SANDBOX=1` (and `BRIDGE_SANDBOX_WRITE=1` for state-changing tests), with `.env.test` loading and a committed `.env.test.example` (FND-12).
 - Root `Client` pre-wired with all 12 service fields, each backed by its own package (FND-14).
+- `RawJSON()` on response types gives the raw bytes for fields the SDK does not model yet, and those bytes never print (FND-16).

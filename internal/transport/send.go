@@ -32,7 +32,9 @@ type Request struct {
 }
 
 // Send checks request against the transport policy, executes it once and
-// decodes a non-empty 2xx JSON body into out when out is non-nil.
+// decodes a non-empty 2xx JSON body into out when out is non-nil. After a
+// successful decode it attaches the response bytes to an out that embeds
+// shared.Raw, and does nothing for other types.
 //
 // The policy runs before the body is encoded and before any network call, in
 // this order: path check, method allowlist, body rules, simulate_ refusal on a
@@ -102,6 +104,7 @@ func (c *Client) Send(ctx context.Context, request Request, out any) error {
 			decodeErr := fmt.Errorf("bridge: decode %s %s response: %w", request.Method, request.Path, err)
 			return &shared.UnreadableResponseError{StatusCode: response.StatusCode, Err: decodeErr}
 		}
+		shared.AttachRawJSON(out, body)
 	}
 	return nil
 }
