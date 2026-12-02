@@ -28,6 +28,11 @@ func WithSandbox() Option {
 // httpClient sets, so the API key never reaches another host. No option
 // changes the host: only WithSandbox selects it. A nil httpClient makes New
 // fail.
+//
+// httpClient and its Transport see every request, including the Api-Key
+// header, so pass only a transport you trust and never log request headers.
+// Errors that transport returns are passed through; only the query of a
+// *url.Error is stripped.
 func WithHTTPClient(httpClient *http.Client) Option {
 	return func(cfg *config) { cfg.httpClient = httpClient }
 }

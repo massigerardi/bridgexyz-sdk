@@ -15,6 +15,11 @@ const redactedAddress = "shared.Address{" + redacted + "}"
 //
 // An Address is PII. Every fmt verb prints shared.Address{[REDACTED]} and
 // slog prints [REDACTED]. Read the fields directly.
+//
+// Its JSON encoding is the request-body wire format and is not redacted.
+// slog's JSON handler encodes a value without LogValue through json.Marshal,
+// so a type that contains an Address must implement its own LogValue to stay
+// redacted there.
 type Address struct {
 	// StreetLine1 is the first street line.
 	StreetLine1 string `json:"street_line_1"`

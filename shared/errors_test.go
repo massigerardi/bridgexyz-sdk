@@ -1,16 +1,10 @@
 package shared
 
 import (
-	"bytes"
-	"encoding/hex"
 	"errors"
 	"fmt"
-	"io"
-	"log/slog"
-	"strconv"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestAPIErrorError(t *testing.T) {
@@ -63,71 +57,6 @@ func TestAPIErrorFormat(t *testing.T) {
 	if got := fmt.Sprintf("%#v", apiErr); got != want {
 		t.Errorf("%%#v = %s, want %s", got, want)
 	}
-}
-
-func TestAPIErrorNoLeaks(t *testing.T) {
-	apiErr := APIError{
-		StatusCode:   400,
-		Code:         "invalid_parameters",
-		Message:      "MSG-SENTINEL",
-		Location:     "body",
-		Fields:       []string{"amount"},
-		FieldReasons: map[string]string{"amount": "REASON-SENTINEL"},
-		RequestID:    "req_abc",
-		RetryAfter:   2 * time.Second,
-		Method:       "POST",
-		Path:         "/transfers",
-		RawBody:      []byte(`{"message":"BODY-SENTINEL"}`),
-	}
-	apiErrorLeaks(t, apiErr, "MSG-SENTINEL", "REASON-SENTINEL", "BODY-SENTINEL")
-}
-
-func TestAPIErrorLeakEncodings(t *testing.T) {
-	raw := []byte("BODY-SENTINEL")
-	for _, output := range []string{string(raw), hex.EncodeToString(raw), fmt.Sprintf("%d", raw)} {
-		if !containsSentinel(output, "BODY-SENTINEL") {
-			t.Errorf("containsSentinel(%q) = false, want true", output)
-		}
-	}
-}
-
-// apiErrorLeaks fails the test when any sentinel appears, as text, lowercase
-// hex or space-separated decimal bytes, in the fmt output of apiErr or
-// &apiErr under every verb, or in slog text and JSON output.
-func apiErrorLeaks(t *testing.T, apiErr APIError, sentinels ...string) {
-	t.Helper()
-	var outputs []string
-	for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q", "%x", "%d"} {
-		outputs = append(outputs, fmt.Sprintf(verb, apiErr), fmt.Sprintf(verb, &apiErr))
-	}
-	handlers := []func(io.Writer) slog.Handler{
-		func(writer io.Writer) slog.Handler { return slog.NewTextHandler(writer, nil) },
-		func(writer io.Writer) slog.Handler { return slog.NewJSONHandler(writer, nil) },
-	}
-	for _, newHandler := range handlers {
-		var buffer bytes.Buffer
-		slog.New(newHandler(&buffer)).Info("failed", "value", apiErr, "pointer", &apiErr)
-		outputs = append(outputs, buffer.String())
-	}
-	for _, output := range outputs {
-		for _, sentinel := range sentinels {
-			if containsSentinel(output, sentinel) {
-				t.Errorf("output leaks %s: %s", sentinel, output)
-			}
-		}
-	}
-}
-
-// containsSentinel reports whether output holds sentinel as text, as
-// lowercase hex or as space-separated decimal bytes.
-func containsSentinel(output, sentinel string) bool {
-	decimals := make([]string, len(sentinel))
-	for index := range len(sentinel) {
-		decimals[index] = strconv.Itoa(int(sentinel[index]))
-	}
-	return strings.Contains(output, sentinel) ||
-		strings.Contains(output, hex.EncodeToString([]byte(sentinel))) ||
-		strings.Contains(output, strings.Join(decimals, " "))
 }
 
 func TestValidationError(t *testing.T) {

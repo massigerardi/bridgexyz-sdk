@@ -79,7 +79,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | `internal/transport` | The HTTP client and its one choke point, `transport.Send` |
   | `internal/request` | `PathSegment`, `Path` and the query helpers built on `url.Values` |
   | `internal/pagination` | `All` and `Fail`, the cursor iterators behind every `All` method |
-  | `internal/testkit` | Test helpers more than one package needs: `Root`, `Path`, `RedactionOutputs` |
+  | `internal/testkit` | Test helpers more than one package needs: `Root`, `Path`, `RedactionOutputs`, `ContainsSecret` |
   | `internal/fakeserver` | The offline fake Bridge server for tests |
   | `internal/sandboxtest` | Gates and values for opt-in sandbox tests |
   | `internal/dotenv` | The `.env.test` loader |
@@ -208,10 +208,41 @@ Spec drift check, manual only and never run in CI (D-13):
 2. Tests never marshal an SDK type to build a response or a fixture.
 3. Never assert JSON error text: it differs between Go 1.26 and 1.27.
 4. Every credential- or PII-bearing type gets a formatter test through
-   `testkit.RedactionOutputs` (`%v`, `%+v`, `%#v`, `%s` and `slog` output).
+   `testkit.RedactionOutputs`, whose 9 outputs are `%v %+v %#v %s %q %x %d`,
+   slog text and slog JSON. Each output is checked for each sentinel with
+   `testkit.ContainsSecret`, which matches text, lowercase hex, decimal bytes
+   and standard base64. See [Redaction](#redaction).
 5. Tests resolve module-root files (`testdata/`, `.env.test`) with
    `testkit.Path(t, ...)`, never with a relative path.
 6. Tests run offline by default. Network tests are sandbox tests (below).
+
+## Redaction
+
+How a type that carries a secret or PII plugs into the harness:
+
+- A secret or PII never sits in a direct field of a struct reachable through
+  a pointer field of a printable struct. Keep it behind its own pointer, as
+  `transport.Client` keeps the API key in `credentials`.
+- A PII-bearing type implements value-receiver `Format` (or `String` and
+  `GoString`) and `LogValue`. It also implements `MarshalJSON` only when it is
+  never wire-encoded (`APIError`, `IdempotencyKey`).
+- A wire-encoded type that contains PII, such as a params or response struct
+  holding an `Address`, an email or an account number, implements its own
+  `LogValue`. slog's JSON handler encodes a value without `LogValue` through
+  `json.Marshal`, which is the unredacted wire format.
+- Every such type gets a `TestRedact*` test that runs
+  `testkit.RedactionOutputs` on its value, its pointer and a containing
+  struct, and checks each sentinel with `testkit.ContainsSecret`.
+
+Recorded decisions:
+
+- Resource ids in paths (`cus_...`, `ea_...`) are not PII. They appear in
+  error text, `APIError.Path` and transport errors. Queries never do:
+  transport errors strip the query from every directly nested `*url.Error`.
+- The caller's `http.Client` transport (`WithHTTPClient`) is trusted. It sees
+  the `Api-Key` header, and its errors pass through with only the
+  `*url.Error` query stripped.
+- `RawJSON()` bytes are the unredacted response. Callers must not log them.
 
 ## Fake server and fixtures
 

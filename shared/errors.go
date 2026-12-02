@@ -1,6 +1,7 @@
 package shared
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -41,6 +42,8 @@ var (
 // Location, Fields and FieldReasons replace a single Source field (CD-22).
 // Error and every formatter show only the method, path, status, code, request
 // id and field names: Message, FieldReasons and RawBody are never printed.
+// MarshalJSON encodes the same fields as LogValue, so json.Marshal and slog's
+// JSON handler never write Message, FieldReasons or RawBody either.
 type APIError struct {
 	// StatusCode is the HTTP status, always taken from the response and never
 	// from the body (CD-12).
@@ -123,6 +126,21 @@ func (e APIError) LogValue() slog.Value {
 		slog.Any("fields", e.Fields),
 		slog.Duration("retry_after", e.RetryAfter),
 	)
+}
+
+// MarshalJSON encodes only the fields LogValue exposes: status, code, method,
+// path, request_id, fields and retry_after (in nanoseconds). It never encodes
+// Message, FieldReasons or RawBody.
+func (e APIError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		Status     int           `json:"status"`
+		Code       string        `json:"code"`
+		Method     string        `json:"method"`
+		Path       string        `json:"path"`
+		RequestID  string        `json:"request_id"`
+		Fields     []string      `json:"fields"`
+		RetryAfter time.Duration `json:"retry_after"`
+	}{e.StatusCode, e.Code, e.Method, e.Path, e.RequestID, e.Fields, e.RetryAfter})
 }
 
 // ValidationError is returned for a local validation failure, before any I/O.

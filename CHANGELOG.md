@@ -24,3 +24,4 @@ All notable changes to this project are documented in this file. The format is b
 - `RawJSON()` on response types gives the raw bytes for fields the SDK does not model yet, and those bytes never print (FND-16).
 - `shared.Page[T]`, `shared.CursorParams` with local validation and the `pagination.All` iterator with Bridge's stop rules (FND-13).
 - `Client.Do` calls any Bridge endpoint through the same guarded transport, and path segments that unescape to control characters are refused (FND-15).
+- Clients, idempotency keys, errors, addresses and raw JSON never print secrets or PII under any fmt verb or slog handler, and transport errors never echo a query (FND-10).

@@ -1,18 +1,15 @@
 package shared_test
 
 import (
-	"bytes"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"log/slog"
 	"reflect"
-	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/shopspring/decimal"
 
+	"github.com/massigerardi/bridge-sdk/internal/testkit"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
@@ -60,46 +57,13 @@ func TestRawDecodingUnchanged(t *testing.T) {
 	}
 }
 
-func TestRawNoPrintingLeak(t *testing.T) {
-	probe := rawDecodedProbe(t)
-	nested := struct{ Rate rawProbe }{Rate: probe}
-	for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q", "%x", "%d"} {
-		t.Run(verb, func(t *testing.T) {
-			outputs := map[string]string{
-				"value":   fmt.Sprintf(verb, probe),
-				"pointer": fmt.Sprintf(verb, &probe),
-				"nested":  fmt.Sprintf(verb, nested),
-			}
-			for shape, output := range outputs {
-				if rawLeaks(output) {
-					t.Errorf("%s output leaks the raw bytes: %s", shape, output)
-				}
-			}
-		})
-	}
-	t.Run("slog text", func(t *testing.T) {
-		var output bytes.Buffer
-		slog.New(slog.NewTextHandler(&output, nil)).Info("rate", "rate", probe, "pointer", &probe, "nested", nested)
-		if rawLeaks(output.String()) {
-			t.Errorf("slog text leaks the raw bytes: %s", output.String())
-		}
-	})
-	t.Run("slog json", func(t *testing.T) {
-		var output bytes.Buffer
-		slog.New(slog.NewJSONHandler(&output, nil)).Info("rate", "rate", probe, "pointer", &probe, "nested", nested)
-		if rawLeaks(output.String()) {
-			t.Errorf("slog json leaks the raw bytes: %s", output.String())
-		}
-	})
-}
-
 func TestRawMarshalOmitsRawBytes(t *testing.T) {
 	probe := rawDecodedProbe(t)
 	encoded, err := json.Marshal(probe)
 	if err != nil {
 		t.Fatalf("Marshal: %v", err)
 	}
-	if rawLeaks(string(encoded)) {
+	if testkit.ContainsSecret(string(encoded), rawSentinel) {
 		t.Errorf("Marshal = %s, leaks the raw bytes", encoded)
 	}
 	var keys map[string]any
@@ -155,16 +119,4 @@ func TestRawAttachResult(t *testing.T) {
 			}
 		})
 	}
-}
-
-// rawLeaks reports whether output holds rawSentinel as text, as lowercase hex
-// or as space-separated decimal bytes.
-func rawLeaks(output string) bool {
-	decimals := make([]string, len(rawSentinel))
-	for index := range len(rawSentinel) {
-		decimals[index] = strconv.Itoa(int(rawSentinel[index]))
-	}
-	return strings.Contains(output, rawSentinel) ||
-		strings.Contains(output, hex.EncodeToString([]byte(rawSentinel))) ||
-		strings.Contains(output, strings.Join(decimals, " "))
 }

@@ -23,6 +23,9 @@ type Raw struct{ raw *rawHolder }
 // RawJSON returns a copy of the exact JSON bytes this value was decoded from,
 // or nil when none are attached. It is the way to read fields the SDK does not
 // model yet.
+//
+// The returned bytes are the unredacted response and may contain customer
+// PII. Do not log or print them.
 func (r Raw) RawJSON() []byte {
 	if r.raw == nil || r.raw.data == nil {
 		return nil

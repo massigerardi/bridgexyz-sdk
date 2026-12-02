@@ -1,6 +1,7 @@
 package shared
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -20,9 +21,13 @@ const redacted = "[REDACTED]"
 // Bridge does not document how long it keeps keys, so do not rely on any
 // retention window (CD-10).
 //
-// Every fmt verb and slog print [REDACTED]. Read the raw value with
-// string(key).
+// Every fmt verb and slog print [REDACTED]; json.Marshal refuses the key.
+// Read the raw value with string(key).
 type IdempotencyKey string
+
+// errIdempotencyKeyMarshal is returned by IdempotencyKey.MarshalJSON. It never
+// contains the key.
+var errIdempotencyKeyMarshal = errors.New("bridge: an IdempotencyKey is not JSON-encoded; use string(key)")
 
 // Valid reports whether the key is non-blank and holds no control characters
 // such as CR, LF, NUL or tab. Refusing control characters is the defence
@@ -43,4 +48,11 @@ func (k IdempotencyKey) Format(state fmt.State, _ rune) {
 // LogValue returns [REDACTED] so slog never prints the key.
 func (k IdempotencyKey) LogValue() slog.Value {
 	return slog.StringValue(redacted)
+}
+
+// MarshalJSON always returns an error, so neither json.Marshal nor slog's
+// JSON handler can write the key, and no JSON can persist a placeholder in its
+// place. Encode string(key) instead.
+func (k IdempotencyKey) MarshalJSON() ([]byte, error) {
+	return nil, errIdempotencyKeyMarshal
 }

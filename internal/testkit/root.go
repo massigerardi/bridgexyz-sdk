@@ -1,6 +1,7 @@
 // Package testkit holds test helpers that more than one package needs:
-// module-root paths for testdata/ and .env.test (Root, Path) and, from
-// FND-10, the formatter outputs of the redaction tests (RedactionOutputs).
+// module-root paths for testdata/ and .env.test (Root, Path), and the
+// formatter outputs and leak check of the redaction tests (RedactionOutputs,
+// ContainsSecret).
 package testkit
 
 import (
