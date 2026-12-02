@@ -46,7 +46,9 @@ func (c *Client) checkPolicy(request Request) error {
 
 // checkPath refuses a path that does not start with "/", holds "?", "#", "\",
 // whitespace or a control character, or has a segment that is empty, cannot
-// be unescaped, or unescapes to "." or "..". The error never contains path.
+// be unescaped, unescapes to "." or "..", or unescapes to text holding a
+// control character (such as %0A or %00). An escaped space (%20) is accepted.
+// The error never contains path.
 func checkPath(path string) error {
 	invalid := &shared.ValidationError{
 		Field:   "path",
@@ -58,7 +60,7 @@ func checkPath(path string) error {
 	}
 	for segment := range strings.SplitSeq(rest, "/") {
 		unescaped, err := url.PathUnescape(segment)
-		if err != nil || segment == "" || unescaped == "." || unescaped == ".." {
+		if err != nil || segment == "" || unescaped == "." || unescaped == ".." || strings.ContainsFunc(unescaped, unicode.IsControl) {
 			return invalid
 		}
 	}
