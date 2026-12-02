@@ -4,6 +4,8 @@ import (
 	"net/url"
 	"testing"
 	"time"
+
+	"github.com/massigerardi/bridge-sdk/shared"
 )
 
 func TestSetString(t *testing.T) {
@@ -81,6 +83,27 @@ func TestSetMillis(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			query := url.Values{}
 			SetMillis(query, "updated_after_ms", test.value)
+			if got := query.Encode(); got != test.want {
+				t.Errorf("Encode() = %q, want %q", got, test.want)
+			}
+		})
+	}
+}
+
+func TestSetCursorParams(t *testing.T) {
+	tests := []struct {
+		name   string
+		cursor shared.CursorParams
+		want   string
+	}{
+		{name: "limit and starting_after", cursor: shared.CursorParams{Limit: 25, StartingAfter: "a"}, want: "limit=25&starting_after=a"},
+		{name: "ending_before", cursor: shared.CursorParams{EndingBefore: "b"}, want: "ending_before=b"},
+		{name: "zero value omitted", cursor: shared.CursorParams{}, want: ""},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			query := url.Values{}
+			SetCursorParams(query, test.cursor)
 			if got := query.Encode(); got != test.want {
 				t.Errorf("Encode() = %q, want %q", got, test.want)
 			}
