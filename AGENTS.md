@@ -138,7 +138,8 @@ Spec drift check, manual only and never run in CI (D-13):
   CD-23).
 - Money is `shared.Amount`, a JSON string. Optional amounts are `*Amount` with
   `omitempty`, never `omitzero`. Times are `shared.Timestamp`, dates
-  `shared.Date`, clearable fields `shared.Nullable[T]`, lists
+  `shared.Date`, clearable fields `shared.Nullable[T]` tagged `omitzero` and
+  built with `shared.Null[T]()` or `shared.Some(v)`, lists
   `shared.Page[T]{Count, Data}` with no `HasMore`. Enums are open string types:
   unknown values decode without error.
 - Local refusals return `*shared.ValidationError` (or a documented sentinel)
