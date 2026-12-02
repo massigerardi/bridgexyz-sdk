@@ -1,0 +1,4 @@
+{
+  "error": "Bad Idempotency Key",
+  "message": "Your idempotency key has already been used on another request"
+}
