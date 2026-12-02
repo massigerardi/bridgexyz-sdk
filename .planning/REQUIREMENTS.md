@@ -37,7 +37,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-09**: Any request whose path contains a `simulate_*` segment is refused synchronously on a live-host client, before any network call. This holds for service methods and for `Client.Do` alike.
 - [ ] **FND-10**: `Client`, `IdempotencyKey`-bearing params and every type carrying credentials or PII (API key, identity data, bank and account numbers, addresses) never print it through `%v`, `%+v`, `%#v`, `slog` or a wrapped `*url.Error`. A test checks each formatter for each such type.
 - [x] **FND-11**: Offline test harness: `internal/fakeserver` serves literal JSON fixtures through an `http.RoundTripper` that rewrites the host (and asserts it was the real Bridge host). It checks the header rules (Api-Key, Idempotency-Key present or absent per route, no body on bodiless POSTs) with its own independent rule table. The pattern is documented in `AGENTS.md`.
-- [ ] **FND-12**: Sandbox test harness: `internal/dotenv` loads `.env.test`, and variables already set in the environment win. Sandbox tests run only with `BRIDGE_SANDBOX=1` (state-changing tests also need `BRIDGE_SANDBOX_WRITE=1`) and skip with a clear message otherwise. Helpers generate unique idempotency keys and emails. `.env.test.example` is committed and `.env.test` is gitignored.
+- [x] **FND-12**: Sandbox test harness: `internal/dotenv` loads `.env.test`, and variables already set in the environment win. Sandbox tests run only with `BRIDGE_SANDBOX=1` (state-changing tests also need `BRIDGE_SANDBOX_WRITE=1`) and skip with a clear message otherwise. Helpers generate unique idempotency keys and emails. `.env.test.example` is committed and `.env.test` is gitignored.
 - [ ] **FND-13**: Developer gets list responses as `shared.Page[T]{Count, Data}` (no `HasMore`: Bridge has none) with cursor params (`Limit`, `StartingAfter`, `EndingBefore`, mutually exclusive cursors validated locally). `internal/pagination.All[T]` yields an `iter.Seq2[T, error]`. It sends `limit` explicitly, stops on a short or empty page, detects a stalled cursor, and refuses filters that Bridge forbids combining with cursors on that endpoint.
 - [ ] **FND-14**: The root `Client` is pre-wired with all 12 service fields (`Customers`, `AssociatedPersons`, `KYCLinks`, `ExternalAccounts`, `Wallets`, `VirtualAccounts`, `Transfers`, `LiquidationAddresses`, `StaticMemos`, `PrefundedAccounts`, `ExchangeRates`, `Webhooks`), each backed by a stub package, so later service jobs never edit `bridge.go`.
 - [ ] **FND-15**: Developer can call any endpoint through `Client.Do(ctx, method, path, body, idempotencyKey, out)`. It goes through the same transport, so the host guard, idempotency rules, keyless allowlist, simulate refusal and path validation all apply.
@@ -241,7 +241,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-09 | Phase 1 | Complete |
 | FND-10 | Phase 1 | Pending |
 | FND-11 | Phase 1 | Complete |
-| FND-12 | Phase 1 | Pending |
+| FND-12 | Phase 1 | Complete |
 | FND-13 | Phase 1 | Pending |
 | FND-14 | Phase 1 | Pending |
 | FND-15 | Phase 1 | Pending |
