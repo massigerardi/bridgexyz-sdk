@@ -14,7 +14,9 @@
 //
 // Sandbox API keys start with sk-test and are used with WithSandbox(). Without
 // it, requests go to the live API. New refuses a key that does not match the
-// host, and a blank key, before any network call.
+// host, and a blank key, before any network call. Requests to sandbox-only
+// simulate_ endpoints are refused on a live client with shared.ErrSandboxOnly
+// before any network call.
 //
 // Requires Go 1.26 or later.
 //

@@ -35,8 +35,10 @@ type Request struct {
 // decodes a non-empty 2xx JSON body into out when out is non-nil.
 //
 // The policy runs before the body is encoded and before any network call, in
-// this order: path check, method allowlist, body rules, idempotency. A refusal
-// returns *shared.ValidationError or a shared sentinel and makes no HTTP call.
+// this order: path check, method allowlist, body rules, simulate_ refusal on a
+// live client, idempotency. A live client refuses any path with a simulate_
+// segment with shared.ErrSandboxOnly. A refusal returns
+// *shared.ValidationError or a shared sentinel and makes no HTTP call.
 // A non-nil Body is encoded once, so every send of the request carries the
 // same bytes.
 //
