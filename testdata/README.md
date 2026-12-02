@@ -57,3 +57,5 @@ Source is one of `sandbox`, `spec`, `docs-derived` or `schema-derived`.
 | `errors/429_rate_limited.json` | docs-derived | Blinx `seed-429-rate-limited.json`, a docs seed (CD-21): `go run ./internal/cmd/scrubfixtures -in $BLINX/service/test/fixtures/bridge/seed-429-rate-limited.json -out testdata/errors/429_rate_limited.json` | n/a |
 | `errors/500_unexpected.json` | spec | Verbatim example value of `components.responses.UnexpectedError` in `spec/bridge-openapi.json` | n/a |
 | `errors/500_empty.json` | schema-derived | Hand-written empty object (CD-21) | n/a |
+| `sandbox/exchangerates/get_usd_mxn.json` | sandbox | Blinx `s00-exchange-rates.json`: `go run ./internal/cmd/scrubfixtures -in $BLINX/service/test/fixtures/bridge/s00-exchange-rates.json -out testdata/sandbox/exchangerates/get_usd_mxn.json` | 2026-10-27 |
+| `spec/exchangerates/get.json` | spec | Assembled from the per-property examples of the 200 schema of `paths./exchange_rates.get` in `spec/bridge-openapi.json` | n/a |

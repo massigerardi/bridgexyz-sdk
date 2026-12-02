@@ -151,3 +151,30 @@ func TestLoad_EmptyKeyErrorOmitsValue(t *testing.T) {
 		t.Errorf("err = %q, must not contain the line's text", err)
 	}
 }
+
+// unsetForTest unsets key for the rest of the test and restores its original
+// state, set or absent, when the test finishes.
+func unsetForTest(t *testing.T, key string) {
+	t.Helper()
+	t.Setenv(key, "")
+	if err := os.Unsetenv(key); err != nil {
+		t.Fatalf("unset %s: %v", key, err)
+	}
+}
+
+func TestLoad_NeverSetsGateFlags(t *testing.T) {
+	unsetForTest(t, "BRIDGE_SANDBOX")
+	unsetForTest(t, "BRIDGE_SANDBOX_WRITE")
+	unsetOnCleanup(t, "BRIDGE_DOTENV_T10_A")
+	path := writeFixture(t, "BRIDGE_SANDBOX=1\nBRIDGE_SANDBOX_WRITE=1\nBRIDGE_DOTENV_T10_A=alpha\n")
+
+	if err := Load(path); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"BRIDGE_SANDBOX", "BRIDGE_SANDBOX_WRITE"} {
+		if _, present := os.LookupEnv(key); present {
+			t.Errorf("%s is set from the file, want it absent", key)
+		}
+	}
+	assertEnv(t, "BRIDGE_DOTENV_T10_A", "alpha")
+}
