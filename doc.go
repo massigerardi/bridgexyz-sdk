@@ -13,7 +13,8 @@
 //	rate, err := client.ExchangeRates.Get(ctx, shared.CurrencyUSD, shared.CurrencyMXN)
 //
 // Sandbox API keys start with sk-test and are used with WithSandbox(). Without
-// it, requests go to the live API.
+// it, requests go to the live API. New refuses a key that does not match the
+// host, and a blank key, before any network call.
 //
 // Requires Go 1.26 or later.
 package bridge
