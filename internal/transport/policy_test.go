@@ -95,6 +95,7 @@ func TestCheckPath(t *testing.T) {
 	refused := []string{
 		"", "x", "/", "/a//b", "/a/", "/a?b", "/a#b", "/a\\b", "/a b", "/a\x01",
 		"/a/.", "/a/..", "/a/%2e%2e", "/a/%2E", "/a/%zz",
+		"/a/%0A", "/a/%0d%0a", "/a/%00", "/a/x%7F",
 	}
 	for _, path := range refused {
 		t.Run("refuses "+path, func(t *testing.T) {
@@ -108,7 +109,7 @@ func TestCheckPath(t *testing.T) {
 			}
 		})
 	}
-	for _, path := range []string{"/customers/cus_1/wallets", "/customers/a%2Fb"} {
+	for _, path := range []string{"/customers/cus_1/wallets", "/customers/a%2Fb", "/a/b%20c"} {
 		t.Run("accepts "+path, func(t *testing.T) {
 			if err := checkPath(path); err != nil {
 				t.Errorf("error = %v, want nil", err)
