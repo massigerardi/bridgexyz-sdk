@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -137,15 +136,18 @@ func readCapped(body io.Reader) ([]byte, error) {
 
 // withoutQuery returns a copy of the *url.Error that http.Client.Do returns,
 // with the query removed from its URL so the error text never echoes query
-// parameters. The wrapped error chain is kept. Other errors are returned as
-// is.
+// parameters. A *url.Error directly nested in its Err, as when the caller's
+// RoundTripper returns one, is copied and stripped the same way, recursively.
+// The caller's errors are never mutated and the wrapped error chain is kept.
+// Other errors are returned as is.
 func withoutQuery(err error) error {
-	urlErr, ok := errors.AsType[*url.Error](err)
+	urlErr, ok := err.(*url.Error) //nolint:errorlint // only a *url.Error itself is stripped; other wrappers are left as is
 	if !ok {
 		return err
 	}
 	stripped := *urlErr
 	stripped.URL, _, _ = strings.Cut(urlErr.URL, "?")
+	stripped.Err = withoutQuery(urlErr.Err)
 	return &stripped
 }
 
