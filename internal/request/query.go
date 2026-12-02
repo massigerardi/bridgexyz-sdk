@@ -4,6 +4,8 @@ import (
 	"net/url"
 	"strconv"
 	"time"
+
+	"github.com/massigerardi/bridge-sdk/shared"
 )
 
 // SetString sets key to value in query. An empty value adds nothing.
@@ -38,6 +40,14 @@ func SetMillis(query url.Values, key string, value time.Time) {
 		return
 	}
 	query.Set(key, strconv.FormatInt(value.UnixMilli(), 10))
+}
+
+// SetCursorParams sets limit, starting_after and ending_before from cursor in
+// query. Unset values add nothing.
+func SetCursorParams(query url.Values, cursor shared.CursorParams) {
+	SetInt(query, "limit", cursor.Limit)
+	SetString(query, "starting_after", cursor.StartingAfter)
+	SetString(query, "ending_before", cursor.EndingBefore)
 }
 
 // AddStrings adds the literal key (brackets included, such as
