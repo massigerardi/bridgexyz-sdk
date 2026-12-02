@@ -1,0 +1,15 @@
+// Package staticmemos covers the Static Memos group of the Bridge API.
+// Integrators reach it through bridge.Client.StaticMemos.
+package staticmemos
+
+import "github.com/massigerardi/bridge-sdk/internal/transport"
+
+// Service covers the Static Memos group of the Bridge API.
+type Service struct{ client *transport.Client }
+
+// NewService returns the Static Memos service that sends every request through
+// client. It is called by bridge.New; integrators use Client.StaticMemos
+// instead.
+func NewService(client *transport.Client) *Service {
+	return &Service{client: client}
+}
