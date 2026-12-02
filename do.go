@@ -21,9 +21,9 @@ import (
 // The method is GET, POST, PUT or DELETE in upper case. Every POST needs a
 // caller-owned idempotencyKey, except the external account verify POST, which
 // takes neither a key nor a body. GET, PUT and DELETE take no key. A POST with
-// a nil body is sent keyed and bodiless. A path with a simulate_ segment is
-// refused on a live client with shared.ErrSandboxOnly. Every refusal happens
-// before any network call.
+// a nil body is sent keyed and bodiless. A path to a sandbox-only simulate
+// endpoint is refused on a live client with shared.ErrSandboxOnly (CD-26).
+// Every refusal happens before any network call.
 //
 // A status of 300 or more returns *shared.APIError. A non-empty 2xx body is
 // decoded into out; a nil out discards the body, and out may be a
