@@ -1,0 +1,8 @@
+{
+  "code": "invalid_parameters",
+  "message": "Invalid parameters",
+  "source": {
+    "location": "body",
+    "key": "amount,currency"
+  }
+}

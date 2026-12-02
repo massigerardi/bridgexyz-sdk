@@ -1,0 +1,4 @@
+{
+  "code": "resource_state_conflict",
+  "message": "Another transfer or balance update is currently in progress for this funding source. Please retry this request."
+}

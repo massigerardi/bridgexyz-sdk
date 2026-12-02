@@ -1,0 +1,10 @@
+{
+  "code": "invalid_parameters",
+  "message": "Please resubmit the following parameters that are either missing or invalid",
+  "source": {
+    "key": {
+      "destination.amount": "X1"
+    },
+    "location": "body"
+  }
+}
