@@ -1,9 +1,9 @@
 ---
-status: partial
+status: complete
 phase: 01-foundations
 source: [factory jobs 001-020 (no SUMMARY.md: Phase 1 was built by the software factory), 01-VALIDATION.md, REQUIREMENTS.md]
 started: 2026-12-02T13:42:24Z
-updated: 2026-12-02T13:52:47.705Z
+updated: 2026-12-02T15:11:26.929Z
 ---
 
 ## Current Test
@@ -150,9 +150,7 @@ result: pass
 
 ### 24. CI green on the Go 1.26 and 1.27 matrix
 expected: After pushing a branch, the GitHub Actions `ci.yml` run is green on both the 1.26.x and 1.27.x rows (vet, race tests, lint, govulncheck, tidy check).
-result: blocked
-blocked_by: other
-reason: "there is not a remote origin for repo"
+result: pass
 
 ### 25. Decision: IdempotencyKey refuses JSON encoding
 expected: You accept that `json.Marshal` of a `shared.IdempotencyKey` (or a struct holding one) returns an error rather than writing `"[REDACTED]"`, so keys can never leak through slog JSON or be silently replaced by a constant.
@@ -169,11 +167,11 @@ result: pass
 ## Summary
 
 total: 27
-passed: 26
+passed: 27
 issues: 0
 pending: 0
 skipped: 0
-blocked: 1
+blocked: 0
 
 ## Gaps
 
