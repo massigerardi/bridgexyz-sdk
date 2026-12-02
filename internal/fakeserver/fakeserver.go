@@ -1,8 +1,9 @@
 // Package fakeserver is the offline stand-in for the Bridge API in tests. It
 // serves literal JSON fixtures from the module-root testdata/ for exact
 // "METHOD /escaped/path" routes, records every request, and reports every
-// broken header rule. Its rules are written independently of
-// internal/transport, so a transport bug cannot hide behind a shared rule.
+// broken header rule. Its rules are written independently of the SDK's
+// transport and never import it, so a transport bug cannot hide behind a
+// shared rule.
 //
 // The client from HTTPClient accepts only https://api.sandbox.bridge.xyz/v0/
 // URLs and sends a rewritten copy of each request to the local server, so no
