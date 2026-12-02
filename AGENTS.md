@@ -72,7 +72,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | Package | Holds |
   |---|---|
   | root `bridge` | `Client`, `New` and the options. Wiring only. |
-  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `Raw`, `IdempotencyKey`, `Address`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
+  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
   | `customers`, `associatedpersons`, `kyclinks`, `externalaccounts`, `wallets`, `virtualaccounts`, `transfers`, `liquidationaddresses`, `staticmemos`, `prefundedaccounts`, `exchangerates`, `webhooks` | The 12 services, one `Service` each with its own params, response types and paths. `webhooks` is the webhook management service (endpoints, events, logs) |
   | `webhook` | Inbound webhook verification and event decoding. It sends no request and has no network access |
   | `webhook/webhooktest` | Signing helpers for integrators' webhook handler tests |
@@ -142,6 +142,12 @@ Spec drift check, manual only and never run in CI (D-13):
   built with `shared.Null[T]()` or `shared.Some(v)`, lists
   `shared.Page[T]{Count, Data}` with no `HasMore`. Enums are open string types:
   unknown values decode without error.
+- Cursor lists: a service's list params embed `shared.CursorParams`. `List`
+  calls `Validate` and builds the query with `request.SetCursorParams`. `All`
+  returns `pagination.Fail` when the params are invalid, or set a cursor or a
+  filter Bridge forbids alongside a cursor (CD-25). Otherwise it returns
+  `pagination.All` with a `fetch` that copies the params and overwrites their
+  `CursorParams` with the one it receives.
 - Local refusals return `*shared.ValidationError` (or a documented sentinel)
   before any I/O. A status ≥ 300 returns `*shared.APIError` (CD-15). A 2xx or
   5xx body that cannot be read or decoded returns
