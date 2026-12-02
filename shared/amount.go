@@ -25,7 +25,8 @@ const maxAmountExponent = 10000
 // exponent magnitude exceeds 10000.
 //
 // Optional amounts are *Amount with omitempty, never omitzero: the promoted
-// IsZero would drop a genuine zero amount.
+// IsZero would drop a genuine zero amount. Compare amounts with Equal, never
+// with == or reflect.DeepEqual.
 type Amount struct{ decimal.Decimal }
 
 // MarshalJSON encodes the amount as a JSON string with its own scale and
