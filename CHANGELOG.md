@@ -13,3 +13,4 @@ All notable changes to this project are documented in this file. The format is b
 - Manual spec drift check `go run ./internal/cmd/specdrift`, which exits 1 only when in-scope paths or schemas change (SPEC-03).
 - Typed errors: `*shared.APIError` whose `Error()` never shows Bridge's message or body, predicates such as `IsNotFound` and `IsIdempotencyConflict`, sentinel errors, `*shared.ValidationError` and `*shared.UnreadableResponseError` (FND-04).
 - `bridge.New` key/host guard (`ErrAPIKeyRequired`, `ErrKeyHostMismatch`), `bridge.Version` in the `User-Agent`, no base-URL option, redirects never followed and response bodies capped at 10 MiB (FND-03).
+- Value types in `shared`: string-encoded `Amount` that keeps the caller's scale, `Timestamp`, `Date`, `Nullable[T]` and `IdempotencyKey` (FND-05).
