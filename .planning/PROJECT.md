@@ -12,14 +12,14 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ **Foundations**: client with `New(apiKey, opts...)` and functional options, `Api-Key` auth, sandbox/live host chosen only by option (no base-URL override; tests inject `*http.Client`), key/host guard (an `sk-test` key on the live host, or a non-test key on the sandbox host, is refused before any network), typed `*APIError` / `*ValidationError`, decimal `Amount` type, tolerant timestamp type, path-segment escaping that refuses blank and dot-segment ids, response body size limit, secrets never leaked through `%v` or logs — Phase 1
+- ✓ **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. Bodiless POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) still carry a key. GET/PUT/DELETE never send one. No retry loop in the SDK — Phase 1
+- ✓ **Exchange Rates**: get rate for a currency pair — Phase 1
 
 ### Active
 
 <!-- v0.x scope. Hypotheses until verified against the sandbox. -->
 
-- [ ] **Foundations**: client with `New(apiKey, opts...)` and functional options, `Api-Key` auth, sandbox/live host chosen only by option (no base-URL override; tests inject `*http.Client`), key/host guard (an `sk-test` key on the live host, or a non-test key on the sandbox host, is refused before any network), typed `*APIError` / `*ValidationError`, decimal `Amount` type, tolerant timestamp type, path-segment escaping that refuses blank and dot-segment ids, response body size limit, secrets never leaked through `%v` or logs
-- [ ] **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. Bodiless POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) still carry a key. GET/PUT/DELETE never send one. No retry loop in the SDK
 - [ ] **Customers**: create, get, list, update, delete, ToS links (`POST /customers/tos_links`, `GET /customers/{id}/tos_acceptance_link`), per-customer KYC link, sandbox-only `simulate_kyc_approval`
 - [ ] **Associated Persons**: list, create, get, update, delete (customer-scoped)
 - [ ] **KYC Links**: create, get, list
@@ -30,10 +30,9 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 - [ ] **Liquidation Addresses**: create, get, list (customer-scoped and global), update, balances, drains (list, global, pending, execute)
 - [ ] **Static Memos**: create, get, list (customer-scoped and global), update, history
 - [ ] **Prefunded Accounts**: list, get, history
-- [ ] **Exchange Rates**: get rate for a currency pair
 - [ ] **Webhooks (management)**: create, list, update, delete, logs, events, redeliver an event (`send`), global webhook events
 - [ ] **Webhooks (incoming)**: verify `x-webhook-signature: t=<ms>,v0=<base64>` (RSA-SHA256 over the SHA-256 digest of `"<t>." + raw body`), reject stale timestamps, typed event parsing, a verifying `http.Handler`, and test helpers that sign fixtures with a throwaway RSA key
-- [ ] **Extras**: `iter.Seq2` auto-pagination over Bridge cursor lists, `Client.Do` escape hatch (still enforces the host guard and idempotency rules), typed status enums with `IsTerminal()` (transfers, KYC, virtual accounts, drains)
+- [ ] **Extras**: `iter.Seq2` auto-pagination over Bridge cursor lists, `Client.Do` escape hatch (still enforces the host guard and idempotency rules), typed status enums with `IsTerminal()` (transfers, KYC, virtual accounts, drains). *(Phase 1 shipped the pagination engine and `Client.Do`; per-service iterators and `IsTerminal()` remain.)*
 - [ ] Opt-in sandbox integration tests for every in-scope endpoint, with credentials from `.env.test`
 - [ ] Open-source release quality: GitHub Actions CI, a runnable example per service, full godoc, README with a coverage table, CHANGELOG and CONTRIBUTING, and a v0.x tag
 
@@ -80,16 +79,19 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Module `github.com/massigerardi/bridge-sdk`, package `bridge` | User's personal GitHub namespace for the public release | — Pending |
+| Module `github.com/massigerardi/bridge-sdk`, package `bridge` | User's personal GitHub namespace for the public release | ⚠️ Revisit — the GitHub repo is `massigerardi/bridgexyz-sdk`; module path and repo name must match before the first tag |
 | v0.x scope = Blinx facade + completion of its 9 groups + liquidation addresses + static memos + prefunded accounts | Real usage defines the core, and the gaps integrators expect come with it. Cards/Plaid/fees etc. come later | — Pending |
-| Required caller-supplied idempotency key on every POST, with a keyless allowlist | A replay is only safe when the key is deterministic. Blinx proved `verify` refuses a key | — Pending |
-| Key/host guard and no base-URL override | Prevents sending a sandbox key to live or a live key to the sandbox. An override would bypass the guard | — Pending |
-| Sandbox-only `simulate_*` methods refuse a live client synchronously | Prevents fake money movement calls against production | — Pending |
+| Required caller-supplied idempotency key on every POST, with a keyless allowlist | A replay is only safe when the key is deterministic. Blinx proved `verify` refuses a key | ✓ Good — enforced in `transport.Send` before any I/O (Phase 1, FND-08) |
+| Key/host guard and no base-URL override | Prevents sending a sandbox key to live or a live key to the sandbox. An override would bypass the guard | ✓ Good — guard + AST test; tests use an in-memory RoundTripper (Phase 1, FND-03/11) |
+| Sandbox-only `simulate_*` methods refuse a live client synchronously | Prevents fake money movement calls against production | ✓ Good — refused in transport for services and `Client.Do` (Phase 1, FND-09) |
 | Keep undocumented `simulate_deposit` endpoints, flagged in godoc | Essential for end-to-end sandbox tests. Blinx verified they work | — Pending |
 | Public Bridge OpenAPI spec as the contract source, with the sandbox as the final word | The public spec is the current, citable source for an open-source SDK | — Pending |
-| No retry loop in the SDK | A transport retry cannot know whether a write landed. Callers retry with the same idempotency key | — Pending |
+| No retry loop in the SDK | A transport retry cannot know whether a write landed. Callers retry with the same idempotency key | ✓ Good — single attempt, tested (Phase 1) |
 | Extras in v0.x: webhook handler and test helpers, iterators, `Client.Do`, status helpers | Same full first release as yellowcard-sdk | — Pending |
-| Execute through the software factory, one requirement per job | Each change gets a spec, a 4-lens review and an approval gate | — Pending |
+| Execute through the software factory, one requirement per job | Each change gets a spec, a 4-lens review and an approval gate | ✓ Good — Phase 1's 20 requirements shipped this way; GSD SUMMARY.md files are written retroactively from factory jobs |
+| `IdempotencyKey` refuses JSON encoding | Keys must never leak via slog JSON or be silently replaced by a constant placeholder | ✓ Accepted in Phase 1 UAT |
+| Every SDK type holding a `shared.Address` implements its own `LogValue`; caller structs are the caller's responsibility | Address JSON is Bridge's request body, so it cannot be redacted at the JSON level | ✓ Accepted in Phase 1 UAT |
+| Resource ids stay in error text; queries and Bridge message/body never do | Ids are needed for debugging and are not treated as PII | ✓ Accepted in Phase 1 UAT |
 
 ## Evolution
 
@@ -109,4 +111,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-01 after initialization*
+*Last updated: 2026-12-02 after Phase 1*

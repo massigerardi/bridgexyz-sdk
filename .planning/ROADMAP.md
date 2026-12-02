@@ -12,7 +12,7 @@ The first public release (v0.x) builds a Go SDK whose every call is proven again
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundations** - Contract files, the transport choke point with every safety rule, shared types, test harnesses and a pre-wired client; the gate is a real sandbox exchange-rate GET
+- [x] **Phase 1: Foundations** - Contract files, the transport choke point with every safety rule, shared types, test harnesses and a pre-wired client; the gate is a real sandbox exchange-rate GET (completed 2026-12-02)
 - [ ] **Phase 2: Inbound Webhooks** - Signature verification with the Go double hash, staleness check, typed events, a verifying handler and signing test helpers
 - [ ] **Phase 3: Onboarding** - Customers, associated persons and KYC links, plus the sandbox KYC approval every later sandbox test builds on
 - [ ] **Phase 4: Accounts** - External accounts (including keyless `verify`), custodial wallets and virtual accounts, with sandbox deposits
@@ -61,49 +61,49 @@ These apply to every requirement in Phases 3 to 6 and are not repeated in each p
 **Factory queue**: `FND-01 → FND-02 → {SPEC-01, FND-04, FND-05, FND-07}`; `SPEC-01 → {SPEC-02, SPEC-03}`; `{SPEC-01, FND-05} → FND-06`; `FND-04 → FND-03`*; `{FND-03*, FND-04, FND-05, FND-07} → FND-08 → {FND-09, FND-10, FND-11, FND-14, FND-15, FND-16}`; `FND-11 → FND-12`; `{FND-05, FND-11} → FND-13`; `{FND-06*, FND-12, FND-14, FND-16*} → FX-01`. Items marked * are roadmap additions to the `REQUIREMENTS.md` list: FND-03 (`New`, options, host guard) is missing there and sits between the error types and the transport policy; FX-01 also waits on the shared enums and the raw-JSON accessor, so the gate's types need no retrofit.
 **Note**: The Definition of Done asks every job, from the first, to add a `CHANGELOG.md` `[Unreleased]` entry, so FND-01's job should create `CHANGELOG.md`. REL-05 completes it.
 **Research**: Not needed. STACK.md and ARCHITECTURE.md specify it in full, and the sibling SDK shipped the same layout.
-**Plans:** 21 plans in 10 waves
+**Plans:** 21/21 plans complete in 10 waves
 
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — Tracer (New → transport → ExchangeRates.Get, offline) + module (FND-01)
+- [x] 01-01-PLAN.md — Tracer (New → transport → ExchangeRates.Get, offline) + module (FND-01)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — Lint config, CI matrix, CHANGELOG.md with merge=union, root package doc (FND-01)
+- [x] 01-02-PLAN.md — Lint config, CI matrix, CHANGELOG.md with merge=union, root package doc (FND-01)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-03-PLAN.md — AGENTS.md, import-direction test, testkit.Root (FND-02)
+- [x] 01-03-PLAN.md — AGENTS.md, import-direction test, testkit.Root (FND-02)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 01-04-PLAN.md — Vendored spec pinned by SHA-256, docs/SCHEMA-MAP.md, schemamap parser (SPEC-01)
-- [ ] 01-05-PLAN.md — APIError (D-04..D-08), predicates, sentinels, envelope decoder (FND-04)
-- [ ] 01-06-PLAN.md — Amount hardening, Timestamp, Date, Nullable[T] (FND-05)
-- [ ] 01-07-PLAN.md — IdempotencyKey with validation and redaction (FND-05)
+- [x] 01-04-PLAN.md — Vendored spec pinned by SHA-256, docs/SCHEMA-MAP.md, schemamap parser (SPEC-01)
+- [x] 01-05-PLAN.md — APIError (D-04..D-08), predicates, sentinels, envelope decoder (FND-04)
+- [x] 01-06-PLAN.md — Amount hardening, Timestamp, Date, Nullable[T] (FND-05)
+- [x] 01-07-PLAN.md — IdempotencyKey with validation and redaction (FND-05)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 01-08-PLAN.md — PathSegment, Path, url.Values query helpers (FND-07)
-- [ ] 01-09-PLAN.md — CONTRACT-DECISIONS CD-1..CD-30 and the manual specdrift tool (SPEC-02, SPEC-03)
-- [ ] 01-10-PLAN.md — Cross-service open enums and redacted Address (FND-06)
-- [ ] 01-11-PLAN.md — Key/host guard, copied client, no redirects, 10 MiB cap, typed errors in Send, options (FND-03)
+- [x] 01-08-PLAN.md — PathSegment, Path, url.Values query helpers (FND-07)
+- [x] 01-09-PLAN.md — CONTRACT-DECISIONS CD-1..CD-30 and the manual specdrift tool (SPEC-02, SPEC-03)
+- [x] 01-10-PLAN.md — Cross-service open enums and redacted Address (FND-06)
+- [x] 01-11-PLAN.md — Key/host guard, copied client, no redirects, 10 MiB cap, typed errors in Send, options (FND-03)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 01-12-PLAN.md — Send policy choke point, typed verbs, simulate refusal (FND-08, FND-09)
+- [x] 01-12-PLAN.md — Send policy choke point, typed verbs, simulate refusal (FND-08, FND-09)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 01-13-PLAN.md — Fake server, scrubfixtures, fixture leak scan, testdata rules (FND-11)
-- [ ] 01-15-PLAN.md — 12 stub service packages pre-wired on Client (FND-14)
-- [ ] 01-16-PLAN.md — shared.Raw / RawJSON and Client.Do (FND-16, FND-15)
+- [x] 01-13-PLAN.md — Fake server, scrubfixtures, fixture leak scan, testdata rules (FND-11)
+- [x] 01-15-PLAN.md — 12 stub service packages pre-wired on Client (FND-14)
+- [x] 01-16-PLAN.md — shared.Raw / RawJSON and Client.Do (FND-16, FND-15)
 
 **Wave 8** *(blocked on Wave 7 completion)*
-- [ ] 01-14-PLAN.md — D-10 error fixtures ported with the scrub tool, decode test (FND-11)
-- [ ] 01-17-PLAN.md — dotenv, sandboxtest gating and helpers, .env.test.example (FND-12)
-- [ ] 01-18-PLAN.md — Page[T], CursorParams, pagination.All (FND-13)
-- [ ] 01-19-PLAN.md — Redaction harness and formatter tests for every secret- or PII-bearing type (FND-10)
+- [x] 01-14-PLAN.md — D-10 error fixtures ported with the scrub tool, decode test (FND-11)
+- [x] 01-17-PLAN.md — dotenv, sandboxtest gating and helpers, .env.test.example (FND-12)
+- [x] 01-18-PLAN.md — Page[T], CursorParams, pagination.All (FND-13)
+- [x] 01-19-PLAN.md — Redaction harness and formatter tests for every secret- or PII-bearing type (FND-10)
 
 **Wave 9** *(blocked on Wave 8 completion)*
-- [ ] 01-20-PLAN.md — FX-01 complete offline and sandbox gate tests (FX-01)
+- [x] 01-20-PLAN.md — FX-01 complete offline and sandbox gate tests (FX-01)
 
 **Wave 10** *(blocked on Wave 9 completion)*
-- [ ] 01-21-PLAN.md — Human creates .env.test; real sandbox gate run; record verified decisions (FX-01)
+- [x] 01-21-PLAN.md — Human creates .env.test; real sandbox gate run; record verified decisions (FX-01)
 
 Each plan appends its own requirement's `CHANGELOG.md` `[Unreleased]` line (Definition of Done item 6); `.gitattributes` marks CHANGELOG.md `merge=union` so parallel jobs merge their lines cleanly.
 
@@ -198,7 +198,7 @@ Phase 1 starts alone. Once FND-04 and FND-05 merge, Phase 2 runs alongside the r
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundations | 0/18 | Planned | - |
+| 1. Foundations | 21/21 | Complete    | 2026-12-02 |
 | 2. Inbound Webhooks | 0/TBD | Not started | - |
 | 3. Onboarding | 0/TBD | Not started | - |
 | 4. Accounts | 0/TBD | Not started | - |
