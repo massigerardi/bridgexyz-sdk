@@ -219,6 +219,8 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   is checked against the fake server's own keyless regex. `ExpectEmptyBody` is
   declared per route, never in a central table.
 - Queries and bodies are asserted through `server.Recorded()`.
+- Fixtures are response bodies only. The status and response headers
+  (`X-Request-Id`, `Retry-After`) go on the `Route`.
 - Fixture folders:
   - `testdata/spec/<group>/<operation>.json`: verbatim spec examples.
   - `testdata/sandbox/<group>/<operation>.json`: Blinx sandbox captures,
