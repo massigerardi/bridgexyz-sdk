@@ -1,6 +1,7 @@
 package transport
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -23,22 +24,48 @@ type Request struct {
 	Method string
 	Path   string
 	Query  url.Values
+	// Body is encoded as the JSON request body. Nil means no body.
+	Body any
+	// IdempotencyKey is sent as the Idempotency-Key header. Only a POST
+	// outside the keyless allowlist carries one.
+	IdempotencyKey shared.IdempotencyKey
 }
 
-// Send executes request once and decodes a non-empty 2xx JSON body into out
-// when out is non-nil. A status of 300 or more returns *shared.APIError
-// (CD-15). A 2xx or 5xx body that cannot be read, or a 2xx body that cannot be
-// decoded, returns *shared.UnreadableResponseError.
+// Send checks request against the transport policy, executes it once and
+// decodes a non-empty 2xx JSON body into out when out is non-nil.
+//
+// The policy runs before the body is encoded and before any network call, in
+// this order: path check, method allowlist, body rules, idempotency. A refusal
+// returns *shared.ValidationError or a shared sentinel and makes no HTTP call.
+// A non-nil Body is encoded once, so every send of the request carries the
+// same bytes.
+//
+// The SDK never retries. Go's net/http may itself re-send a POST that carries
+// an Idempotency-Key, with or without a body, when a dead keep-alive
+// connection fails it before any response; Bridge de-duplicates by key, so
+// that is safe. The keyless external account verify POST is never re-sent that
+// way.
+//
+// A status of 300 or more returns *shared.APIError (CD-15). A 2xx or 5xx body
+// that cannot be read, or a 2xx body that cannot be decoded, returns
+// *shared.UnreadableResponseError.
 //
 // Response bodies are capped at 10 MiB: a longer body is never decoded and
 // returns an error wrapping shared.ErrResponseTooLarge. A transport failure
 // returns an error whose URL carries no query.
 func (c *Client) Send(ctx context.Context, request Request, out any) error {
+	if err := c.checkPolicy(request); err != nil {
+		return err
+	}
+	requestBody, err := encodeBody(request.Body)
+	if err != nil {
+		return err
+	}
 	target := c.baseURL() + request.Path
 	if len(request.Query) > 0 {
 		target += "?" + request.Query.Encode()
 	}
-	httpRequest, err := http.NewRequestWithContext(ctx, request.Method, target, nil)
+	httpRequest, err := http.NewRequestWithContext(ctx, request.Method, target, requestBody)
 	if err != nil {
 		return fmt.Errorf("bridge: build %s %s request: %w", request.Method, request.Path, err)
 	}
@@ -46,6 +73,10 @@ func (c *Client) Send(ctx context.Context, request Request, out any) error {
 	httpRequest.Header.Set("Accept", "application/json")
 	httpRequest.Header.Set("Content-Type", "application/json")
 	httpRequest.Header.Set("User-Agent", userAgent)
+	// checkPolicy allows a key only on a POST outside the keyless allowlist.
+	if request.IdempotencyKey != "" {
+		httpRequest.Header.Set("Idempotency-Key", string(request.IdempotencyKey))
+	}
 
 	response, err := c.http.Do(httpRequest)
 	if err != nil {
@@ -71,6 +102,19 @@ func (c *Client) Send(ctx context.Context, request Request, out any) error {
 		}
 	}
 	return nil
+}
+
+// encodeBody marshals body once and returns a *bytes.Reader, so
+// http.NewRequestWithContext sets GetBody. A nil body returns http.NoBody.
+func encodeBody(body any) (io.Reader, error) {
+	if body == nil {
+		return http.NoBody, nil
+	}
+	encoded, err := json.Marshal(body)
+	if err != nil {
+		return nil, fmt.Errorf("bridge: encode request body: %w", err)
+	}
+	return bytes.NewReader(encoded), nil
 }
 
 // readCapped reads at most maxResponseBytes from body and returns
@@ -104,9 +148,4 @@ func withoutQuery(err error) error {
 // request Bridge processed: a 2xx or a 5xx.
 func statusMayBeProcessed(status int) bool {
 	return (status >= 200 && status < 300) || (status >= 500 && status < 600)
-}
-
-// Get sends a GET request with query and decodes the response into out.
-func (c *Client) Get(ctx context.Context, path string, query url.Values, out any) error {
-	return c.Send(ctx, Request{Method: http.MethodGet, Path: path, Query: query}, out)
 }

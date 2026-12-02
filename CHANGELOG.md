@@ -16,3 +16,4 @@ All notable changes to this project are documented in this file. The format is b
 - Value types in `shared`: string-encoded `Amount` that keeps the caller's scale, `Timestamp`, `Date`, `Nullable[T]` and `IdempotencyKey` (FND-05).
 - Open cross-service enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement` with `IsKnown()`, and a `shared.Address` that never prints its contents (FND-06).
 - Path segments are validated and escaped before any request, and queries are built from `url.Values` with undefined filters omitted (FND-07).
+- One transport choke point: every POST needs a caller-supplied idempotency key, the external-account verify POST never sends one, bodiless POSTs send a key and no body, and the SDK never retries (FND-08).
