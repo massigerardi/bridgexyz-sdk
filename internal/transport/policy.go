@@ -24,11 +24,10 @@ var keylessPostPaths = []*regexp.Regexp{
 //  1. path check (checkPath);
 //  2. method allowlist: GET, POST, PUT or DELETE;
 //  3. body rules: GET and DELETE carry no body;
-//  4. idempotency: only a POST outside the keyless allowlist carries a key,
+//  4. simulate_ refusal: a live client refuses a path with a simulate_
+//     segment with shared.ErrSandboxOnly (CD-26);
+//  5. idempotency: only a POST outside the keyless allowlist carries a key,
 //     and it must carry a valid one.
-//
-// FND-09's refusal of simulate_ routes on a live client goes between the body
-// rules and idempotency, as AGENTS.md states.
 func (c *Client) checkPolicy(request Request) error {
 	if err := checkPath(request.Path); err != nil {
 		return err
@@ -38,6 +37,9 @@ func (c *Client) checkPolicy(request Request) error {
 	}
 	if err := checkBody(request); err != nil {
 		return err
+	}
+	if !c.sandbox && hasSimulateSegment(request.Path) {
+		return shared.ErrSandboxOnly
 	}
 	return checkIdempotency(request)
 }
@@ -61,6 +63,24 @@ func checkPath(path string) error {
 		}
 	}
 	return nil
+}
+
+// hasSimulateSegment reports whether the escaped path, unescaped once and
+// lower-cased, has a segment that starts with "simulate_". The whole path is
+// unescaped before it is split, so an escaped "/" cannot hide a simulate_
+// segment inside an id. A path that cannot be unescaped returns true, so the
+// check fails closed (CD-26).
+func hasSimulateSegment(path string) bool {
+	unescaped, err := url.PathUnescape(path)
+	if err != nil {
+		return true
+	}
+	for segment := range strings.SplitSeq(strings.ToLower(unescaped), "/") {
+		if strings.HasPrefix(segment, "simulate_") {
+			return true
+		}
+	}
+	return false
 }
 
 // isSpaceOrControl reports whether character is whitespace or a control
