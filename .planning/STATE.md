@@ -5,10 +5,10 @@ current_phase: 01
 current_phase_name: Foundations
 status: executing
 stopped_at: Phase 1 context gathered
-last_updated: "2026-12-01T16:03:20.632Z"
+last_updated: "2026-12-02T15:23:09.875Z"
 last_activity: 2026-12-01
 last_activity_desc: "Roadmap created: 7 phases, 107/107 v1 requirements mapped"
-state_head: 8163999daec007920d1e827eaea1f4171004c1b5
+state_head: b4c30bbed0635a7d18ac574a3ea971f65e249ff8
 progress:
   total_phases: 7
   completed_phases: 0
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 Phase: 01 (Foundations) — READY TO EXECUTE
 Plan: 0 of TBD in current phase
 Status: Ready to execute
-Last activity: 2026-12-01 — Roadmap created: 7 phases, 107/107 v1 requirements mapped
+Last activity: 2026-12-02 - Completed quick task 261202-mj4: Add the CONTRACT-DECISIONS rows
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -77,6 +77,12 @@ None yet.
 - [Phase 5]: Research needed on the real list shapes for drains, prefunded history and liquidation address balances, and on the terminal sets. A dry run after a real create with the same key is unprobed.
 - [Phase 6]: The `POST /webhooks/{id}/send` idempotency-key behaviour must be probed in the sandbox.
 - [All]: The live key prefix is unverified. The guard only tells `sk-test` from everything else.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261202-mj4 | Add the CONTRACT-DECISIONS rows | 2026-12-02 | b4c30bb | [261202-mj4-add-the-contract-decisions-rows](./quick/261202-mj4-add-the-contract-decisions-rows/) |
 
 ## Deferred Items
 
