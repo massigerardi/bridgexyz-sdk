@@ -19,3 +19,4 @@ All notable changes to this project are documented in this file. The format is b
 - One transport choke point: every POST needs a caller-supplied idempotency key, the external-account verify POST never sends one, bodiless POSTs send a key and no body, and the SDK never retries (FND-08).
 - `simulate_*` requests are refused on a live client with `shared.ErrSandboxOnly` before any network call (FND-09).
 - Offline test harness: a fake Bridge server with its own header rules, a fixture scrub tool, a fixture leak scan and the Phase 1 error fixtures (FND-11).
+- Opt-in sandbox test harness gated by `BRIDGE_SANDBOX=1` (and `BRIDGE_SANDBOX_WRITE=1` for state-changing tests), with `.env.test` loading and a committed `.env.test.example` (FND-12).

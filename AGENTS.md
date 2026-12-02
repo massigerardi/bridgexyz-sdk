@@ -243,6 +243,9 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
 - Idempotency keys come from `sandboxtest.IdempotencyKey(t)` and emails from
   `sandboxtest.UniqueEmail(t)`.
 - Credentials come from the environment or `.env.test`; the environment wins.
+- With `BRIDGE_SANDBOX=1`, a missing or non-`sk-test` `BRIDGE_API_KEY` fails
+  the test instead of skipping it. The gate flags are read from the
+  environment only, never from `.env.test`.
 - Gate with environment variables, never a build tag. Always run with
   `-count=1`: the test cache cannot see remote state. Run serially.
 - Log only statuses and ids, never keys or PII.
