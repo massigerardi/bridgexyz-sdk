@@ -35,7 +35,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-07**: Every caller-supplied path segment goes through one validator that refuses blank, `.` and `..` ids with a `*ValidationError` before any network call, and escapes the rest. Paths are never built with `url.JoinPath`. Queries are built with `url.Values` (array queries such as `deposit_ids[]` included). Undefined filters are omitted.
 - [x] **FND-08**: Every request goes through one transport function. A POST requires a caller-supplied `shared.IdempotencyKey`, and a blank key is refused before any network call. POSTs on an anchored keyless allowlist (`/customers/{id}/external_accounts/{id}/verify`) can never send one. Bodiless keyed POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) send a key and no body. GET, PUT and DELETE never send a key. The SDK has no retry loop. The godoc states that Go's `net/http` may re-send a keyed POST on a dead keep-alive connection.
 - [x] **FND-09**: Any request whose path contains a `simulate_*` segment is refused synchronously on a live-host client, before any network call. This holds for service methods and for `Client.Do` alike.
-- [ ] **FND-10**: `Client`, `IdempotencyKey`-bearing params and every type carrying credentials or PII (API key, identity data, bank and account numbers, addresses) never print it through `%v`, `%+v`, `%#v`, `slog` or a wrapped `*url.Error`. A test checks each formatter for each such type.
+- [x] **FND-10**: `Client`, `IdempotencyKey`-bearing params and every type carrying credentials or PII (API key, identity data, bank and account numbers, addresses) never print it through `%v`, `%+v`, `%#v`, `slog` or a wrapped `*url.Error`. A test checks each formatter for each such type.
 - [x] **FND-11**: Offline test harness: `internal/fakeserver` serves literal JSON fixtures through an `http.RoundTripper` that rewrites the host (and asserts it was the real Bridge host). It checks the header rules (Api-Key, Idempotency-Key present or absent per route, no body on bodiless POSTs) with its own independent rule table. The pattern is documented in `AGENTS.md`.
 - [x] **FND-12**: Sandbox test harness: `internal/dotenv` loads `.env.test`, and variables already set in the environment win. Sandbox tests run only with `BRIDGE_SANDBOX=1` (state-changing tests also need `BRIDGE_SANDBOX_WRITE=1`) and skip with a clear message otherwise. Helpers generate unique idempotency keys and emails. `.env.test.example` is committed and `.env.test` is gitignored.
 - [x] **FND-13**: Developer gets list responses as `shared.Page[T]{Count, Data}` (no `HasMore`: Bridge has none) with cursor params (`Limit`, `StartingAfter`, `EndingBefore`, mutually exclusive cursors validated locally). `internal/pagination.All[T]` yields an `iter.Seq2[T, error]`. It sends `limit` explicitly, stops on a short or empty page, detects a stalled cursor, and refuses filters that Bridge forbids combining with cursors on that endpoint.
@@ -239,7 +239,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-07 | Phase 1 | Complete |
 | FND-08 | Phase 1 | Complete |
 | FND-09 | Phase 1 | Complete |
-| FND-10 | Phase 1 | Pending |
+| FND-10 | Phase 1 | Complete |
 | FND-11 | Phase 1 | Complete |
 | FND-12 | Phase 1 | Complete |
 | FND-13 | Phase 1 | Complete |
