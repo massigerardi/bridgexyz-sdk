@@ -1,0 +1,216 @@
+package bridge
+
+import (
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/massigerardi/bridge-sdk/internal/testkit"
+)
+
+// leakAllowance exempts one pattern in one file, given as a slash path
+// relative to testdata/. Every entry needs a reason (D-11).
+type leakAllowance struct {
+	file    string
+	pattern string
+	reason  string
+}
+
+// leakAllowances lists the accepted findings of TestFixtureLeakScan.
+var leakAllowances = []leakAllowance{}
+
+// leakPattern is one kind of leak, by name, and the testdata/ folders it
+// applies to (nil means every folder).
+type leakPattern struct {
+	name    string
+	pattern *regexp.Regexp
+	folders []string
+}
+
+// leakSafeEmailDomains are the email domains a fixture may hold.
+var leakSafeEmailDomains = []string{"example.invalid", "example.com"}
+
+var leakPatterns = []leakPattern{
+	{name: "email", pattern: regexp.MustCompile(`[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}`)},
+	{name: "api key", pattern: regexp.MustCompile(`\bsk[-_]`)},
+	{name: "uuid", pattern: regexp.MustCompile(`[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}`)},
+	{name: "wallet address", pattern: regexp.MustCompile(`0x[0-9A-Fa-f]{40}`)},
+	{name: "digit string", pattern: regexp.MustCompile(`"[0-9]{6,17}"`)},
+	{name: "bridge id", pattern: regexp.MustCompile(`\b[a-z]{2,10}_[0-9a-f]{8,}\b`), folders: []string{"sandbox", "errors"}},
+}
+
+// leakFinding is one pattern match in one file. It never holds the matched
+// text, so test output does not repeat a leaked value.
+type leakFinding struct {
+	file    string
+	line    int
+	pattern string
+}
+
+func (f leakFinding) String() string {
+	return fmt.Sprintf("%s:%d: %s", f.file, f.line, f.pattern)
+}
+
+func TestFixtureLeakScan(t *testing.T) {
+	for _, allowance := range leakAllowances {
+		if strings.TrimSpace(allowance.reason) == "" {
+			t.Errorf("leak allowance for %s (%s) has no reason", allowance.file, allowance.pattern)
+		}
+	}
+	findings, err := scanLeaks(testkit.Path(t, "testdata"), leakAllowances)
+	if err != nil {
+		t.Fatalf("scan testdata: %v", err)
+	}
+	for _, finding := range findings {
+		t.Errorf("possible leak at testdata/%s; scrub the fixture or add a leakAllowance with a reason", finding)
+	}
+}
+
+func TestLeakScanDetects(t *testing.T) {
+	planted := map[string]string{
+		"email":          `{"email":"jane.doe@real.com"}`,
+		"api key":        `{"note":"sk-test-planted"}`,
+		"uuid":           `{"request_id":"123e4567-e89b-12d3-a456-426614174000"}`,
+		"wallet address": `{"to_address":"0x1111111111111111111111111111111111111111"}`,
+		"digit string":   `{"account_number":"123456789"}`,
+		"bridge id":      `{"id":"cus_0123456789abcdef"}`,
+	}
+	for name, content := range planted {
+		t.Run(name, func(t *testing.T) {
+			root := leakTree(t, map[string]string{"sandbox/planted.json": content})
+			findings, err := scanLeaks(root, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !slices.ContainsFunc(findings, func(f leakFinding) bool { return f.pattern == name }) {
+				t.Errorf("findings = %v, want a %s finding", findings, name)
+			}
+		})
+	}
+	t.Run("clean values", func(t *testing.T) {
+		root := leakTree(t, map[string]string{
+			"sandbox/clean.json": `{"created_at":1761543714805,"email":"user@example.invalid","contact":"ops@example.com","id":"bridge_id_X1","risk_level":"low"}`,
+			"spec/example.json":  `{"id":"cus_0123456789abcdef"}`,
+		})
+		findings, err := scanLeaks(root, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(findings) != 0 {
+			t.Errorf("findings = %v, want none", findings)
+		}
+	})
+	t.Run("allowance", func(t *testing.T) {
+		root := leakTree(t, map[string]string{"errors/planted.json": `{"account_number":"123456789"}`})
+		allowances := []leakAllowance{{file: "errors/planted.json", pattern: "digit string", reason: "test"}}
+		findings, err := scanLeaks(root, allowances)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(findings) != 0 {
+			t.Errorf("findings = %v, want none", findings)
+		}
+	})
+	t.Run("missing directory", func(t *testing.T) {
+		if _, err := scanLeaks(filepath.Join(t.TempDir(), "absent"), nil); err == nil {
+			t.Error("scanLeaks on a missing directory returned no error")
+		}
+	})
+	t.Run("README only", func(t *testing.T) {
+		root := leakTree(t, map[string]string{"README.md": "Contact jane.doe@real.com.\n"})
+		findings, err := scanLeaks(root, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(findings) != 0 {
+			t.Errorf("findings = %v, want none", findings)
+		}
+	})
+}
+
+// leakTree writes files, keyed by slash paths, under a new temporary
+// directory and returns the directory.
+func leakTree(t *testing.T, files map[string]string) string {
+	t.Helper()
+	root := t.TempDir()
+	for name, content := range files {
+		path := filepath.Join(root, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return root
+}
+
+// scanLeaks walks root, skipping only the top-level README.md, and returns
+// every leak pattern match not covered by allowances. A missing root is an
+// error, so the scan never passes vacuously.
+func scanLeaks(root string, allowances []leakAllowance) ([]leakFinding, error) {
+	var findings []leakFinding
+	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		relative, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		relative = filepath.ToSlash(relative)
+		if relative == "README.md" {
+			return nil
+		}
+		content, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		for _, finding := range scanFile(relative, string(content)) {
+			if !scanAllowed(finding, allowances) {
+				findings = append(findings, finding)
+			}
+		}
+		return nil
+	})
+	return findings, err
+}
+
+// scanFile returns the leak pattern matches in content, the file at the
+// slash path relative.
+func scanFile(relative, content string) []leakFinding {
+	folder, _, _ := strings.Cut(relative, "/")
+	var findings []leakFinding
+	for index, line := range strings.Split(content, "\n") {
+		for _, leak := range leakPatterns {
+			if leak.folders != nil && !slices.Contains(leak.folders, folder) {
+				continue
+			}
+			for _, match := range leak.pattern.FindAllString(line, -1) {
+				if leak.name == "email" && scanSafeEmail(match) {
+					continue
+				}
+				findings = append(findings, leakFinding{file: relative, line: index + 1, pattern: leak.name})
+			}
+		}
+	}
+	return findings
+}
+
+// scanSafeEmail reports whether email is at one of leakSafeEmailDomains.
+func scanSafeEmail(email string) bool {
+	_, domain, _ := strings.Cut(email, "@")
+	return slices.Contains(leakSafeEmailDomains, strings.ToLower(domain))
+}
+
+// scanAllowed reports whether an allowance covers finding.
+func scanAllowed(finding leakFinding, allowances []leakAllowance) bool {
+	return slices.ContainsFunc(allowances, func(allowance leakAllowance) bool {
+		return allowance.file == finding.file && allowance.pattern == finding.pattern
+	})
+}
