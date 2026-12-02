@@ -45,7 +45,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Exchange Rates
 
-- [ ] **FX-01**: Developer can get the indicative exchange rate for a currency pair (`GET /exchange_rates?from=&to=`), with `midmarket_rate`, `buy_rate` and `sell_rate` as `Amount` and `updated_at` as `Timestamp`. A sandbox test proves the full transport path end to end. This is the foundations gate.
+- [x] **FX-01**: Developer can get the indicative exchange rate for a currency pair (`GET /exchange_rates?from=&to=`), with `midmarket_rate`, `buy_rate` and `sell_rate` as `Amount` and `updated_at` as `Timestamp`. A sandbox test proves the full transport path end to end. This is the foundations gate.
 
 ### Webhooks: Incoming
 
@@ -246,7 +246,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-14 | Phase 1 | Complete |
 | FND-15 | Phase 1 | Complete |
 | FND-16 | Phase 1 | Complete |
-| FX-01 | Phase 1 | Pending |
+| FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Pending |
 | WHK-02 | Phase 2 | Pending |
 | WHK-03 | Phase 2 | Pending |
