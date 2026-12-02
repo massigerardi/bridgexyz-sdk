@@ -8,7 +8,7 @@ import (
 	"unicode"
 )
 
-// redacted replaces an idempotency key in every formatted or logged output.
+// redacted replaces a secret or PII value in every formatted or logged output.
 const redacted = "[REDACTED]"
 
 // IdempotencyKey is the Idempotency-Key header value of a POST request.
