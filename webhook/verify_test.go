@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
-	"io/fs"
 	"os"
 	"slices"
 	"strconv"
@@ -48,28 +47,18 @@ func loadOpenSSLVector(t testing.TB) (openSSLVector, []byte) {
 	return vector, body
 }
 
-// loadTestKey returns the throwaway PKCS#8 key that signed the openssl
-// vector. The key is never committed, so the test skips when it is absent.
-func loadTestKey(t testing.TB) *rsa.PrivateKey {
+// loadTestPublicKey returns the public half of the throwaway key that signed
+// the openssl vector, committed as testdata/webhook/test_key.pub.pem. The
+// private key is never committed.
+func loadTestPublicKey(t testing.TB) *rsa.PublicKey {
 	t.Helper()
-	keyText, err := os.ReadFile(testkit.Path(t, "testdata", "webhook", "test_key.pem"))
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("testdata/webhook/test_key.pem is absent; it is never committed")
-	}
+	keyText, err := os.ReadFile(testkit.Path(t, "testdata", "webhook", "test_key.pub.pem"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	block, _ := pem.Decode(keyText)
-	if block == nil {
-		t.Fatal("test_key.pem holds no PEM block")
-	}
-	parsed, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+	key, err := webhook.ParsePublicKey(string(keyText))
 	if err != nil {
 		t.Fatal(err)
-	}
-	key, ok := parsed.(*rsa.PrivateKey)
-	if !ok {
-		t.Fatalf("test_key.pem holds a %T, want *rsa.PrivateKey", parsed)
 	}
 	return key
 }
@@ -122,7 +111,7 @@ func signHeader(t testing.TB, key *rsa.PrivateKey, timestamp string, body []byte
 }
 
 func TestOpenSSLVector(t *testing.T) {
-	privateKey := loadTestKey(t)
+	key := loadTestPublicKey(t)
 	vector, body := loadOpenSSLVector(t)
 	prefix := "t=" + strconv.FormatInt(vector.T, 10) + ",v0="
 	signature, found := strings.CutPrefix(vector.Header, prefix)
@@ -130,10 +119,6 @@ func TestOpenSSLVector(t *testing.T) {
 		t.Fatalf("header has the wrong shape: prefix found %t, signature length %d", found, len(signature))
 	}
 
-	key, err := webhook.ParsePublicKey(publicPEM(t, &privateKey.PublicKey))
-	if err != nil {
-		t.Fatal(err)
-	}
 	verifier := newFixedVerifier(t, time.UnixMilli(vector.T), key)
 	if err := verifier.Verify(vector.Header, body); err != nil {
 		t.Fatalf("Verify(openssl vector) = %v, want nil", err)
