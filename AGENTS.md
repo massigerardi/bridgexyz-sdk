@@ -271,8 +271,9 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   - `testdata/errors/<status>_<case>.json`: error bodies.
   - `testdata/webhook/`: signed webhook vectors, read directly by the webhook
     tests. `.gitattributes` marks them `-text`; never reformat them. The
-    signing key `test_key.pem` is gitignored and never committed, and
-    `TestOpenSSLVector` skips when it is absent.
+    public key `test_key.pub.pem` is committed and the tests verify through
+    it. The private signing key `test_key.pem` is gitignored and never
+    committed.
 - Every fixture has a provenance row in `testdata/README.md`: fixture, source
   (`sandbox`, `spec`, `docs-derived`, `schema-derived` or `generated`), origin
   file and capture date.
