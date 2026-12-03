@@ -53,7 +53,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **WHK-02**: `Verifier.Verify(header, rawBody)` parses `X-Webhook-Signature: t=<ms>,v0=<base64>` (split on the first `=`, several `v0` values allowed, strict base64). It checks RSA PKCS#1 v1.5 over `SHA256(SHA256("<t>." + rawBody))`, the double hash Go needs. It verifies the committed real-Bridge signature in `testdata/webhook/golden.json` over its committed digest (body withheld, D-01), accepts an openssl-generated vector through `Verify`, and rejects negative vectors: a single hash, a seconds timestamp, a re-serialized body, a wrong key.
 - [x] **WHK-03**: `Verify` rejects deliveries whose `t` is outside a tolerance window (default 10 minutes, configurable), using an injectable clock.
 - [x] **WHK-04**: Developer can decode a verified delivery into `*webhook.Event` (`event_id`, `event_sequence`, `event_category`, `event_type`, `event_object_id`, `event_object_status`, `event_object` as raw JSON, `event_object_changes`, `event_created_at`) with `ConstructEvent`. The event type is exposed both raw and with the `<category>.` prefix stripped, and never with a closed enum.
-- [ ] **WHK-05**: Developer can decode `event_object` into a resource type with `webhook.DecodeObject[T]`. Godoc maps each event category to its SDK type. The `webhook` package imports only `shared`.
+- [x] **WHK-05**: Developer can decode `event_object` into a resource type with `webhook.DecodeObject[T]`. Godoc maps each event category to its SDK type. The `webhook` package imports only `shared`.
 - [ ] **WHK-06**: Developer can mount `Verifier.Handler(func(context.Context, *webhook.Event) error)` as an `http.Handler`. It answers 401 for a missing or bad signature, 400 for a stale one, 413 for an oversize body, 500 when the callback returns an error, and 200 otherwise (405 for a non-POST, 400 for an undecodable verified envelope; `WithErrorHandler` reports every non-200).
 - [ ] **WHK-07**: Developer can sign test deliveries with `webhook/webhooktest` (`GenerateKey` for a cached throwaway 2048-bit key and its public PEM, `Signature(key, at, body)` for the header, `NewRequest` for a signed request). Its signer reproduces the committed openssl vector byte for byte, so it is not checked only against the SDK's own verifier.
 
@@ -251,7 +251,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WHK-02 | Phase 2 | Complete |
 | WHK-03 | Phase 2 | Complete |
 | WHK-04 | Phase 2 | Complete |
-| WHK-05 | Phase 2 | Pending |
+| WHK-05 | Phase 2 | Complete |
 | WHK-06 | Phase 2 | Pending |
 | WHK-07 | Phase 2 | Pending |
 | CUS-01 | Phase 3 | Pending |
