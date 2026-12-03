@@ -29,3 +29,4 @@ All notable changes to this project are documented in this file. The format is b
 - `webhook.ParsePublicKey` reads a Bridge endpoint's public key (SPKI or PKCS#1 PEM, literal `\n` escapes accepted), and `webhook.NewVerifier` holds several keys so endpoints can rotate, failing closed without one (WHK-01).
 - `Verifier.Verify` checks Bridge's `X-Webhook-Signature` (RSA PKCS#1 v1.5 over the double SHA-256 Go needs) on the raw body, proven against a real Bridge signature and an openssl vector (WHK-02).
 - Deliveries whose timestamp is more than 10 minutes (configurable with `webhook.WithTolerance`) from now, in either direction, are rejected with `ErrStaleTimestamp` (WHK-03).
+- `Verifier.ConstructEvent` returns a verified `*webhook.Event` with an open `Category`, the raw `Type` and `Action()`, and the event never prints its object under any fmt verb or slog handler (WHK-04).
