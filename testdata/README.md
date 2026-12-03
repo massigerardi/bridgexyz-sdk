@@ -60,6 +60,13 @@ The temporary key directory is deleted afterwards. If the key is lost, generate
 a new one, re-sign the vector and derive the public half with the three
 commands.
 
+`webhook/webhooktest` is checked against the openssl vector twice.
+`TestSignatureEncodedMessage` recovers the encoded message from the vector's
+signature through `test_key.pub.pem` and compares it with the one recovered
+from a `webhooktest.Signature` header, so it runs in every checkout.
+`TestSignatureOpenSSLBytes` compares the header with the vector byte for byte;
+it needs the gitignored `test_key.pem` and skips without it.
+
 `webhook/golden.json` is the proof that the double hash matches a real Bridge
 delivery. It holds only the signature header, the inner digest
 `SHA256(t + "." + body)` as lowercase hex and the endpoint public key, plus a
