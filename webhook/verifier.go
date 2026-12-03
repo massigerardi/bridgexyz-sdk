@@ -36,6 +36,9 @@ var (
 var (
 	errNoKeys = errors.New("bridge: webhook verifier needs at least one public key")
 	errNilKey = errors.New("bridge: webhook public key must not be nil")
+	// errBadTolerance is returned when WithTolerance sets a zero or negative
+	// window: the freshness check cannot be disabled.
+	errBadTolerance = errors.New("bridge: webhook tolerance must be positive")
 )
 
 // Verifier checks the signature of inbound webhook deliveries against one or
@@ -54,10 +57,23 @@ type Verifier struct {
 // Option configures a Verifier built by NewVerifier.
 type Option func(*Verifier)
 
+// WithTolerance sets how far the signature timestamp t may lie from the
+// current time before Verify rejects the delivery with ErrStaleTimestamp. The
+// window applies to t both in the past and in the future. The default is
+// DefaultTolerance. A zero or negative d makes NewVerifier return an error,
+// because the check cannot be disabled. When several WithTolerance options
+// are passed, the last one wins.
+func WithTolerance(d time.Duration) Option {
+	return func(v *Verifier) {
+		v.tolerance = d
+	}
+}
+
 // NewVerifier returns a Verifier that accepts deliveries signed by any of
 // keys, which usually come from ParsePublicKey. It keeps its own copy of the
 // slice, so later changes to keys do not affect it. It returns an error when
-// keys is empty or holds a nil key.
+// keys is empty or holds a nil key, or when the options leave a tolerance
+// that is not positive.
 func NewVerifier(keys []*rsa.PublicKey, opts ...Option) (*Verifier, error) {
 	if len(keys) == 0 {
 		return nil, errNoKeys
@@ -72,6 +88,9 @@ func NewVerifier(keys []*rsa.PublicKey, opts ...Option) (*Verifier, error) {
 	}
 	for _, opt := range opts {
 		opt(verifier)
+	}
+	if verifier.tolerance <= 0 {
+		return nil, errBadTolerance
 	}
 	return verifier, nil
 }
