@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 02-inbound-webhooks
 source: [factory jobs 021-027 (no SUMMARY.md except 02-02: Phase 2 was built by the software factory), 02-02-SUMMARY.md, 02-VALIDATION.md, REQUIREMENTS.md]
 started: 2026-12-03T16:47:39Z
@@ -137,5 +137,18 @@ blocked: 0
   reason: "User reported: A Verifier with no usable keys answers 401, not 500"
   severity: major
   test: 17
-  artifacts: []
-  missing: []
+  root_cause: "No deliberate mapping exists: Verify returns the unexported errNoKeys (webhook/signature.go:37-38) for a zero-value Verifier, ConstructEvent passes it through, and eventStatus (webhook/handler.go:88-96) has no case for it, so it falls into the default 500 arm. Only a zero-value Verifier reaches this (NewVerifier refuses empty/nil keys; unusable-but-present keys already give 401 ErrBadSignature)."
+  artifacts:
+    - path: "webhook/handler.go"
+      issue: "eventStatus default arm returns 500 for errNoKeys; godoc at :27 and :85-87 states 500 for a keyless Verifier"
+    - path: "webhook/verifier.go"
+      issue: "errNoKeys is unexported, so an error handler cannot tell misconfiguration from forgery once the status is 401; WithErrorHandler godoc :82-83 lists it under 500"
+    - path: "webhook/handler_test.go"
+      issue: "row 'zero verifier' at :114 expects 500"
+    - path: "webhook/handler_errors_test.go"
+      issue: "comments at :44 and :88 skip the zero Verifier on the false premise it cannot hold an error handler"
+  missing:
+    - "Export the sentinel ErrNoKeys (returned by NewVerifier and Verify) and map errors.Is(err, ErrNoKeys) to 401 in eventStatus; keep default at 500"
+    - "Update the three godoc statements and the handler_test row to 401"
+    - "Apply WithErrorHandler to the zero Verifier in the error-handler tests and assert errors.Is(err, webhook.ErrNoKeys); drop the skip comments"
+  debug_session: .planning/debug/verifier-no-keys-status.md
