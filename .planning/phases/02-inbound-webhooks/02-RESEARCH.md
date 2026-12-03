@@ -538,11 +538,16 @@ Proposed:
 | A5 | A new exported `ErrInvalidEvent` (or an unexported equivalent) for envelope decode failures | Pitfall 6 | A public API name not in the locked list; the planner may keep it unexported |
 | A6 | `Event`'s `ID` must be non-empty for ConstructEvent to succeed | Open Questions | Rejects a malformed but signed envelope with 400 |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should ConstructEvent require `event_id`/`event_type`?** The spec lists both as required, and dedup needs `event_id`. Recommendation: reject an envelope that is not a JSON object or has an empty `event_id` (400). Accept any `event_type` or category, including empty or unknown (open set).
+   **RESOLVED (plan 02-05):** recommendation adopted. ConstructEvent returns `ErrInvalidEvent` for a verified body that is not a JSON object, is `null` or `{}`, or has an empty `event_id`; any `event_type` or category, including empty or unknown, is accepted. The Handler maps it to 400 (plan 02-08).
 2. **Cap the number of `v0` values?** With headers up to 1 MB, a fresh `t` and thousands of 256-byte `v0`s, a request costs roughly one RSA verify per `v0` per key. Recommendation: none for now (verify cost is in microseconds; a fresh `t` and the 1 MiB body cap already bound it). Optionally cap at, say, 16 and treat more as malformed. Planner's call. [ASSUMED risk level]
+   **RESOLVED (plan 02-01), departing from the recommendation above:** `parseHeader` caps the header at 16 non-empty `v0` values (`maxSignatures = 16`); more is `ErrMalformedHeader`. Reason: the sender chooses `t`, so a fresh `t` does not bound the RSA work a long header costs. Bridge sends one `v0` (two during rotation). Pinned by the 16-accepted and 17-malformed rows of TestParseHeader (plan 02-03).
 3. **Expose `MaxBodyBytes`?** Discretion. Recommendation: an exported `const MaxBodyBytes = 1 << 20` with godoc, so integrators on other routers can apply the same cap. No option.
+   **RESOLVED (plan 02-08):** recommendation adopted. `const MaxBodyBytes = 1 << 20` is exported with godoc, with no option to change it.
+4. **Export `ErrInvalidEvent`?** (Pitfall 6, Assumption A5.) An envelope decode failure needs an error that never wraps `json.SyntaxError` text; it could be exported or unexported.
+   **RESOLVED (plan 02-05):** exported sentinel `ErrInvalidEvent` ("bridge: webhook event envelope is invalid"), returned without wrapping the JSON error, so the Handler (plan 02-08) and integrators on other routers can map an undecodable verified envelope to 400 with `errors.Is`.
 
 ## Environment Availability
 
