@@ -17,4 +17,11 @@
 // Bridge may deliver the same event more than once and re-stamps t on every
 // retry. Deduplicate on the event id, and treat the payload as a hint: re-read
 // the object through the API before acting on it.
+//
+// To serve deliveries, parse each endpoint key with [ParsePublicKey] and build
+// a [Verifier] with [NewVerifier], optionally with [WithTolerance] and
+// [WithErrorHandler]. Mount [Verifier.Handler] on the webhook route. On other
+// routers, cap the body at [MaxBodyBytes] and call [Verifier.ConstructEvent]
+// with the [SignatureHeader] value. Decode an event's object with
+// [DecodeObject]. Sign test deliveries with package webhooktest.
 package webhook

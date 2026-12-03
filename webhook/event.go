@@ -73,6 +73,9 @@ func (e *Event) Action() string {
 // that is not a JSON object or has no event_id returns ErrInvalidEvent.
 // Unknown or empty categories and types are accepted. Match errors with
 // errors.Is. The returned Event does not share memory with body.
+//
+// ConstructEvent reads no size limit, so callers outside Handler should cap
+// the body at MaxBodyBytes first.
 func (v *Verifier) ConstructEvent(header string, body []byte) (*Event, error) {
 	if err := v.Verify(header, body); err != nil {
 		return nil, err

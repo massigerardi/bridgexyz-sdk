@@ -3,6 +3,7 @@ package webhook
 import (
 	"crypto/rsa"
 	"errors"
+	"net/http"
 	"slices"
 	"time"
 )
@@ -49,9 +50,10 @@ var (
 // and safe for concurrent use. A zero Verifier has no keys and rejects every
 // delivery.
 type Verifier struct {
-	keys      []*rsa.PublicKey
-	tolerance time.Duration
-	now       func() time.Time
+	keys         []*rsa.PublicKey
+	tolerance    time.Duration
+	now          func() time.Time
+	errorHandler func(*http.Request, error)
 }
 
 // Option configures a Verifier built by NewVerifier.
@@ -66,6 +68,27 @@ type Option func(*Verifier)
 func WithTolerance(d time.Duration) Option {
 	return func(v *Verifier) {
 		v.tolerance = d
+	}
+}
+
+// WithErrorHandler sets fn to observe the deliveries Handler rejects. Handler
+// calls fn once for every non-200 outcome, before writing the response, and
+// never on 200. fn receives the request and the error:
+//
+//   - 405: an error whose message starts with "bridge: webhook" (wrong method)
+//   - 413: the *http.MaxBytesError from reading the body
+//   - 400: the body read error, ErrStaleTimestamp or ErrInvalidEvent
+//   - 401: ErrMalformedHeader or ErrBadSignature
+//   - 500: the callback's own error, or a "bridge: webhook" error for a
+//     Verifier without keys
+//
+// The SDK's errors never carry body bytes, event_object or the signature. fn
+// cannot change the response, and it must be safe for concurrent use. A nil
+// fn keeps the default, which reports nothing. When several WithErrorHandler
+// options are passed, the last one wins.
+func WithErrorHandler(fn func(r *http.Request, err error)) Option {
+	return func(v *Verifier) {
+		v.errorHandler = fn
 	}
 }
 
