@@ -11,9 +11,46 @@ route names its fixture by a path relative to this folder.
   tool below. Ported only when a job needs them.
 - `errors/<status>_<case>.json`: error bodies, decoded into `*shared.APIError`
   by `TestErrorFixtures` in `internal/transport`.
+- `webhook/`: inbound webhook signature vectors, read directly by the webhook
+  tests and not served by the fake server. Their bytes are signed, so
+  `.gitattributes` marks them `-text` and they are never reformatted.
 
 Fixtures are response bodies only. The status and response headers such as
 `X-Request-Id` and `Retry-After` go on the test's `fakeserver.Route`.
+
+### Webhook vectors
+
+The vectors were signed with a throwaway key, `webhook/test_key.pem`. The key
+is never committed: `.gitignore` lists it, and `TestOpenSSLVector` skips when
+it is absent. To run that test, put the key at that path locally. It was made
+in a temporary directory outside the repository with
+
+```bash
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out <tmp>/key.pem
+```
+
+(OpenSSL 3, which writes PKCS#8 `BEGIN PRIVATE KEY`; the macOS
+`/usr/bin/openssl` is LibreSSL and writes another format). The key file is
+this preamble line followed by the PEM block:
+
+```text
+Throwaway TEST key for bridge-sdk webhook signature tests only. Generated with OpenSSL 3. Never use it for anything else.
+```
+
+`webhook/openssl_vector.json` holds the header OpenSSL signed for
+`webhook/openssl_body.json` (trailing newline included) with that key:
+
+```bash
+t=1767225600000
+{ printf '%s.' "$t"; cat testdata/webhook/openssl_body.json; } \
+  | openssl dgst -sha256 -binary \
+  | openssl dgst -sha256 -sign <tmp>/key.pem \
+  | openssl base64 -A
+```
+
+The 344-character output goes after `v0=` in `header`, and `t` is written as a
+JSON number. The temporary key directory is deleted afterwards. If the key is
+lost, generate a new one and re-sign the vector with both commands.
 
 ## Scrubbing captures (D-09)
 
@@ -43,7 +80,8 @@ test's `leakAllowances` list with a non-empty reason.
 
 ## Provenance
 
-Source is one of `sandbox`, `spec`, `docs-derived` or `schema-derived`.
+Source is one of `sandbox`, `spec`, `docs-derived`, `schema-derived` or
+`generated` (a key or signature made by the recorded command).
 
 | Fixture | Source | Origin | Captured |
 |---|---|---|---|
@@ -59,3 +97,5 @@ Source is one of `sandbox`, `spec`, `docs-derived` or `schema-derived`.
 | `errors/500_empty.json` | schema-derived | Hand-written empty object (CD-21) | n/a |
 | `sandbox/exchangerates/get_usd_mxn.json` | sandbox | Blinx `s00-exchange-rates.json`: `go run ./internal/cmd/scrubfixtures -in $BLINX/service/test/fixtures/bridge/s00-exchange-rates.json -out testdata/sandbox/exchangerates/get_usd_mxn.json` | 2026-10-27 |
 | `spec/exchangerates/get.json` | spec | Assembled from the per-property examples of the 200 schema of `paths./exchange_rates.get` in `spec/bridge-openapi.json` | n/a |
+| `webhook/openssl_body.json` | schema-derived | Synthetic `WebhookEvent` envelope written from `components.schemas.WebhookEvent` in `spec/bridge-openapi.json` | n/a |
+| `webhook/openssl_vector.json` | generated | OpenSSL 3 signing pipeline in [Webhook vectors](#webhook-vectors) | n/a |

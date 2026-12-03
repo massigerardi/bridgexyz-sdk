@@ -269,9 +269,13 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
     ported only when a job needs them and always re-scrubbed with
     `go run ./internal/cmd/scrubfixtures -in <capture> -out <file>` (D-09).
   - `testdata/errors/<status>_<case>.json`: error bodies.
+  - `testdata/webhook/`: signed webhook vectors, read directly by the webhook
+    tests. `.gitattributes` marks them `-text`; never reformat them. The
+    signing key `test_key.pem` is gitignored and never committed, and
+    `TestOpenSSLVector` skips when it is absent.
 - Every fixture has a provenance row in `testdata/README.md`: fixture, source
-  (`sandbox`, `spec`, `docs-derived` or `schema-derived`), origin file and
-  capture date.
+  (`sandbox`, `spec`, `docs-derived`, `schema-derived` or `generated`), origin
+  file and capture date.
 - `TestFixtureLeakScan` fails on emails, `sk-` or `sk_` keys, UUIDs,
   unscrubbed Bridge ids, `0x` wallet addresses and 6 to 17 digit strings. An
   exception needs an allowlist entry with a reason (D-11).
