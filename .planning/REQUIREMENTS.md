@@ -50,7 +50,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Webhooks: Incoming
 
 - [x] **WHK-01**: Developer can parse a webhook endpoint's public key with `webhook.ParsePublicKey` (SPKI PEM, with PKCS#1 fallback and literal-`\n` unescaping) and build a `webhook.Verifier` that holds several keys, for rotation.
-- [ ] **WHK-02**: `Verifier.Verify(header, rawBody)` parses `X-Webhook-Signature: t=<ms>,v0=<base64>` (split on the first `=`, several `v0` values allowed, strict base64). It checks RSA PKCS#1 v1.5 over `SHA256(SHA256("<t>." + rawBody))`, the double hash Go needs. It verifies the committed real-Bridge signature in `testdata/webhook/golden.json` over its committed digest (body withheld, D-01), accepts an openssl-generated vector through `Verify`, and rejects negative vectors: a single hash, a seconds timestamp, a re-serialized body, a wrong key.
+- [x] **WHK-02**: `Verifier.Verify(header, rawBody)` parses `X-Webhook-Signature: t=<ms>,v0=<base64>` (split on the first `=`, several `v0` values allowed, strict base64). It checks RSA PKCS#1 v1.5 over `SHA256(SHA256("<t>." + rawBody))`, the double hash Go needs. It verifies the committed real-Bridge signature in `testdata/webhook/golden.json` over its committed digest (body withheld, D-01), accepts an openssl-generated vector through `Verify`, and rejects negative vectors: a single hash, a seconds timestamp, a re-serialized body, a wrong key.
 - [ ] **WHK-03**: `Verify` rejects deliveries whose `t` is outside a tolerance window (default 10 minutes, configurable), using an injectable clock.
 - [ ] **WHK-04**: Developer can decode a verified delivery into `*webhook.Event` (`event_id`, `event_sequence`, `event_category`, `event_type`, `event_object_id`, `event_object_status`, `event_object` as raw JSON, `event_object_changes`, `event_created_at`) with `ConstructEvent`. The event type is exposed both raw and with the `<category>.` prefix stripped, and never with a closed enum.
 - [ ] **WHK-05**: Developer can decode `event_object` into a resource type with `webhook.DecodeObject[T]`. Godoc maps each event category to its SDK type. The `webhook` package imports only `shared`.
@@ -248,7 +248,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-16 | Phase 1 | Complete |
 | FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Complete |
-| WHK-02 | Phase 2 | Pending |
+| WHK-02 | Phase 2 | Complete |
 | WHK-03 | Phase 2 | Pending |
 | WHK-04 | Phase 2 | Pending |
 | WHK-05 | Phase 2 | Pending |
