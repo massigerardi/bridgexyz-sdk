@@ -6,3 +6,4 @@ CLAUDE.md
 .env*
 !.env.test.example
 /.planning/state.json
+testdata/webhook/test_key.pem
