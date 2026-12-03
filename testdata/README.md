@@ -20,10 +20,11 @@ Fixtures are response bodies only. The status and response headers such as
 
 ### Webhook vectors
 
-The vectors were signed with a throwaway key, `webhook/test_key.pem`. The key
-is never committed: `.gitignore` lists it, and `TestOpenSSLVector` skips when
-it is absent. To run that test, put the key at that path locally. It was made
-in a temporary directory outside the repository with
+The vectors were signed with a throwaway key, `webhook/test_key.pem`. The
+private key is never committed: `.gitignore` lists it. Its public half is
+committed as `webhook/test_key.pub.pem`, and `TestOpenSSLVector` and the
+negative-vector tests verify through it, so they run in every checkout. The
+private key was made in a temporary directory outside the repository with
 
 ```bash
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out <tmp>/key.pem
@@ -49,8 +50,22 @@ t=1767225600000
 ```
 
 The 344-character output goes after `v0=` in `header`, and `t` is written as a
-JSON number. The temporary key directory is deleted afterwards. If the key is
-lost, generate a new one and re-sign the vector with both commands.
+JSON number. The public half was derived with
+
+```bash
+openssl pkey -in <tmp>/key.pem -pubout -out testdata/webhook/test_key.pub.pem
+```
+
+The temporary key directory is deleted afterwards. If the key is lost, generate
+a new one, re-sign the vector and derive the public half with the three
+commands.
+
+`webhook/golden.json` is the proof that the double hash matches a real Bridge
+delivery. It holds only the signature header, the inner digest
+`SHA256(t + "." + body)` as lowercase hex and the endpoint public key, plus a
+provenance note. The body is withheld because it carries account identifiers
+(D-01). A one-time program outside the repository extracted it from the Blinx
+capture and was then deleted.
 
 ## Scrubbing captures (D-09)
 
@@ -98,4 +113,6 @@ Source is one of `sandbox`, `spec`, `docs-derived`, `schema-derived` or
 | `sandbox/exchangerates/get_usd_mxn.json` | sandbox | Blinx `s00-exchange-rates.json`: `go run ./internal/cmd/scrubfixtures -in $BLINX/service/test/fixtures/bridge/s00-exchange-rates.json -out testdata/sandbox/exchangerates/get_usd_mxn.json` | 2026-10-27 |
 | `spec/exchangerates/get.json` | spec | Assembled from the per-property examples of the 200 schema of `paths./exchange_rates.get` in `spec/bridge-openapi.json` | n/a |
 | `webhook/openssl_body.json` | schema-derived | Synthetic `WebhookEvent` envelope written from `components.schemas.WebhookEvent` in `spec/bridge-openapi.json` | n/a |
+| `webhook/golden.json` | sandbox | Blinx `q01-webhook-golden.json`, digest only: header, inner digest and endpoint public key extracted by a one-time program that is not committed; the body is withheld because it carries account identifiers (D-01) | 2026-10-27 |
 | `webhook/openssl_vector.json` | generated | OpenSSL 3 signing pipeline in [Webhook vectors](#webhook-vectors) | n/a |
+| `webhook/test_key.pub.pem` | generated | `openssl pkey -in <tmp>/key.pem -pubout` in [Webhook vectors](#webhook-vectors) | n/a |

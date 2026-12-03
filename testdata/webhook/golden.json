@@ -1,0 +1,6 @@
+{
+  "provenance": "Real Bridge sandbox webhook delivery captured on 2026-10-27. The body is withheld because it carries account identifiers. Kept: the signature header, the SHA-256 inner digest of t, a dot and the raw body, and the endpoint public key (D-01).",
+  "header": "t=1793080304545,v0=WO+s1xirFAG++wvocySAqG3sJPoE4KFpy7bS4OXfQ8UTs+1EXmYOdHvkhdXFFskr5LhfLwvMLPasoGggO9xsuvMdQhoah75KKYZWGZ5IfnqVNtWgvQ76Nwp7hHZncN3MWAPVi0dOI7uv1MsbreZ0CzTI595Gi8aS1Z6//hJt5LVFcL55ZMeDOKyyZG8iy21QjqMnhr1f8ykkEAH1AvwlyFmsEfY+CfA+/vJIjSYRsPJYp3PI+85UXR8wkYbR/JRFPeWzi4hTFuoHEKxBbimmzbzO1SKXjeaslkQBNvr6U//sfQLsU+KmNChu+mB3hd0b3FaRfukatEg7sqYX1cywLA==",
+  "inner_digest_sha256_hex": "03e00f9437a9ddfcfa67b262e2dcbdd5c92a351b2dd88b754c3c7f0ef48d436c",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxrV+s8CvC0+s1W6vZG52\n5eozo6W6HzkTcLQMWDoEzQX+ulEoYH2fPuXeupi11MdVLpEqNqYas8LD3BIf/c9H\nkK54V8vnXNwoHa5ROp/Gjp3B17q3wGfjLa8bQJoJZFWd9W+e3TjUohCDNpeD/qv+\nbkY2y3b1QixmXKK3REw35sfiEe5NkGMU4aEfXhZieIZ1mKXLsIgsgrIpv9BFwQr5\n+h3R7Vv3hGKVgSZHnRMa9F1/go8v5Au8gj+9w0LxxRJikoJCubI6igaTCivibxuo\nQXWfFylw6m7eQTvZDQz70pnUEakofRlvKasetbyKmvLzMhuRHeqsxgi8C4ZCx7MP\ndwIDAQAB\n-----END PUBLIC KEY-----\n"
+}
