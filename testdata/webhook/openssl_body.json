@@ -1,0 +1,21 @@
+{
+  "event_type": "transfer.updated.status_transitioned",
+  "event_category": "transfer",
+  "event_id": "wh_test_event_0001",
+  "event_sequence": 42,
+  "event_object_id": "transfer_test_0001",
+  "event_object_status": "payment_processed",
+  "event_object": {
+    "id": "transfer_test_0001",
+    "state": "payment_processed",
+    "amount": "10.50",
+    "currency": "usd",
+    "on_behalf_of": "customer_test_0001"
+  },
+  "event_object_changes": {
+    "state": ["payment_submitted", "payment_processed"]
+  },
+  "event_created_at": "2026-01-01T00:00:00.000Z",
+  "event_developer_id": "developer_test_0001",
+  "api_version": "v0"
+}

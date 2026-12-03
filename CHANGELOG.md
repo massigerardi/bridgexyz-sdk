@@ -26,3 +26,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Do` calls any Bridge endpoint through the same guarded transport, and path segments that unescape to control characters are refused (FND-15).
 - Clients, idempotency keys, errors, addresses and raw JSON never print secrets or PII under any fmt verb or slog handler, and transport errors never echo a query (FND-10).
 - `ExchangeRates.Get` returns Bridge's indicative rate for a currency pair with `UpdatedAt` and `RawJSON()`, and an opt-in sandbox gate test, and `.env.test` can no longer open the sandbox gates (FX-01).
+- `webhook.ParsePublicKey` reads a Bridge endpoint's public key (SPKI or PKCS#1 PEM, literal `\n` escapes accepted), and `webhook.NewVerifier` holds several keys so endpoints can rotate, failing closed without one (WHK-01).
