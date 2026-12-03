@@ -112,13 +112,13 @@ Each plan appends its own requirement's `CHANGELOG.md` `[Unreleased]` line (Defi
 **Depends on**: Nothing at the phase level. WHK-01 waits on FND-04 and FND-05 only (requirement level, see Dependencies)
 **Requirements**: WHK-01, WHK-02, WHK-03, WHK-04, WHK-05, WHK-06, WHK-07
 **Success Criteria** (what must be TRUE):
-  1. `Verifier.Verify` accepts the captured real Bridge delivery in `testdata/webhook/golden.json` and an openssl-generated vector, and rejects a single-hash signature, a seconds timestamp, a re-serialized body and a wrong key. A `Verifier` built from two public keys (SPKI or PKCS#1 PEM, literal `\n` unescaped) accepts a delivery signed by either, so keys can rotate.
+  1. The committed real-Bridge signature in `testdata/webhook/golden.json` verifies over its committed digest (and fails as a single hash), `Verifier.Verify` accepts the openssl vector, and it rejects a single-hash signature, a seconds timestamp, a re-serialized body and a wrong key. A `Verifier` built from two public keys (SPKI or PKCS#1 PEM, literal `\n` unescaped) accepts a delivery signed by either, so keys can rotate.
   2. A delivery whose `t` lies outside the tolerance window (10 minutes by default, configurable) is rejected, shown by tests driven by an injected clock.
   3. Developer turns a verified delivery into a `webhook.Event` with the event type available both raw and with its `<category>.` prefix stripped, and decodes `event_object` into an SDK resource type with `DecodeObject[T]`. An unknown event type decodes without error, and the `webhook` package imports only `shared`.
-  4. Developer mounts `Verifier.Handler` and gets 401 for a missing or bad signature, 400 for a stale one, 413 for an oversize body, 500 when the callback returns an error and 200 otherwise.
-  5. Developer signs test deliveries with `webhook/webhooktest` and the handler accepts them. The `webhooktest` signer reproduces the golden vector, so it is not checked only against the SDK's own verifier.
+  4. Developer mounts `Verifier.Handler` and gets 401 for a missing or bad signature, 400 for a stale one, 413 for an oversize body, 500 when the callback returns an error (405 for a non-POST, 400 for an undecodable envelope) and 200 otherwise.
+  5. Developer signs test deliveries with `webhook/webhooktest` and the handler accepts them. The `webhooktest` signer reproduces the openssl vector byte for byte, so it is not checked only against the SDK's own verifier.
 **Factory queue**: `{FND-04, FND-05} → WHK-01 → WHK-02 → {WHK-03, WHK-04, WHK-07}`; `{WHK-04, SPEC-01*} → WHK-05 → WHK-06`; `WHK-03 → WHK-06`*. Queue with `--after WHK-01=FND-04,FND-05` plus these waits. Items marked * are roadmap additions: WHK-05's godoc maps each event category to the service type named in `docs/SCHEMA-MAP.md`, and the handler's 400-for-stale answer needs the staleness check.
-**Research**: Not needed. The signature scheme is verified three ways and Blinx's golden delivery is available. It must be scrubbed before commit, and REL-07's leak scan checks it. The category-to-type godoc names types that land in Phases 3 to 6; REL-04's godoc pass confirms them.
+**Research**: Done (02-RESEARCH.md). Only a minimal proof of the golden delivery is committed (header, inner digest, public PEM; body withheld, D-01), and `TestFixtureLeakScan` passes on `testdata/webhook/` with no allowlist entry. The category-to-type godoc names types that land in Phases 3 to 6; REL-04's godoc pass confirms them.
 **Plans:** 8 plans in 5 waves
 
 Plans:

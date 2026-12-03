@@ -137,7 +137,7 @@ bridge-sdk/                         # module github.com/massigerardi/bridge-sdk
 │   ├── spec/<group>/<operation>.json        # verbatim spec examples
 │   ├── sandbox/<group>/<operation>.json     # scrubbed sandbox captures (seeded from Blinx)
 │   ├── errors/<status>_<case>.json
-│   └── webhook/golden.json                  # real Bridge delivery: raw body, header, public PEM
+│   └── webhook/golden.json                  # minimal proof of a real Bridge delivery: header, inner digest, public PEM (body withheld, Phase 2 D-01)
 │
 ├── examples/<group>/main.go        # one per service, sandbox only
 ├── .env.test.example               # BRIDGE_API_KEY=sk-test-…
@@ -388,7 +388,7 @@ func Signature(key *rsa.PrivateKey, at time.Time, body []byte) string     // "t=
 func NewRequest(t testing.TB, key *rsa.PrivateKey, body []byte) *http.Request
 ```
 
-**Symmetry trap:** if `Signature` and `Verify` share a wrong construction, round-trip tests pass anyway. The package therefore **must** be tested against `testdata/webhook/golden.json`, a real Bridge delivery (raw body, header, public PEM) ported from Blinx, and against an openssl-generated vector:
+**Symmetry trap:** if `Signature` and `Verify` share a wrong construction, round-trip tests pass anyway. The package therefore **must** be tested against `testdata/webhook/golden.json`, the minimal proof of a real Bridge delivery (header, inner digest and public PEM; the body is withheld per Phase 2 D-01), and against an openssl-generated vector:
 `printf '%s' "$t.$body" | openssl dgst -sha256 -binary | openssl dgst -sha256 -sign key.pem | base64`.
 
 ### Pattern 7: Redaction by type, tested by formatter
