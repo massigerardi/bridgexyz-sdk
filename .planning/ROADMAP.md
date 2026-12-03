@@ -119,7 +119,7 @@ Each plan appends its own requirement's `CHANGELOG.md` `[Unreleased]` line (Defi
   5. Developer signs test deliveries with `webhook/webhooktest` and the handler accepts them. The `webhooktest` signer reproduces the openssl vector byte for byte, so it is not checked only against the SDK's own verifier.
 **Factory queue**: `{FND-04, FND-05} → WHK-01 → WHK-02 → {WHK-03, WHK-04, WHK-07}`; `{WHK-04, SPEC-01*} → WHK-05 → WHK-06`; `WHK-03 → WHK-06`*. Queue with `--after WHK-01=FND-04,FND-05` plus these waits. Items marked * are roadmap additions: WHK-05's godoc maps each event category to the service type named in `docs/SCHEMA-MAP.md`, and the handler's 400-for-stale answer needs the staleness check.
 **Research**: Done (02-RESEARCH.md). Only a minimal proof of the golden delivery is committed (header, inner digest, public PEM; body withheld, D-01), and `TestFixtureLeakScan` passes on `testdata/webhook/` with no allowlist entry. The category-to-type godoc names types that land in Phases 3 to 6; REL-04's godoc pass confirms them.
-**Plans:** 8 plans in 5 waves
+**Plans:** 9 plans (8 in 5 waves, plus gap closure 02-09)
 
 Plans:
 **Wave 1**
@@ -139,6 +139,9 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 02-08-PLAN.md — Verifier.Handler status mapping, WithErrorHandler, concurrency, package usage doc (WHK-06)
+
+**Gap closure** *(run alone with `/gsd-execute-phase 02 --gaps-only`; 02-01 and 02-03..02-08 are factory-built and have no SUMMARY.md)*
+- [ ] 02-09-PLAN.md — G-02-17: a Verifier without keys answers 401, and the exported `webhook.ErrNoKeys` reaches the error handler (WHK-06)
 
 ### Phase 3: Onboarding
 **Goal**: Developer can onboard individual and business customers end to end (create, inspect, update and delete them, manage associated persons, issue KYC and ToS links), and every later sandbox test can get a KYC-approved customer.
