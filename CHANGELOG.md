@@ -32,3 +32,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Verifier.ConstructEvent` returns a verified `*webhook.Event` with an open `Category`, the raw `Type` and `Action()`, and the event never prints its object under any fmt verb or slog handler (WHK-04).
 - `webhook.DecodeObject[T]` decodes a verified event's object into an SDK resource type with `RawJSON()` attached, and its godoc maps each event category to its SDK type (WHK-05).
 - `webhook/webhooktest` signs test deliveries for integrators' handler tests (`GenerateKey`, `Signature`, `NewRequest`), and its signer is checked against an openssl-generated vector (WHK-07).
+- `Verifier.Handler` serves verified events to a callback, answering 401, 400, 405, 413 and 500 with generic bodies, and `webhook.WithErrorHandler` reports every rejection (WHK-06).
