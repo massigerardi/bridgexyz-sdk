@@ -36,3 +36,4 @@ All notable changes to this project are documented in this file. The format is b
 - `webhook.ErrNoKeys` reports a Verifier without keys: `NewVerifier` returns it for an empty key list, `Verify` for a zero Verifier, and `Verifier.Handler` answers it with 401 (WHK-06).
 - `shared.KYCStatus` with every spec KYC status, `IsKnown()` and `IsTerminal()` (approved, rejected and offboarded), shared by customers and KYC links (FND-17).
 - Service methods refuse an id that contains `/`, literally or percent-encoded, with `*shared.ValidationError` before any request (FND-18).
+- `shared.IdentifyingInformation`, `shared.Document` and `shared.PlaceOfBirth`, with every spec identification type and document purpose as constants, structural `Validate` and `shared.IsCountryCode`, shared by customers and associated persons and never printed (FND-20).

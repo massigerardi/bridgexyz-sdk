@@ -72,7 +72,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | Package | Holds |
   |---|---|
   | root `bridge` | `Client`, `New`, the options and `Client.Do`. Wiring only. |
-  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
+  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `IdentifyingInformation`, `Document`, `PlaceOfBirth`, `IsCountryCode`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
   | `customers`, `associatedpersons`, `kyclinks`, `externalaccounts`, `wallets`, `virtualaccounts`, `transfers`, `liquidationaddresses`, `staticmemos`, `prefundedaccounts`, `exchangerates`, `webhooks` | The 12 services, one `Service` each with its own params, response types and paths. `webhooks` is the webhook management service (endpoints, events, logs) |
   | `webhook` | Inbound webhook verification and event decoding. It sends no request and has no network access |
   | `webhook/webhooktest` | Signing helpers for integrators' webhook handler tests |
