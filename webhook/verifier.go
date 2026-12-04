@@ -30,12 +30,15 @@ var (
 	// ErrBadSignature is returned when no v0 signature verifies under any of
 	// the Verifier's keys.
 	ErrBadSignature = errors.New("bridge: webhook signature does not verify")
+	// ErrNoKeys is returned by NewVerifier when keys is empty, and by Verify
+	// for a Verifier without keys, such as the zero Verifier. Handler answers
+	// it with 401.
+	ErrNoKeys = errors.New("bridge: webhook verifier needs at least one public key")
 )
 
 // Construction errors. A Verifier without a key would reject everything, so
 // NewVerifier fails closed instead.
 var (
-	errNoKeys = errors.New("bridge: webhook verifier needs at least one public key")
 	errNilKey = errors.New("bridge: webhook public key must not be nil")
 	// errBadTolerance is returned when WithTolerance sets a zero or negative
 	// window: the freshness check cannot be disabled.
@@ -99,7 +102,7 @@ func WithErrorHandler(fn func(r *http.Request, err error)) Option {
 // that is not positive.
 func NewVerifier(keys []*rsa.PublicKey, opts ...Option) (*Verifier, error) {
 	if len(keys) == 0 {
-		return nil, errNoKeys
+		return nil, ErrNoKeys
 	}
 	if slices.Contains(keys, nil) {
 		return nil, errNilKey

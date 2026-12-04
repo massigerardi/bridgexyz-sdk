@@ -83,11 +83,11 @@ func readStatus(err error) int {
 }
 
 // eventStatus maps a ConstructEvent error to its status: 401 for a malformed
-// header or bad signature, 400 for a stale timestamp or invalid envelope and
-// 500 for anything else, such as a Verifier without keys.
+// header, a bad signature or a Verifier without keys (ErrNoKeys), 400 for a
+// stale timestamp or invalid envelope and 500 for any other error.
 func eventStatus(err error) int {
 	switch {
-	case errors.Is(err, ErrMalformedHeader), errors.Is(err, ErrBadSignature):
+	case errors.Is(err, ErrMalformedHeader), errors.Is(err, ErrBadSignature), errors.Is(err, ErrNoKeys):
 		return http.StatusUnauthorized
 	case errors.Is(err, ErrStaleTimestamp), errors.Is(err, ErrInvalidEvent):
 		return http.StatusBadRequest

@@ -35,7 +35,7 @@ type signedHeader struct {
 // delivery with an error of its own.
 func (v *Verifier) Verify(header string, body []byte) error {
 	if len(v.keys) == 0 {
-		return errNoKeys
+		return ErrNoKeys
 	}
 	parsed, err := parseHeader(header)
 	if err != nil {
