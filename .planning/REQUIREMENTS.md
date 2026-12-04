@@ -42,6 +42,10 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-14**: The root `Client` is pre-wired with all 12 service fields (`Customers`, `AssociatedPersons`, `KYCLinks`, `ExternalAccounts`, `Wallets`, `VirtualAccounts`, `Transfers`, `LiquidationAddresses`, `StaticMemos`, `PrefundedAccounts`, `ExchangeRates`, `Webhooks`), each backed by a stub package, so later service jobs never edit `bridge.go`.
 - [x] **FND-15**: Developer can call any endpoint through `Client.Do(ctx, method, path, body, idempotencyKey, out)`. It goes through the same transport, so the host guard, idempotency rules, keyless allowlist, simulate refusal and path validation all apply.
 - [x] **FND-16**: Developer can read the raw JSON bytes of any decoded response (for example through a `RawJSON()` accessor on response types, or a `shared.Raw` field). This gives access to fields the SDK does not model yet, and those bytes are never included in `Error()` or any formatter output.
+- [ ] **FND-17**: Developer can check a KYC status with `shared.KYCStatus`, an open string enum with the ten spec `KycStatus` values as type-prefixed constants, `IsKnown()` and `IsTerminal()` (true for `approved`, `rejected` and `offboarded`; `paused` and `deposits_restricted` are not terminal). `customers` and `kyclinks` share it, and the customer and KYC terminal sets are recorded in `CONTRACT-DECISIONS.md`.
+- [ ] **FND-18**: `request.PathSegment` also refuses, with a `*ValidationError` before any network call, an id that contains `/` literally or once percent-decoded, so no service method can be pointed at another path (01-SECURITY residual R1).
+- [ ] **FND-19**: The fixture scrub tool keeps onboarding enum values (endorsement names, ToS status, capability states, requirement names) and replaces personal names inside `message` text. `TestFixtureLeakScan` also fails on personal names in name fields and messages under `testdata/sandbox/` and `testdata/errors/`, and allowlists with reasons the verbatim spec examples the onboarding services use (01-SECURITY residual R5).
+- [ ] **FND-20**: Developer builds the identity inputs customers and associated persons share from `shared` types: `IdentifyingInformation` with the open `IdentificationType` enum (every spec value as a constant), `Document` with the open `DocumentPurpose` enum, and `PlaceOfBirth`. Each checks its required parts and never prints its contents through any fmt verb or slog.
 
 ### Exchange Rates
 
@@ -59,7 +63,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Customers
 
-- [ ] **CUS-01**: Developer can create an individual or business customer (`POST /customers`, required idempotency key) with typed `type`-discriminated params, including endorsements, `signed_agreement_id`, addresses, identifying information and documents. `Validate()` runs before any network call.
+- [ ] **CUS-01**: Developer can create an individual customer (`POST /customers`, required idempotency key) through `Customers.Create`, which takes any `CreateParams` and writes `type` itself. `CreateIndividualParams` covers names, email, phone, residential address, birth date, `signed_agreement_id`, endorsements, `has_accepted_terms_of_service`, identifying information, documents and `client_reference_id`. `Validate()` runs before any network call, and the returned `Customer` decodes its id, type, status, names, email, endorsements and timestamps.
 - [ ] **CUS-02**: Developer can get a customer by id (`GET /customers/{id}`) with its status, endorsements and requirements decoded.
 - [ ] **CUS-03**: Developer can list customers with an optional `email` filter and cursor params (`GET /customers`), and iterate all of them with `All`.
 - [ ] **CUS-04**: Developer can update any subset of a customer's fields (`PUT /customers/{id}`) with update params that are separate from create params and all optional, so unset fields are never sent. `middle_name` can be cleared with an explicit `null`.
@@ -67,7 +71,10 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **CUS-06**: Developer can create a ToS link for a new customer (`POST /customers/tos_links`, bodiless and keyed) and get the ToS acceptance link of an existing customer (`GET /customers/{id}/tos_acceptance_link`).
 - [ ] **CUS-07**: Developer can get a customer's hosted KYC link (`GET /customers/{id}/kyc_link`) with the optional `endorsement`, `redirect_uri` and `dedicated` query params.
 - [ ] **CUS-08**: Developer can approve a customer's KYC in the sandbox (`POST /customers/{id}/simulate_kyc_approval`, bodiless and keyed, sandbox only), getting the `{success, customer_id, kyc_status, message}` response, not a `Customer`. A `sandboxtest.ApprovedCustomer(t)` helper, built on raw transport calls, gives later sandbox tests an approved customer.
-- [ ] **CUS-09**: Developer can check customer and KYC statuses with `IsKnown()` and `IsTerminal()` (`approved`, `rejected`, `offboarded` per Bridge docs, recorded in `CONTRACT-DECISIONS.md`).
+- [ ] **CUS-09**: Developer can check customer and KYC statuses with `IsKnown()` and `IsTerminal()`. `customers.Status` is terminal for `active`, `rejected` and `offboarded`, and `shared.KYCStatus` for `approved`, `rejected` and `offboarded`. Terminal means the onboarding outcome is reached, not that it is permanent. Both sets are recorded in `CONTRACT-DECISIONS.md`.
+- [ ] **CUS-10**: Developer can send every remaining property of the spec's individual payload with `CreateIndividualParams`: transliterated names and residential address, `account_purpose` and `account_purpose_other`, `employment_status`, `expected_monthly_payments_usd`, `acting_as_intermediary`, `most_recent_occupation`, `source_of_funds`, `nationality`, `nationalities`, `place_of_birth`, `liveness_check_selfies` and the `verified_database_at`, `verified_govid_at` and `verified_selfie_at` timestamps, with open enums for the listed values and structural checks in `Validate()`.
+- [ ] **CUS-11**: Developer can create a business customer through the same `Create` with `CreateBusinessParams`: legal and trade names, description, email, phone, business type, websites, registered and physical addresses, `signed_agreement_id`, endorsements, `has_accepted_terms_of_service`, identifying information, documents, incorporation date, `client_reference_id` and associated persons, whose ownership, control and signer flags are always sent (`false` included). `Validate()` runs before any network call.
+- [ ] **CUS-12**: Developer can send every remaining property of the spec's business payload with `CreateBusinessParams`: transliterated names and addresses, industry, publicly traded listings, ownership threshold, foreign tax registration, DAO and material intermediary ownership flags, revenue and payment estimates, prohibited-country and money-services answers, account purpose, high-risk activities, source of funds, compliance screening explanation, regulated activity, acting as intermediary and the verification timestamps, with open enums for the listed values and structural checks in `Validate()`.
 
 ### Associated Persons
 
@@ -215,7 +222,8 @@ Explicit for the factory queue (`A → B` means B needs A):
 - `{FND-12, FND-14} → FX-01` (foundations gate); `FX-01 → every service requirement`
 - `SPEC-01 → SPEC-02, SPEC-03`
 - `{FND-04, FND-05} → WHK-01 → WHK-02 → {WHK-03, WHK-07}`; `WHK-02 → WHK-04 → WHK-05 → WHK-06`
-- `CUS-08 → sandbox tests of APR-*, KYC-*, EXT-*, WAL-*, VAC-*, TRF-*, LIQ-*, MEM-*`
+- `{FND-17, FND-18, FND-19} → CUS-08 → {CUS-01, APR-02, KYC-01}`; `FND-17 → FND-20 → {CUS-01, APR-02}`; `CUS-01 → {CUS-02, CUS-03, CUS-05, CUS-06, CUS-09, CUS-10, CUS-11}`; `CUS-06 → CUS-07`; `{CUS-01, CUS-11} → CUS-04`; `CUS-11 → CUS-12`; `APR-02 → {APR-01, APR-03, APR-04, APR-05}`; `KYC-01 → {KYC-02, KYC-03}`
+- `CUS-08 → sandbox tests of EXT-*, WAL-*, VAC-*, TRF-*, LIQ-*, MEM-*`
 - `WAL-06 → TRF sandbox tests` (simulated wallet deposit is the proven money source); `EXT-01 → TRF off-ramp and LIQ-01 sandbox tests`
 - `FND-13 → every List/All requirement`
 - `WHM-01 → WHK end-to-end sample using a real endpoint public key` (optional)
@@ -246,6 +254,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-14 | Phase 1 | Complete |
 | FND-15 | Phase 1 | Complete |
 | FND-16 | Phase 1 | Complete |
+| FND-17 | Phase 3 | Pending |
+| FND-18 | Phase 3 | Pending |
+| FND-19 | Phase 3 | Pending |
+| FND-20 | Phase 3 | Pending |
 | FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Complete |
 | WHK-02 | Phase 2 | Complete |
@@ -263,6 +275,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CUS-07 | Phase 3 | Pending |
 | CUS-08 | Phase 3 | Pending |
 | CUS-09 | Phase 3 | Pending |
+| CUS-10 | Phase 3 | Pending |
+| CUS-11 | Phase 3 | Pending |
+| CUS-12 | Phase 3 | Pending |
 | APR-01 | Phase 3 | Pending |
 | APR-02 | Phase 3 | Pending |
 | APR-03 | Phase 3 | Pending |
@@ -336,10 +351,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REL-07 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 107 total
-- Mapped to phases: 107
+- v1 requirements: 114 total
+- Mapped to phases: 114
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-01*
-*Last updated: 2026-12-01 after roadmap creation*
+*Last updated: 2026-12-04 after Phase 3 planning (FND-17..FND-20, CUS-10..CUS-12 added; CUS-01 and CUS-09 reworded)*
