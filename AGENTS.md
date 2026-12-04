@@ -310,8 +310,12 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
 - Each requirement's job appends exactly one `CHANGELOG.md` line at the end of
   `## [Unreleased]` / `### Added`, ending with the requirement id in
   parentheses, for example `(FND-02)`.
-- `.gitattributes` marks `CHANGELOG.md` `merge=union`, so parallel jobs' lines
-  merge without conflict. There is no consolidation step.
+- `.gitattributes` marks `CHANGELOG.md`, `docs/CONTRACT-DECISIONS.md` and
+  `testdata/README.md` `merge=union`, so parallel jobs' appended lines and rows
+  merge without conflict. Union merge keeps both sides of any clashing hunk, so
+  a job only appends to these three files and never rewrites an existing line
+  in them; a change to an existing line runs in a job that no other in-flight
+  job overlaps on that file. There is no consolidation step.
 
 ## Definition of Done
 

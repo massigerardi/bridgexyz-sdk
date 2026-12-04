@@ -1,4 +1,7 @@
 # Every job appends one [Unreleased] line to CHANGELOG.md; union merge keeps both sides when jobs merge in parallel.
 CHANGELOG.md merge=union
+# Jobs append rows with pre-assigned ids to these append-only tables; union merge keeps both sides when jobs merge in parallel.
+docs/CONTRACT-DECISIONS.md merge=union
+testdata/README.md merge=union
 # Signed webhook fixtures must keep their exact bytes: no line-ending conversion.
 testdata/webhook/** -text
