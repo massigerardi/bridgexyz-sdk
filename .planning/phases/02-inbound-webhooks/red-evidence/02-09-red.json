@@ -1,0 +1,11 @@
+{
+  "command": "NO_COLOR=1 go test -count=1 -run '^(TestHandler|TestHandler_ErrorHandler)$' ./webhook",
+  "exitCode": 1,
+  "output": "--- FAIL: TestHandler_ErrorHandler (0.13s)\n    --- FAIL: TestHandler_ErrorHandler/zero_verifier (0.00s)\n        handler_errors_test.go:93: status = 500, want 401\n    --- FAIL: TestHandler_ErrorHandler/callback_error (0.00s)\n        handler_errors_test.go:105: error handler called 2 times, want 1\n    --- FAIL: TestHandler_ErrorHandler/nil_error_handler (0.06s)\n        handler_errors_test.go:122: zero verifier: status = 500, want 401\n--- FAIL: TestHandler (0.14s)\n    --- FAIL: TestHandler/zero_verifier (0.00s)\n        handler_test.go:186: status = 500, want 401\nFAIL\nFAIL\tgithub.com/massigerardi/bridge-sdk/webhook\t0.473s\nFAIL\n",
+  "targetTest": "TestHandler/zero_verifier",
+  "targetFile": "webhook/handler_test.go",
+  "expected": "status 401 for a zero Verifier",
+  "actual": "status = 500, want 401",
+  "semanticAssessment": "Package compiled (ErrNoKeys exported, eventStatus unchanged). TestHandler/zero_verifier and TestHandler_ErrorHandler/zero_verifier executed and failed on the planned status assertion (500 != 401); nil_error_handler failed on the same zero-verifier row. callback_error failed only as a knock-on: the zero_verifier subtest t.Fatalf-ed before recorder.take(), leaving one extra record. No build, setup or fixture fault. Valid RED.",
+  "precedingBuildFailure": "The RED commit 7602db1 alone fails to build (undefined: webhook.ErrNoKeys); that run is INVALID_RED by itself, so this record was captured after exporting ErrNoKeys and before adding the eventStatus arm."
+}
