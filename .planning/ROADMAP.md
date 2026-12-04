@@ -119,12 +119,12 @@ Each plan appends its own requirement's `CHANGELOG.md` `[Unreleased]` line (Defi
   5. Developer signs test deliveries with `webhook/webhooktest` and the handler accepts them. The `webhooktest` signer reproduces the openssl vector byte for byte, so it is not checked only against the SDK's own verifier.
 **Factory queue**: `{FND-04, FND-05} → WHK-01 → WHK-02 → {WHK-03, WHK-04, WHK-07}`; `{WHK-04, SPEC-01*} → WHK-05 → WHK-06`; `WHK-03 → WHK-06`*. Queue with `--after WHK-01=FND-04,FND-05` plus these waits. Items marked * are roadmap additions: WHK-05's godoc maps each event category to the service type named in `docs/SCHEMA-MAP.md`, and the handler's 400-for-stale answer needs the staleness check.
 **Research**: Done (02-RESEARCH.md). Only a minimal proof of the golden delivery is committed (header, inner digest, public PEM; body withheld, D-01), and `TestFixtureLeakScan` passes on `testdata/webhook/` with no allowlist entry. The category-to-type godoc names types that land in Phases 3 to 6; REL-04's godoc pass confirms them.
-**Plans:** 9 plans (8 in 5 waves, plus gap closure 02-09)
+**Plans:** 2/9 plans executed (8 in 5 waves, plus gap closure 02-09)
 
 Plans:
 **Wave 1**
 - [ ] 02-01-PLAN.md — Tracer: openssl-signed delivery verified through ParsePublicKey, NewVerifier and Verify; key formats, rotation, concurrency (WHK-01, WHK-02 core)
-- [ ] 02-02-PLAN.md — Reword WHK-02/04/06/07, Phase 2 criteria 1, 4, 5 and the Research line per D-04 and D-11 (`.planning/` only; run on main before `/factory from-gsd 2`)
+- [x] 02-02-PLAN.md — Reword WHK-02/04/06/07, Phase 2 criteria 1, 4, 5 and the Research line per D-04 and D-11 (`.planning/` only; run on main before `/factory from-gsd 2`)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-03-PLAN.md — Digest-only golden proof (D-01, D-02), header grammar table, negative vectors (WHK-02)
@@ -141,7 +141,7 @@ Plans:
 - [ ] 02-08-PLAN.md — Verifier.Handler status mapping, WithErrorHandler, concurrency, package usage doc (WHK-06)
 
 **Gap closure** *(run alone with `/gsd-execute-phase 02 --gaps-only`; 02-01 and 02-03..02-08 are factory-built and have no SUMMARY.md)*
-- [ ] 02-09-PLAN.md — G-02-17: a Verifier without keys answers 401, and the exported `webhook.ErrNoKeys` reaches the error handler (WHK-06)
+- [x] 02-09-PLAN.md — G-02-17: a Verifier without keys answers 401, and the exported `webhook.ErrNoKeys` reaches the error handler (WHK-06)
 
 ### Phase 3: Onboarding
 **Goal**: Developer can onboard individual and business customers end to end (create, inspect, update and delete them, manage associated persons, issue KYC and ToS links), and every later sandbox test can get a KYC-approved customer.
@@ -221,7 +221,7 @@ Phase 1 starts alone. Once FND-04 and FND-05 merge, Phase 2 runs alongside the r
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundations | 21/21 | Complete    | 2026-12-02 |
-| 2. Inbound Webhooks | 0/8 | Planned | - |
+| 2. Inbound Webhooks | 2/9 | In Progress | - |
 | 3. Onboarding | 0/TBD | Not started | - |
 | 4. Accounts | 0/TBD | Not started | - |
 | 5. Money Movement | 0/TBD | Not started | - |

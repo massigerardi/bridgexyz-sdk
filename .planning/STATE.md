@@ -4,16 +4,16 @@ milestone: v0.1.0
 current_phase: 02
 current_phase_name: Inbound Webhooks
 status: executing
-stopped_at: Phase 2 context gathered
-last_updated: "2026-12-03T10:39:32.514Z"
-last_activity: 2026-12-02
-last_activity_desc: Phase 01 complete, transitioned to Phase 2
-state_head: 77d14a0bd4d6a511a36344bc2cbf57873efd3931
+stopped_at: Completed 02-09-PLAN.md
+last_updated: "2026-12-04T08:35:50.615Z"
+last_activity: 2026-12-04
+last_activity_desc: Phase 02 execution started
+state_head: 87f7713420a7968cca8b892224ce403522c1a57d
 progress:
   total_phases: 7
   completed_phases: 1
-  total_plans: 29
-  completed_plans: 21
+  total_plans: 30
+  completed_plans: 23
 ---
 
 # Project State
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 2: Inbound Webhooks
+**Current focus:** Phase 02 — Inbound Webhooks
 
 ## Current Position
 
-Phase: 02 (Inbound Webhooks) — READY TO EXECUTE
-Plan: Not started
+Phase: 02 (Inbound Webhooks) — EXECUTING
+Plan: 2 of 9
 Status: Ready to execute
-Last activity: 2026-12-02 — Phase 01 complete, transitioned to Phase 2
+Last activity: 2026-12-04 — Phase 02 execution started
 
 Progress: [█░░░░░░░░░] 14%
 
@@ -52,6 +52,11 @@ Progress: [█░░░░░░░░░] 14%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 02 P09 | 3 min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -68,6 +73,7 @@ Recent decisions affecting current work:
 - [Phase 1]: Built through the software factory; GSD SUMMARY.md files are written retroactively from factory jobs so `phase.complete` can close the phase. Never run `/gsd-execute-phase` on a factory-built phase.
 - [Phase 1]: `IdempotencyKey` refuses JSON encoding; SDK types holding an `Address` must implement `LogValue`; resource ids stay in error text (UAT 25–27).
 - [Phase 1]: Sandbox gate passed 2026-12-02 (CD-20 sandbox-verified); CI green on Go 1.26.x/1.27.x after `main` was pushed to `origin`.
+- [Phase 02 / 02-09]: A Verifier without keys answers 401 (UAT test 17 ruling, G-02-17), superseding 02-08's keyless-500; the cause is exported as webhook.ErrNoKeys and reaches WithErrorHandler; eventStatus default stays 500
 
 ### Pending Todos
 
@@ -99,6 +105,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-03T08:42:49.195Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-inbound-webhooks/02-CONTEXT.md
+Last session: 2026-12-04T08:35:50.544Z
+Stopped at: Completed 02-09-PLAN.md
+Resume file: None
