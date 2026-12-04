@@ -63,6 +63,8 @@ var enumCases = map[string]enumCase{
 	"shared.CoBankTransferDocumentType":     enumCaseOf(shared.CoBankTransferDocumentTypeCC),
 	"shared.VirtualAccountActivationStatus": enumCaseOf(shared.VirtualAccountActivationStatusActivated),
 	"shared.KYCStatus":                      enumCaseOf(shared.KYCStatusApproved),
+	"shared.IdentificationType":             enumCaseOf(shared.IdentificationTypePassport),
+	"shared.DocumentPurpose":                enumCaseOf(shared.DocumentPurposeProofOfAddress),
 }
 
 func TestEnumSchemaMapCoverage(t *testing.T) {
@@ -85,7 +87,8 @@ func TestEnumSchemaMapCoverage(t *testing.T) {
 }
 
 // schemaMapSharedEnumValues returns the Notes values of every shared-types row
-// whose Go home is shared, keyed by Go type, skipping shared.Address.
+// whose Go home is shared, keyed by Go type, skipping object rows (Notes
+// starting with "Object:").
 func schemaMapSharedEnumValues(t *testing.T) map[string][]string {
 	t.Helper()
 	content, err := os.ReadFile(testkit.Path(t, "docs", "SCHEMA-MAP.md"))
@@ -107,7 +110,7 @@ func schemaMapSharedEnumValues(t *testing.T) map[string][]string {
 			continue
 		}
 		goType, goHome, notes := strings.TrimSpace(cells[1]), strings.TrimSpace(cells[2]), strings.TrimSpace(cells[4])
-		if goHome != "shared" || goType == "shared.Address" {
+		if goHome != "shared" || strings.HasPrefix(notes, "Object:") {
 			continue
 		}
 		values[goType] = append(values[goType], strings.Split(notes, ", ")...)

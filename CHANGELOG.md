@@ -37,3 +37,4 @@ All notable changes to this project are documented in this file. The format is b
 - `shared.KYCStatus` with every spec KYC status, `IsKnown()` and `IsTerminal()` (approved, rejected and offboarded), shared by customers and KYC links (FND-17).
 - Service methods refuse an id that contains `/`, literally or percent-encoded, with `*shared.ValidationError` before any request (FND-18).
 - The fixture scrub tool keeps onboarding enum values and removes personal names from messages, and the leak scan catches personal names in sandbox and error fixtures (FND-19).
+- `shared.IdentifyingInformation`, `shared.Document` and `shared.PlaceOfBirth`, with every spec identification type and document purpose as constants, structural `Validate` and `shared.IsCountryCode`, shared by customers and associated persons and never printed (FND-20).
