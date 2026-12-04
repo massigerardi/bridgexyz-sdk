@@ -111,7 +111,7 @@ Items (b) and (c) touch `internal/cmd/scrubfixtures`, `internal/request` and the
 | APR-05 | Delete scoped + `DeleteByID` | Spec only (200 `AssociatedPersonResponse`) |
 | KYC-01 | Create KYC link | Fixture `q13-kyc-link-create.json` (201, extra `persona_inquiry_type`) |
 | KYC-02 | Get KYC link | Fixture `q13-kyc-link-get.json` |
-| KYC-03 | List by `customer_id`/`email` + cursor, `All` | Spec params verified; no capture; Open Question 7 (cursor semantics) |
+| KYC-03 | List by `customer_id`/`email` + cursor, `All` | Spec params verified; no capture; Pitfall 10 and assumption A3 (cursor semantics, settled by 03-22's sandbox paging and CD-44) |
 </phase_requirements>
 
 ## Project Constraints (from CLAUDE.md)
@@ -547,26 +547,36 @@ Live refusal test: `transport.New("sk-live-x", false, &http.Client{Transport: fa
 | A7 | `All`'s cursor-refusal wording | Pattern 3 | Cosmetic |
 | A8 | Sandbox accepts `has_accepted_terms_of_service` on an individual create/update | Blinx compat | Business-only field |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+Each question below is resolved by the plan that adopts its recommendation, or by a recorded deferral. Resolutions were recorded during planning on 2026-12-04.
 
 1. **Does simulate approve a bare individual?** (A1)
    - What we know: two business approvals, both `active` within about 0.5 s, with no ToS needed.
    - Recommendation: keep D-13. The CUS-08 job runs the sandbox test first and switches to a bare business create if the individual fails, recording a CD row either way.
+   - RESOLVED: adopted by 03-06 (CUS-08). Its Objective carries the contingency, Task 3's sandbox run is the check, and CD-34 records which customer shape reached `active`. If neither shape does, 03-06 stops BLOCKED.
 2. **Should the cached customer carry a residential address and ToS?**
    - What we know: Pitfall 27 says external accounts need a full address and transfers need ToS.
    - Recommendation: no change in Phase 3 (D-13). Flag it for the Phase 4 research.
+   - RESOLVED (deferred to Phase 4): D-13 keeps the minimal customer with no ToS step and says a later phase that needs ToS or an address owns that finding. No Phase 3 plan adds either. Phase 4's research starts from PITFALLS Pitfall 27 and this entry.
 3. **`HasAcceptedTermsOfService` in create/update params** (Blinx compatibility, not in the spec request schemas).
    - Recommendation: add `*bool` to the business create and update params (and the individual ones if the sandbox accepts it), plus a CD row. Without it the Go port needs `Client.Do`, which breaks the compatibility constraint.
+   - RESOLVED: adopted. 03-07 puts `HasAcceptedTermsOfService *bool` on `CreateIndividualParams`. 03-26 Task 2's sandbox run decides whether an individual keeps it and writes CD-35. 03-16 (CUS-11) puts it on `CreateBusinessParams`. 03-24 (CUS-04) inherits it through the update params' defined types.
 4. **`Endorsement.AdditionalRequirements` and `FutureRequirements`** are not in D-05's shell.
    - Recommendation: add `AdditionalRequirements []string` (Deprecated) and `FutureRequirements []json.RawMessage`, which matches D-06's "every spec field" without new typing risk.
+   - RESOLVED: adopted by 03-10 (CUS-02). Both fields are in its must_haves truths and its acceptance criteria, and `TestGetEndorsementLegacyAndFutureRequirements` decodes them.
 5. **Fixtures with no sandbox capture.**
    - Recommendation: use spec examples with leak-scan allowlist entries added by the prerequisite requirement (Pitfall 4), and record `spec` provenance.
+   - RESOLVED: adopted. 03-04 (FND-19) adds the 11 reasoned `leakAllowances`. Plans 03-07, 03-10, 03-12, 03-18, 03-19, 03-20, 03-22 and 03-23 write those spec fixtures with `spec` provenance rows.
 6. **Method and type names (discretion).**
    - Recommendation: keep SCHEMA-MAP's `CreateTosLink`, `GetTosAcceptanceLink`, `GetKYCLink` (no SCHEMA-MAP edit; `Tos` matches the spec's `TosStatus`; `ToS` is not in AGENTS.md's initialism list). Use one `customers.Link{URL string}` for all three `{url}` responses, redacting the URL. Use `kyclinks.TosStatus`, `kyclinks.Type`, `customers.Type`, `customers.CapabilityState`, `customers.EndorsementStatus`, `customers.KYCLinkGetParams`.
+   - RESOLVED: adopted as recommended. 03-13 (`CreateTosLink`, `GetTosAcceptanceLink`, `customers.Link`; SCHEMA-MAP unchanged), 03-23 (`GetKYCLink`, `KYCLinkGetParams`), 03-09 (`kyclinks.TosStatus`, `kyclinks.Type`), 03-07 (`customers.Type`, `customers.EndorsementStatus`), 03-10 (`customers.CapabilityState`).
 7. **Document and selfie typing (discretion).**
    - Recommendation: plain `string` fields (`File`, `Image`, `ImageFront`, `ImageBack`) inside types that redact as a whole. A wrapper adds API surface without safety, since the containing type already redacts.
+   - RESOLVED: adopted. 03-05 (FND-20) types `shared.Document.File` and the identifying-information images as plain strings inside types that redact as a whole. 03-15 (CUS-10) does the same for `LivenessSelfie.Image`.
 8. **Volume of D-11 enums** (identifying-information `type` about 150 values, `high_risk_activities` a long list, several purpose enums).
    - Recommendation: open string types. Full constant lists for the short enums. For identification type and high-risk activities, constants for the full spec list in dedicated files under 300 lines each. This is mechanical but large, which is a reason to split CUS-01.
+   - RESOLVED: adopted. 03-01 splits CUS-01 into CUS-01, CUS-10, CUS-11 and CUS-12. 03-05 holds the identification types in `shared/identification_type.go` and `shared/identification_type_more.go`. 03-15, 03-16 and 03-25 hold the individual and business enums in their own files, each under 300 lines.
 
 ## Environment Availability
 

@@ -156,11 +156,11 @@ Plans:
 **Gate**: CUS-08. `sandboxtest.ApprovedCustomer(t)` underpins the sandbox tests of associated persons, KYC links and Phases 4 and 5. It uses raw transport calls and has no intra-phase wait, so queue it first.
 **Factory queue**: `CUS-01 → {CUS-02, CUS-03, CUS-04, CUS-05, CUS-06, CUS-07, CUS-09}`; `CUS-08 → APR-02 → {APR-01, APR-03, APR-04, APR-05}`; `CUS-08 → KYC-01 → {KYC-02, KYC-03}`.
 **Research**: Not needed. Blinx's sandbox captures cover the customer, associated person and KYC link shapes.
-**Plans:** 25 plans in 6 waves (03-01 runs on main through GSD; 03-02..03-25 are one factory job per requirement)
+**Plans:** 26 plans in 7 waves (03-01 runs on main through GSD; 03-02..03-26 run as one factory job per requirement, and the CUS-01 job carries both 03-07 and 03-26)
 
 Plans:
 **Wave 1**
-- [ ] 03-01-PLAN.md — Register FND-17..FND-20 and CUS-10..CUS-12, reword CUS-01 and CUS-09, roadmap queue (`.planning/` only; run before `/factory from-gsd 3`)
+- [ ] 03-01-PLAN.md — Register FND-17..FND-20 and CUS-10..CUS-12, reword CUS-01 and CUS-09, roadmap queue, union merge for `docs/CONTRACT-DECISIONS.md` and `testdata/README.md` (`.planning/`, `.gitattributes`, AGENTS.md; run before `/factory from-gsd 3`)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 03-02-PLAN.md — `shared.KYCStatus` with IsKnown and IsTerminal, CD-32 terminal sets (FND-17)
@@ -172,7 +172,7 @@ Plans:
 - [ ] 03-06-PLAN.md — Tracer for customers: SimulateKYCApproval, `sandboxtest.ApprovedCustomer`, customers test helpers, CD-33, CD-34 (CUS-08, the gate)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 03-07-PLAN.md — Create individual customer, sealed CreateParams, Customer, enums, validation, redaction, CD-35 (CUS-01)
+- [ ] 03-07-PLAN.md — Create individual customer, sealed CreateParams, Customer, enums, redaction (CUS-01, part 1 of 2)
 - [ ] 03-08-PLAN.md — Create associated person with false flags always sent, CD-39, CD-40 (APR-02)
 - [ ] 03-09-PLAN.md — Create KYC link, KYCLink, TosStatus, CD-43 (KYC-01)
 
@@ -182,17 +182,20 @@ Plans:
 - [ ] 03-12-PLAN.md — Delete customer (CUS-05)
 - [ ] 03-13-PLAN.md — ToS link and ToS acceptance link, `customers.Link`, CD-38 (CUS-06)
 - [ ] 03-14-PLAN.md — `customers.Status.IsTerminal` (CUS-09)
-- [ ] 03-15-PLAN.md — Remaining individual payload fields and enums (CUS-10)
-- [ ] 03-16-PLAN.md — Create business customer with associated persons (CUS-11)
 - [ ] 03-17-PLAN.md — List associated persons, CD-41 (APR-01)
 - [ ] 03-18-PLAN.md — Get associated person, scoped and by id (APR-03)
 - [ ] 03-19-PLAN.md — Partial update of associated persons, scoped and by id, CD-42 (APR-04)
 - [ ] 03-20-PLAN.md — Delete associated person, scoped and by id (APR-05)
 - [ ] 03-21-PLAN.md — Get KYC link (KYC-02)
 - [ ] 03-22-PLAN.md — List and All KYC links, cursor probe, CD-44 (KYC-03)
+- [ ] 03-26-PLAN.md — Individual params validation, sandbox create, CD-35 (CUS-01, part 2 of 2)
 
 **Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 03-15-PLAN.md — Remaining individual payload fields and enums (CUS-10)
+- [ ] 03-16-PLAN.md — Create business customer with associated persons (CUS-11)
 - [ ] 03-23-PLAN.md — Customer hosted KYC link with endorsement, redirect_uri and dedicated (CUS-07)
+
+**Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 03-24-PLAN.md — Partial customer update with `middle_name` null clear (CUS-04)
 - [ ] 03-25-PLAN.md — Remaining business payload fields and enums (CUS-12)
 
