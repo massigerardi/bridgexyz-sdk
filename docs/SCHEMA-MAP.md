@@ -172,4 +172,5 @@ values. Go type cells are plain text.
 | TransferRailReferenceType | shared.TransferRailReferenceType | shared | staticmemos, transfers, virtualaccounts | trace_number, imad, end_to_end_id, transaction_reference |
 | CoBankTransferDocumentType | shared.CoBankTransferDocumentType | shared | externalaccounts, transfers | cc, ce, nit, rut, pa, ppt, ti, rc, te, die, nd |
 | VirtualAccountActivationStatus | shared.VirtualAccountActivationStatus | shared | staticmemos, virtualaccounts | activated, deactivated |
+| KycStatus | shared.KYCStatus | shared | customers, kyclinks | not_started, incomplete, awaiting_questionnaire, awaiting_ubo, under_review, approved, rejected, paused, offboarded, deposits_restricted |
 <!-- schemamap:shared-types:end -->

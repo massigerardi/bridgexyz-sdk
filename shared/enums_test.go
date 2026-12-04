@@ -62,6 +62,7 @@ var enumCases = map[string]enumCase{
 	"shared.TransferRailReferenceType":      enumCaseOf(shared.TransferRailReferenceTypeIMAD),
 	"shared.CoBankTransferDocumentType":     enumCaseOf(shared.CoBankTransferDocumentTypeCC),
 	"shared.VirtualAccountActivationStatus": enumCaseOf(shared.VirtualAccountActivationStatusActivated),
+	"shared.KYCStatus":                      enumCaseOf(shared.KYCStatusApproved),
 }
 
 func TestEnumSchemaMapCoverage(t *testing.T) {
