@@ -34,3 +34,4 @@ All notable changes to this project are documented in this file. The format is b
 - `webhook/webhooktest` signs test deliveries for integrators' handler tests (`GenerateKey`, `Signature`, `NewRequest`), and its signer is checked against an openssl-generated vector (WHK-07).
 - `Verifier.Handler` serves verified events to a callback, answering 401, 400, 405, 413 and 500 with generic bodies, and `webhook.WithErrorHandler` reports every rejection (WHK-06).
 - `webhook.ErrNoKeys` reports a Verifier without keys: `NewVerifier` returns it for an empty key list, `Verify` for a zero Verifier, and `Verifier.Handler` answers it with 401 (WHK-06).
+- Service methods refuse an id that contains `/`, literally or percent-encoded, with `*shared.ValidationError` before any request (FND-18).

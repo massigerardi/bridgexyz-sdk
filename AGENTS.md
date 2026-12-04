@@ -130,7 +130,9 @@ Spec drift check, manual only and never run in CI (D-13):
   blank key (`ErrAPIKeyRequired`), and refuses an `sk-test` key without
   `WithSandbox` or a non-`sk-test` key with it (`ErrKeyHostMismatch`), before
   any I/O.
-- Every caller-supplied path segment goes through `request.PathSegment`. Paths
+- Every caller-supplied path segment goes through `request.PathSegment`, which
+  refuses a blank id, `.`, `..` and any id containing `/`, literally or
+  percent-encoded, with a `*shared.ValidationError` before any request. Paths
   are joined with `request.Path` (never `JoinPath`). Queries are built from
   `url.Values` through the `internal/request` helpers.
 - `bridge.go` and its 12 `Client` fields are pre-wired (FND-14), so service
