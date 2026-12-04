@@ -86,8 +86,13 @@ go run ./internal/cmd/scrubfixtures -in <capture> -out <file>
 It keeps amounts, currencies, rails, chains, states, statuses, types, codes,
 timestamps and other allowlisted values, keeps the words of `message` strings
 with inner emails, ids and long digit runs replaced, and turns every other
-string into a placeholder (`X<n>`, or `bridge_<key>_X<n>` for ids). Scrubbed
-files are never edited by hand: fix the rule in the tool and run it again.
+string into a placeholder (`X<n>`, or `bridge_<key>_X<n>` for ids). Onboarding
+enum and requirement names (ToS status, capability states, requirement lists
+and an endorsement's `name`) are kept only when they are lowercase identifiers
+such as `sanctions_screen`; any other string under those keys becomes a
+placeholder. Capitalized words inside a `message` are replaced unless they
+start a sentence, so a name that starts a sentence survives. Scrubbed files are
+never edited by hand: fix the rule in the tool and run it again.
 
 In the commands below, `$BLINX` is the root of a Blinx checkout.
 
@@ -97,8 +102,11 @@ In the commands below, `$BLINX` is the root of a Blinx checkout.
 walks this folder, skipping only this README. It fails on emails (except the
 `example.invalid` and `example.com` domains), `sk-` or `sk_` tokens, UUIDs,
 `0x` wallet addresses, JSON strings of 6 to 17 digits and, under `sandbox/`
-and `errors/`, unscrubbed Bridge-style ids. An exception needs an entry in the
-test's `leakAllowances` list with a non-empty reason.
+and `errors/`, unscrubbed Bridge-style ids, personal names in name fields
+(`first_name`, `full_name`, `business_legal_name` and the like) and
+capitalized words inside a `message` after a lowercase letter, comma,
+semicolon or colon. An exception needs an entry in the test's
+`leakAllowances` list with a non-empty reason.
 
 ## Provenance
 
