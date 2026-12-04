@@ -1,9 +1,9 @@
 ---
-status: diagnosed
+status: complete
 phase: 02-inbound-webhooks
 source: [factory jobs 021-027 (no SUMMARY.md except 02-02: Phase 2 was built by the software factory), 02-02-SUMMARY.md, 02-VALIDATION.md, REQUIREMENTS.md]
 started: 2026-12-03T16:47:39Z
-updated: 2026-12-03T17:00:55.462Z
+updated: 2026-12-04T09:52:26.652Z
 ---
 
 ## Current Test
@@ -133,7 +133,9 @@ blocked: 0
 
 - gap_id: G-02-17
   truth: "A Verifier with no usable keys makes Handler answer 401 (not 500)"
-  status: failed
+  status: resolved
+  resolved_by: 02-09-PLAN.md
+  resolved_at: 2026-12-04
   reason: "User reported: A Verifier with no usable keys answers 401, not 500"
   severity: major
   test: 17
