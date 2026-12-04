@@ -81,9 +81,8 @@ func WithTolerance(d time.Duration) Option {
 //   - 405: an error whose message starts with "bridge: webhook" (wrong method)
 //   - 413: the *http.MaxBytesError from reading the body
 //   - 400: the body read error, ErrStaleTimestamp or ErrInvalidEvent
-//   - 401: ErrMalformedHeader or ErrBadSignature
-//   - 500: the callback's own error, or a "bridge: webhook" error for a
-//     Verifier without keys
+//   - 401: ErrMalformedHeader, ErrBadSignature or ErrNoKeys
+//   - 500: the callback's own error
 //
 // The SDK's errors never carry body bytes, event_object or the signature. fn
 // cannot change the response, and it must be safe for concurrent use. A nil

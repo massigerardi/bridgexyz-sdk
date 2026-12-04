@@ -31,8 +31,8 @@ type signedHeader struct {
 //
 // It returns nil when the delivery verifies. Otherwise the error is one of
 // ErrMalformedHeader, ErrStaleTimestamp or ErrBadSignature, checked in that
-// order; match them with errors.Is. A Verifier with no keys rejects every
-// delivery with an error of its own.
+// order; match them with errors.Is. A Verifier with no keys, such as the zero
+// Verifier, returns ErrNoKeys for every delivery before it reads the header.
 func (v *Verifier) Verify(header string, body []byte) error {
 	if len(v.keys) == 0 {
 		return ErrNoKeys

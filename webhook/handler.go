@@ -22,9 +22,9 @@ var errMethodNotAllowed = errors.New("bridge: webhook handler accepts only POST"
 //   - 405 with Allow: POST for any method other than POST
 //   - 413 for a body over MaxBodyBytes
 //   - 400 for a body that cannot be read
-//   - 401 for a missing, malformed or bad signature
+//   - 401 for a missing, malformed or bad signature, or a Verifier without keys
 //   - 400 for a stale timestamp or a verified body that is not a valid event
-//   - 500 for a Verifier without keys or when fn returns an error
+//   - 500 when fn returns an error
 //   - 200 with an empty body otherwise
 //
 // The handler verifies the raw body before decoding it, and calls fn only for
