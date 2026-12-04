@@ -4,16 +4,16 @@ milestone: v0.1.0
 current_phase: 03
 current_phase_name: Onboarding
 status: executing
-stopped_at: Phase 3 context gathered
-last_updated: "2026-12-04T14:52:15.642Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-12-04T15:00:58.084Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 02 complete, transitioned to Phase 3
-state_head: cfdab88415d805f8d1c5478a70259063dfacc7ad
+last_activity_desc: Phase 03 execution started
+state_head: 8f2fff10f6e0b8f080df3a54d139fe8382591db4
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 56
-  completed_plans: 30
+  completed_plans: 31
 ---
 
 # Project State
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-04)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 3 — Onboarding
+**Current focus:** Phase 03 — Onboarding
 
 ## Current Position
 
-Phase: 03 (Onboarding) — READY TO EXECUTE
-Plan: Not started
+Phase: 03 (Onboarding) — EXECUTING
+Plan: 2 of 26
 Status: Ready to execute
-Last activity: 2026-12-04 — Phase 02 complete, transitioned to Phase 3
+Last activity: 2026-12-04 — Phase 03 execution started
 
 Progress: [███░░░░░░░] 29%
 
@@ -58,6 +58,7 @@ Progress: [███░░░░░░░] 29%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 02 P09 | 3 min | 2 tasks | 7 files |
+| Phase 03 P01 | 3 min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase 1]: Sandbox gate passed 2026-12-02 (CD-20 sandbox-verified); CI green on Go 1.26.x/1.27.x after `main` was pushed to `origin`.
 - [Phase 02 / 02-09]: A Verifier without keys answers 401 (UAT test 17 ruling, G-02-17), superseding 02-08's keyless-500; the cause is exported as webhook.ErrNoKeys and reaches WithErrorHandler; eventStatus default stays 500
 - [Phase 2]: Built through the factory (jobs 021-027) plus gap closure 02-09; retroactive SUMMARYs as in Phase 1. Golden proof is digest-only (D-01); the private test key is never committed (UAT 16). UAT 21 tests (20 pass, 1 resolved), SECURITY 33/33 closed, verification passed.
+- [Phase 03]: Phase 3 prerequisites FND-17..FND-20 queue ahead of CUS-08; CUS-01 split into CUS-01, CUS-10, CUS-11, CUS-12 (D-02)
+- [Phase 03]: docs/CONTRACT-DECISIONS.md and testdata/README.md are merge=union; jobs only append to union-merged files
 
 ### Pending Todos
 
@@ -109,6 +112,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T12:43:44.982Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-onboarding/03-CONTEXT.md
+Last session: 2026-12-04T15:00:57.956Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: None
