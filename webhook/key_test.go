@@ -7,6 +7,7 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"encoding/pem"
+	"errors"
 	"strings"
 	"testing"
 
@@ -102,6 +103,9 @@ func TestNewVerifier(t *testing.T) {
 			}
 			if !strings.HasPrefix(err.Error(), "bridge: webhook") {
 				t.Errorf("error %q lacks the bridge: webhook prefix", err)
+			}
+			if errors.Is(err, webhook.ErrNoKeys) != (len(keys) == 0) {
+				t.Errorf("%s: errors.Is(err, ErrNoKeys) = %v, want %v", name, errors.Is(err, webhook.ErrNoKeys), len(keys) == 0)
 			}
 		})
 	}
