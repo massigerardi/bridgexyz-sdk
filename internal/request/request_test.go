@@ -8,26 +8,38 @@ import (
 )
 
 func TestPathSegment(t *testing.T) {
-	// The refusal text is fixed, so it never echoes the input.
-	refusal := "bridge: invalid customerID: must be a non-empty ID other than . or .."
+	// The refusal texts are fixed, so they never echo the input.
+	const (
+		blankOrDots = "bridge: invalid customerID: must be a non-empty ID other than . or .."
+		slash       = "bridge: invalid customerID: must not contain /"
+	)
 	tests := []struct {
 		name    string
 		value   string
 		want    string
-		refused bool
+		message string
 	}{
-		{name: "empty", value: "", refused: true},
-		{name: "whitespace", value: " ", refused: true},
-		{name: "dot", value: ".", refused: true},
-		{name: "dot dot", value: "..", refused: true},
+		{name: "empty", value: "", message: blankOrDots},
+		{name: "whitespace", value: " ", message: blankOrDots},
+		{name: "dot", value: ".", message: blankOrDots},
+		{name: "dot dot", value: "..", message: blankOrDots},
+		{name: "slash", value: "a/b", message: slash},
+		{name: "only slash", value: "/", message: slash},
+		{name: "dot dot slash", value: "../x", message: slash},
+		{name: "encoded slash", value: "a%2Fb", message: slash},
+		{name: "encoded slash lowercase", value: "a%2fb", message: slash},
+		{name: "dot dot encoded slash", value: "..%2F..", message: slash},
+		{name: "only encoded slash", value: "%2F", message: slash},
+		{name: "encoded slash with invalid escape", value: "a%2F%zz", message: slash},
 		{name: "plain id", value: "cus_123", want: "cus_123"},
-		{name: "slash", value: "a/b", want: "a%2Fb"},
 		{name: "question mark", value: "a?b", want: "a%3Fb"},
 		{name: "hash", value: "a#b", want: "a%23b"},
 		{name: "encoded dot dot", value: "%2e%2e", want: "%252e%252e"},
 		{name: "three dots", value: "...", want: "..."},
 		{name: "leading dot", value: ".a", want: ".a"},
 		{name: "trailing dot", value: "a.", want: "a."},
+		{name: "invalid escape", value: "a%zzb", want: "a%25zzb"},
+		{name: "double encoded slash", value: "%252F", want: "%25252F"},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -35,7 +47,7 @@ func TestPathSegment(t *testing.T) {
 			if got != test.want {
 				t.Errorf("PathSegment(%q) = %q, want %q", test.value, got, test.want)
 			}
-			if !test.refused {
+			if test.message == "" {
 				if err != nil {
 					t.Errorf("PathSegment(%q) error = %v, want nil", test.value, err)
 				}
@@ -48,8 +60,8 @@ func TestPathSegment(t *testing.T) {
 			if validation.Field != "customerID" {
 				t.Errorf("Field = %q, want %q", validation.Field, "customerID")
 			}
-			if validation.Error() != refusal {
-				t.Errorf("Error() = %q, want %q", validation.Error(), refusal)
+			if validation.Error() != test.message {
+				t.Errorf("Error() = %q, want %q", validation.Error(), test.message)
 			}
 		})
 	}

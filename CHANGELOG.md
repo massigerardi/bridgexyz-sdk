@@ -35,3 +35,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Verifier.Handler` serves verified events to a callback, answering 401, 400, 405, 413 and 500 with generic bodies, and `webhook.WithErrorHandler` reports every rejection (WHK-06).
 - `webhook.ErrNoKeys` reports a Verifier without keys: `NewVerifier` returns it for an empty key list, `Verify` for a zero Verifier, and `Verifier.Handler` answers it with 401 (WHK-06).
 - `shared.KYCStatus` with every spec KYC status, `IsKnown()` and `IsTerminal()` (approved, rejected and offboarded), shared by customers and KYC links (FND-17).
+- Service methods refuse an id that contains `/`, literally or percent-encoded, with `*shared.ValidationError` before any request (FND-18).

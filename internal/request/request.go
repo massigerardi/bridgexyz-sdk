@@ -12,10 +12,16 @@ import (
 // segment. url.PathEscape leaves "", "." and ".." unchanged, and those would
 // change the path the request is sent to, so PathSegment refuses a blank or
 // whitespace-only value and exactly "." or ".." with a *shared.ValidationError
-// for field. The error never contains value.
+// for field. It also refuses a value containing "/" literally or once
+// percent-decoded (a %2F or %2f escape, even next to an invalid escape),
+// because an edge server that decodes %2F would otherwise route the request to
+// another path (01-SECURITY R1). The error never contains value.
 func PathSegment(field, value string) (string, error) {
 	if strings.TrimSpace(value) == "" || value == "." || value == ".." {
 		return "", &shared.ValidationError{Field: field, Message: "must be a non-empty ID other than . or .."}
+	}
+	if strings.Contains(value, "/") || strings.Contains(strings.ToLower(value), "%2f") {
+		return "", &shared.ValidationError{Field: field, Message: "must not contain /"}
 	}
 	return url.PathEscape(value), nil
 }
