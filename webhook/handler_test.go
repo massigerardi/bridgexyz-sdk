@@ -99,6 +99,10 @@ func handlerRejectCases(t *testing.T, fixture handlerFixture, opts ...webhook.Op
 	staleVerifier := handlerVerifier(t, fixture.signedAt.Add(11*time.Minute), fixture.keys, opts...)
 	oversize := bytes.Repeat([]byte(" "), webhook.MaxBodyBytes+1)
 	notJSON := []byte("not json " + handlerBodySentinel)
+	zeroVerifier := &webhook.Verifier{}
+	for _, opt := range opts {
+		opt(zeroVerifier)
+	}
 	signed := func(body []byte) *http.Request {
 		return handlerRequest(t, http.MethodPost, fixture.sign(t, fixture.key, body), body)
 	}
@@ -111,7 +115,7 @@ func handlerRejectCases(t *testing.T, fixture handlerFixture, opts ...webhook.Op
 		{"stale", staleVerifier, handlerRequest(t, http.MethodPost, fixture.header, fixture.body), http.StatusBadRequest},
 		{"not json", verifier, signed(notJSON), http.StatusBadRequest},
 		{"empty object", verifier, signed([]byte("{}")), http.StatusBadRequest},
-		{"zero verifier", &webhook.Verifier{}, signed(fixture.body), http.StatusInternalServerError},
+		{"zero verifier", zeroVerifier, signed(fixture.body), http.StatusUnauthorized},
 	}
 }
 

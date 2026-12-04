@@ -41,7 +41,7 @@ func (r *handlerErrorsRecorder) take() []handlerErrorsRecord {
 }
 
 // handlerErrorsChecks maps each reject case name to the check of the error it
-// reports. The zero Verifier case has none: it cannot hold an error handler.
+// reports.
 var handlerErrorsChecks = map[string]func(err error) bool{
 	"GET": func(err error) bool { return strings.HasPrefix(err.Error(), "bridge: webhook") },
 	"oversize body": func(err error) bool {
@@ -54,6 +54,7 @@ var handlerErrorsChecks = map[string]func(err error) bool{
 	"stale":           func(err error) bool { return errors.Is(err, webhook.ErrStaleTimestamp) },
 	"not json":        func(err error) bool { return errors.Is(err, webhook.ErrInvalidEvent) },
 	"empty object":    func(err error) bool { return errors.Is(err, webhook.ErrInvalidEvent) },
+	"zero verifier":   func(err error) bool { return errors.Is(err, webhook.ErrNoKeys) },
 }
 
 // handlerErrorsExpectOne fails the test unless records holds exactly one call
@@ -85,8 +86,7 @@ func TestHandler_ErrorHandler(t *testing.T) {
 	for _, testCase := range handlerRejectCases(t, fixture, withRecorder) {
 		check, found := handlerErrorsChecks[testCase.name]
 		if !found {
-			// The zero Verifier cannot hold an error handler.
-			continue
+			t.Fatalf("reject case %q has no error check in handlerErrorsChecks", testCase.name)
 		}
 		t.Run(testCase.name, func(t *testing.T) {
 			response := handlerServe(testCase.verifier.Handler(succeed), testCase.request)
