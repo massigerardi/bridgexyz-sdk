@@ -45,7 +45,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-17**: Developer can check a KYC status with `shared.KYCStatus`, an open string enum with the ten spec `KycStatus` values as type-prefixed constants, `IsKnown()` and `IsTerminal()` (true for `approved`, `rejected` and `offboarded`; `paused` and `deposits_restricted` are not terminal). `customers` and `kyclinks` share it, and the customer and KYC terminal sets are recorded in `CONTRACT-DECISIONS.md`.
 - [x] **FND-18**: `request.PathSegment` also refuses, with a `*ValidationError` before any network call, an id that contains `/` literally or once percent-decoded, so no service method can be pointed at another path (01-SECURITY residual R1).
 - [x] **FND-19**: The fixture scrub tool keeps onboarding enum values (endorsement names, ToS status, capability states, requirement names) and replaces personal names inside `message` text. `TestFixtureLeakScan` also fails on personal names in name fields and messages under `testdata/sandbox/` and `testdata/errors/`, and allowlists with reasons the verbatim spec examples the onboarding services use (01-SECURITY residual R5).
-- [ ] **FND-20**: Developer builds the identity inputs customers and associated persons share from `shared` types: `IdentifyingInformation` with the open `IdentificationType` enum (every spec value as a constant), `Document` with the open `DocumentPurpose` enum, and `PlaceOfBirth`. Each checks its required parts and never prints its contents through any fmt verb or slog.
+- [x] **FND-20**: Developer builds the identity inputs customers and associated persons share from `shared` types: `IdentifyingInformation` with the open `IdentificationType` enum (every spec value as a constant), `Document` with the open `DocumentPurpose` enum, and `PlaceOfBirth`. Each checks its required parts and never prints its contents through any fmt verb or slog.
 
 ### Exchange Rates
 
@@ -257,7 +257,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-17 | Phase 3 | Complete |
 | FND-18 | Phase 3 | Complete |
 | FND-19 | Phase 3 | Complete |
-| FND-20 | Phase 3 | Pending |
+| FND-20 | Phase 3 | Complete |
 | FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Complete |
 | WHK-02 | Phase 2 | Complete |
