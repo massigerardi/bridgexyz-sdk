@@ -15,6 +15,7 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 - ✓ **Foundations**: client with `New(apiKey, opts...)` and functional options, `Api-Key` auth, sandbox/live host chosen only by option (no base-URL override; tests inject `*http.Client`), key/host guard (an `sk-test` key on the live host, or a non-test key on the sandbox host, is refused before any network), typed `*APIError` / `*ValidationError`, decimal `Amount` type, tolerant timestamp type, path-segment escaping that refuses blank and dot-segment ids, response body size limit, secrets never leaked through `%v` or logs — Phase 1
 - ✓ **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. Bodiless POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) still carry a key. GET/PUT/DELETE never send one. No retry loop in the SDK — Phase 1
 - ✓ **Exchange Rates**: get rate for a currency pair — Phase 1
+- ✓ **Webhooks (incoming)**: `webhook` package (imports only `shared`) verifies `X-Webhook-Signature: t=<ms>,v0=<base64>` with RSA PKCS#1 v1.5 over `SHA256(SHA256("<t>." + raw body))`, several keys for rotation, a configurable freshness window (10 min default), typed `Event` with redaction, `DecodeObject[T]`, a verifying `http.Handler` with `WithErrorHandler`, and `webhook/webhooktest` signing helpers — Phase 2
 
 ### Active
 
@@ -31,7 +32,6 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 - [ ] **Static Memos**: create, get, list (customer-scoped and global), update, history
 - [ ] **Prefunded Accounts**: list, get, history
 - [ ] **Webhooks (management)**: create, list, update, delete, logs, events, redeliver an event (`send`), global webhook events
-- [ ] **Webhooks (incoming)**: verify `x-webhook-signature: t=<ms>,v0=<base64>` (RSA-SHA256 over the SHA-256 digest of `"<t>." + raw body`), reject stale timestamps, typed event parsing, a verifying `http.Handler`, and test helpers that sign fixtures with a throwaway RSA key
 - [ ] **Extras**: `iter.Seq2` auto-pagination over Bridge cursor lists, `Client.Do` escape hatch (still enforces the host guard and idempotency rules), typed status enums with `IsTerminal()` (transfers, KYC, virtual accounts, drains). *(Phase 1 shipped the pagination engine and `Client.Do`; per-service iterators and `IsTerminal()` remain.)*
 - [ ] Opt-in sandbox integration tests for every in-scope endpoint, with credentials from `.env.test`
 - [ ] Open-source release quality: GitHub Actions CI, a runnable example per service, full godoc, README with a coverage table, CHANGELOG and CONTRIBUTING, and a v0.x tag
@@ -89,6 +89,9 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 | No retry loop in the SDK | A transport retry cannot know whether a write landed. Callers retry with the same idempotency key | ✓ Good — single attempt, tested (Phase 1) |
 | Extras in v0.x: webhook handler and test helpers, iterators, `Client.Do`, status helpers | Same full first release as yellowcard-sdk | — Pending |
 | Execute through the software factory, one requirement per job | Each change gets a spec, a 4-lens review and an approval gate | ✓ Good — Phase 1's 20 requirements shipped this way; GSD SUMMARY.md files are written retroactively from factory jobs |
+| Golden webhook proof is digest-only (header, inner digest, public PEM; body withheld) | The real delivery body carries account identifiers and must never be committed | ✓ Good — TestGolden + leak scan with empty allowlist; UAT 21 confirmed no identifiers reached the repo (Phase 2, D-01) |
+| The private webhook test key is never committed (overrides D-03) | Only the public half is needed in CI; the encoded-message comparison stands in for the byte-for-byte check | ✓ Accepted in Phase 2 UAT (test 16) |
+| A Verifier without keys answers 401, with exported `webhook.ErrNoKeys` | Integrators can tell misconfiguration from forgery via `errors.Is` while the status stays an auth failure | ✓ Accepted in Phase 2 UAT (test 17, gap G-02-17 closed by 02-09) |
 | `IdempotencyKey` refuses JSON encoding | Keys must never leak via slog JSON or be silently replaced by a constant placeholder | ✓ Accepted in Phase 1 UAT |
 | Every SDK type holding a `shared.Address` implements its own `LogValue`; caller structs are the caller's responsibility | Address JSON is Bridge's request body, so it cannot be redacted at the JSON level | ✓ Accepted in Phase 1 UAT |
 | Resource ids stay in error text; queries and Bridge message/body never do | Ids are needed for debugging and are not treated as PII | ✓ Accepted in Phase 1 UAT |
@@ -111,4 +114,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-02 after Phase 1*
+*Last updated: 2026-12-04 after Phase 2*

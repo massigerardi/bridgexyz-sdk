@@ -1,43 +1,44 @@
 ---
 gsd_state_version: "1.0"
 milestone: v0.1.0
-current_phase: 02
-current_phase_name: Inbound Webhooks
-status: executing
-stopped_at: Completed 02-09-PLAN.md
-last_updated: "2026-12-04T08:35:50.615Z"
+current_phase: 3
+current_phase_name: Onboarding
+status: planning
+stopped_at: Phase 02 complete, ready to plan Phase 3
+last_updated: "2026-12-04T11:49:51.438Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 02 execution started
-state_head: 87f7713420a7968cca8b892224ce403522c1a57d
+last_activity_desc: Phase 02 complete, transitioned to Phase 3
+state_head: 3557b20ded8184ee098cc0a3f5017ad4dc10894f
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 30
-  completed_plans: 23
+  completed_plans: 30
+  percent: 29
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-02)
+See: .planning/PROJECT.md (updated 2026-12-04)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 02 — Inbound Webhooks
+**Current focus:** Phase 3 — Onboarding
 
 ## Current Position
 
-Phase: 02 (Inbound Webhooks) — EXECUTING
-Plan: 2 of 9
-Status: Ready to execute
-Last activity: 2026-12-04 — Phase 02 execution started
+Phase: 3 — Onboarding
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-04 — Phase 02 complete, transitioned to Phase 3
 
-Progress: [█░░░░░░░░░] 14%
+Progress: [███░░░░░░░] 29%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 21
+- Total plans completed: 30
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -46,6 +47,7 @@ Progress: [█░░░░░░░░░] 14%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 21 | - | - |
+| 02 | 9 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -74,6 +76,7 @@ Recent decisions affecting current work:
 - [Phase 1]: `IdempotencyKey` refuses JSON encoding; SDK types holding an `Address` must implement `LogValue`; resource ids stay in error text (UAT 25–27).
 - [Phase 1]: Sandbox gate passed 2026-12-02 (CD-20 sandbox-verified); CI green on Go 1.26.x/1.27.x after `main` was pushed to `origin`.
 - [Phase 02 / 02-09]: A Verifier without keys answers 401 (UAT test 17 ruling, G-02-17), superseding 02-08's keyless-500; the cause is exported as webhook.ErrNoKeys and reaches WithErrorHandler; eventStatus default stays 500
+- [Phase 2]: Built through the factory (jobs 021-027) plus gap closure 02-09; retroactive SUMMARYs as in Phase 1. Golden proof is digest-only (D-01); the private test key is never committed (UAT 16). UAT 21 tests (20 pass, 1 resolved), SECURITY 33/33 closed, verification passed.
 
 ### Pending Todos
 
@@ -88,6 +91,8 @@ None yet.
 - [Release]: Module path `github.com/massigerardi/bridge-sdk` does not match the GitHub repo `massigerardi/bridgexyz-sdk`; decide before the first tag.
 - [Phase 3]: Before service methods accept untrusted ids, refuse path segments whose unescaped text contains `/` (01-SECURITY R1); before porting customer/KYC captures, make the scrub tool and leak scan catch personal names in `message` text (R5).
 - [Phase 1 follow-ups, non-blocking]: `withoutQuery` recursion depth cap (R4); dotenv gate-flag check case-sensitive on Windows (U1); `TestClient_WithFlagReturnsClient` loads `.env.test` in-process (U6); vendored spec has drifted (specdrift exits 1); CD-21 provenance needs a correcting row; plan 01-09 revive wording; `01-VALIDATION.md` still draft with three filters that match no tests; `development` branch behind `main`.
+
+- [Phase 2 follow-ups, non-blocking]: review WR-01 strict envelope decode (real delivery decodes, UAT 20), WR-02 nil `*Verifier` panics, WR-03 `WithTolerance` has no upper cap; doc notes from UAT 18 (DecodeObject value-type T, Handler logging/rate-limit guidance, rename `handlerCallbackErr`); `02-VALIDATION.md` still draft (nyquist audit not run).
 
 ### Quick Tasks Completed
 
@@ -105,6 +110,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T08:35:50.544Z
-Stopped at: Completed 02-09-PLAN.md
+Last session: 2026-12-04
+Stopped at: Phase 02 complete, ready to plan Phase 3
 Resume file: None
