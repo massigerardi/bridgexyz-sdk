@@ -24,5 +24,5 @@ Amended by gap-closure plan 02-09 (G-02-17, UAT test 17): a keyless Verifier ans
 ## Verification
 
 - `02-VERIFICATION.md`: passed.
-- `02-UAT.md`: complete, 19 tests: 18 passed, 1 issue (test 17) resolved by gap-closure plan 02-09.
+- `02-UAT.md`: complete, 21 tests: 20 passed, 1 issue (test 17) resolved by gap-closure plan 02-09.
 - `02-SECURITY.md`: verified, threats_open 0 (33/33 closed).
