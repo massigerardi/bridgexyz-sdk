@@ -36,3 +36,4 @@ All notable changes to this project are documented in this file. The format is b
 - `webhook.ErrNoKeys` reports a Verifier without keys: `NewVerifier` returns it for an empty key list, `Verify` for a zero Verifier, and `Verifier.Handler` answers it with 401 (WHK-06).
 - `shared.KYCStatus` with every spec KYC status, `IsKnown()` and `IsTerminal()` (approved, rejected and offboarded), shared by customers and KYC links (FND-17).
 - Service methods refuse an id that contains `/`, literally or percent-encoded, with `*shared.ValidationError` before any request (FND-18).
+- The fixture scrub tool keeps onboarding enum values and removes personal names from messages, and the leak scan catches personal names in sandbox and error fixtures (FND-19).

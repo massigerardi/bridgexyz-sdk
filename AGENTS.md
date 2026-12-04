@@ -280,8 +280,9 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   (`sandbox`, `spec`, `docs-derived`, `schema-derived` or `generated`), origin
   file and capture date.
 - `TestFixtureLeakScan` fails on emails, `sk-` or `sk_` keys, UUIDs,
-  unscrubbed Bridge ids, `0x` wallet addresses and 6 to 17 digit strings. An
-  exception needs an allowlist entry with a reason (D-11).
+  unscrubbed Bridge ids, `0x` wallet addresses, 6 to 17 digit strings and
+  personal names in name fields and messages (under `sandbox/` and `errors/`).
+  An exception needs an allowlist entry with a reason (D-11).
 
 ## Sandbox tests
 

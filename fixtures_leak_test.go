@@ -21,8 +21,19 @@ type leakAllowance struct {
 	reason  string
 }
 
-// leakAllowances lists the accepted findings of TestFixtureLeakScan.
-var leakAllowances = []leakAllowance{}
+// leakAllowances lists the accepted findings of TestFixtureLeakScan. They
+// cover the verbatim spec examples that the Phase 3 onboarding service jobs
+// add. No entry covers a file under sandbox/ or errors/.
+var leakAllowances = []leakAllowance{
+	{file: "spec/customers/create_individual.json", pattern: "uuid", reason: "verbatim spec example SuccessfulCustomerResponse; its all-zero id is Bridge's documentation placeholder, not a real customer"},
+	{file: "spec/customers/get_rejected.json", pattern: "uuid", reason: "verbatim spec example RejectedCustomerResponse; its all-zero id is Bridge's documentation placeholder, not a real customer"},
+	{file: "spec/customers/delete.json", pattern: "uuid", reason: "verbatim spec example SuccessfulCustomerResponse; its all-zero id is Bridge's documentation placeholder, not a real customer"},
+	{file: "spec/customers/get_kyc_link.json", pattern: "uuid", reason: "verbatim spec example KycLink of GET /customers/{customerID}/kyc_link; the reference id in its URL is Bridge's documentation example, not a real inquiry"},
+	{file: "spec/associatedpersons/get.json", pattern: "email", reason: "verbatim spec example SuccessfulAssociatedPersonResponse; its email is a documentation address, not a real person"},
+	{file: "spec/associatedpersons/update.json", pattern: "email", reason: "verbatim spec example SuccessfulAssociatedPersonResponse; its email is a documentation address, not a real person"},
+	{file: "spec/associatedpersons/delete.json", pattern: "email", reason: "verbatim spec example SuccessfulAssociatedPersonResponse; its email is a documentation address, not a real person"},
+	{file: "spec/kyclinks/list.json", pattern: "email", reason: "verbatim spec example KycLinksGetResponse; its emails are documentation addresses, not real people"},
+}
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it
 // applies to (nil means every folder).
@@ -42,6 +53,8 @@ var leakPatterns = []leakPattern{
 	{name: "wallet address", pattern: regexp.MustCompile(`0x[0-9A-Fa-f]{40}`)},
 	{name: "digit string", pattern: regexp.MustCompile(`"[0-9]{6,17}"`)},
 	{name: "bridge id", pattern: regexp.MustCompile(`\b[a-z]{2,10}_[0-9a-f]{8,}\b`), folders: []string{"sandbox", "errors"}},
+	{name: "personal name", pattern: regexp.MustCompile(`"(transliterated_)?(first_name|middle_name|last_name|full_name|business_legal_name|business_trade_name)":\s*"[^"]*\p{Ll}`), folders: []string{"sandbox", "errors"}},
+	{name: "name in message", pattern: regexp.MustCompile(`"message":\s*"[^"]*[\p{Ll},;:] \p{Lu}\p{Ll}+`), folders: []string{"sandbox", "errors"}},
 }
 
 // leakFinding is one pattern match in one file. It never holds the matched
@@ -96,6 +109,7 @@ func TestLeakScanDetects(t *testing.T) {
 		root := leakTree(t, map[string]string{
 			"sandbox/clean.json": `{"created_at":1761543714805,"email":"user@example.invalid","contact":"ops@example.com","id":"bridge_id_X1","risk_level":"low"}`,
 			"spec/example.json":  `{"id":"cus_0123456789abcdef"}`,
+			"sandbox/names.json": `{"first_name": "X1", "last_name": null, "message": "Simulated KYC approval processed. Customer endorsements will be evaluated."}`,
 		})
 		findings, err := scanLeaks(root, nil)
 		if err != nil {
@@ -105,6 +119,27 @@ func TestLeakScanDetects(t *testing.T) {
 			t.Errorf("findings = %v, want none", findings)
 		}
 	})
+	plantedNames := map[string][]string{
+		"personal name":   {`{"first_name":"Jane"}`, `{"transliterated_last_name": "Doe"}`, `{"business_legal_name": "ACME holdings"}`},
+		"name in message": {`{"message":"Customer with name Jane not found"}`, `{"message": "Mismatch: Jane Doe"}`},
+	}
+	for name, contents := range plantedNames {
+		for index, content := range contents {
+			for _, folder := range []string{"sandbox", "errors", "spec"} {
+				t.Run(fmt.Sprintf("%s/%s/%d", name, folder, index), func(t *testing.T) {
+					root := leakTree(t, map[string]string{folder + "/planted.json": content})
+					findings, err := scanLeaks(root, nil)
+					if err != nil {
+						t.Fatal(err)
+					}
+					reported := slices.ContainsFunc(findings, func(f leakFinding) bool { return f.pattern == name })
+					if want := folder != "spec"; reported != want {
+						t.Errorf("%s reported = %t, want %t (findings %v)", name, reported, want, findings)
+					}
+				})
+			}
+		}
+	}
 	t.Run("allowance", func(t *testing.T) {
 		root := leakTree(t, map[string]string{"errors/planted.json": `{"account_number":"123456789"}`})
 		allowances := []leakAllowance{{file: "errors/planted.json", pattern: "digit string", reason: "test"}}
