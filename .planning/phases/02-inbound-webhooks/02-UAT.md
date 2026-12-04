@@ -3,7 +3,7 @@ status: complete
 phase: 02-inbound-webhooks
 source: [factory jobs 021-027 (no SUMMARY.md except 02-02: Phase 2 was built by the software factory), 02-02-SUMMARY.md, 02-VALIDATION.md, REQUIREMENTS.md]
 started: 2026-12-03T16:47:39Z
-updated: 2026-12-04T09:52:26.652Z
+updated: 2026-12-04T11:14:30.778Z
 ---
 
 ## Current Test
@@ -120,10 +120,18 @@ result: pass
 expected: After main is pushed, the GitHub Actions CI run for the Phase 2 commits is green on both matrix rows.
 result: pass
 
+### 20. Real Bridge delivery decodes through ConstructEvent
+expected: With the withheld real Bridge sandbox delivery (the Blinx capture behind testdata/webhook/golden.json), the endpoint public key from golden.json and the clock fixed at its t, Verifier.ConstructEvent returns a non-nil *webhook.Event with ID, Category, Type and CreatedAt filled (not ErrInvalidEvent), Action() strips the category prefix, and DecodeObject into map[string]any succeeds.
+result: pass
+
+### 21. Real delivery identifiers never reached the repo
+expected: Grepping git history (git log --all --format=%B), the phase SUMMARYs and testdata/ for the real delivery body's account, customer, transfer and event ids finds no match.
+result: pass
+
 ## Summary
 
-total: 19
-passed: 18
+total: 21
+passed: 20
 issues: 1
 pending: 0
 skipped: 0
