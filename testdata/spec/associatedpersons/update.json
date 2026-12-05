@@ -1,0 +1,13 @@
+{
+  "id": "associated_person_1234567890",
+  "email": "associated_person@business.co",
+  "first_name": "John",
+  "last_name": "Smith",
+  "has_ownership": true,
+  "has_control": true,
+  "is_signer": true,
+  "title": "Chief Executive Officer",
+  "relationship_established_at": "2025-05-27T17:55:33.308Z",
+  "created_at": "2025-05-27T17:55:33.308Z",
+  "updated_at": "2025-05-27T17:55:33.308Z"
+}
