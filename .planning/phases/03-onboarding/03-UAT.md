@@ -170,7 +170,8 @@ blocked: 0
 
 ## Gaps
 
-- truth: "Sandbox tests address associated persons through the typed, segment-checked API rather than hand-built paths"
+- gap_id: G-03-24
+  truth: "Sandbox tests address associated persons through the typed, segment-checked API rather than hand-built paths"
   status: failed
   reason: "User reported: issue (customers/sandbox_business_test.go:99 builds /customers/{id}/associated_persons/{apId} by string concatenation via transport.Client.Get, bypassing request.PathSegment validation and escaping)"
   severity: minor
@@ -181,4 +182,4 @@ blocked: 0
       issue: "raw client.Get with concatenated customerID and personID (line 99)"
   missing:
     - "Replace the raw transport call in assertSandboxPersonFlags with associatedpersons Service.Get(ctx, customerID, personID); keep the *bool non-nil-true checks (CD-40); drop the transport import if it becomes unused"
-  debug_session: ""
+  debug_session: ""  # not needed: root cause read directly from the code during UAT (one call site, cause in git history: job 044 merged before job 046)
