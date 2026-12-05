@@ -20,10 +20,12 @@ var keptKeys = []string{
 }
 
 // keptSuffixes are the key suffixes whose string values are kept verbatim.
-var keptSuffixes = []string{"_amount", "_rate", "_balance", "_currency", "_at"}
+var keptSuffixes = []string{"_amount", "_rate", "_balance", "_currency", "_at", "_percent"}
 
 // keptIdentifierKeys are the keys of onboarding enum and requirement names
-// (ToS status, capability states, requirement lists) that tests assert on. A
+// (ToS status, capability states, requirement lists) and of account enums
+// (account and owner types, checking or savings, deactivation reason, name
+// match level, document type) that tests assert on. A
 // string under one of them is kept only when it is a lowercase identifier
 // (keptIdentifier), so free text and ids under the same keys are still
 // replaced. Objects under them are walked as usual: their own keys decide.
@@ -31,12 +33,19 @@ var keptIdentifierKeys = []string{
 	"tos_status", "persona_inquiry_type", "payin_crypto", "payout_crypto",
 	"payin_fiat", "payout_fiat", "requirements_due", "future_requirements_due",
 	"additional_requirements", "complete", "pending", "issues", "items",
-	"all_of", "any_of", "verification_stage",
+	"all_of", "any_of", "verification_stage", "account_type",
+	"account_owner_type", "checking_or_savings", "deactivation_reason",
+	"match_level", "document_type",
 }
 
 // keptIdentifier matches the strings kept under keptIdentifierKeys and as an
 // endorsement's name.
 var keptIdentifier = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
+
+// keptCountry matches the only strings kept under a country key: ISO 3166-1
+// alpha-3 codes such as "DEU". Names, alpha-2 codes and anything else under
+// country are still replaced.
+var keptCountry = regexp.MustCompile(`^[A-Z]{3}$`)
 
 var (
 	// messageEmail matches an email address inside a message.
@@ -121,6 +130,8 @@ func (s *scrubber) text(enclosingKey, key, original string) string {
 	case isKeptKey(key):
 		return original
 	case isIdentifierKey(enclosingKey, key) && keptIdentifier.MatchString(original):
+		return original
+	case key == "country" && keptCountry.MatchString(original):
 		return original
 	case key == "message":
 		return s.message(original)

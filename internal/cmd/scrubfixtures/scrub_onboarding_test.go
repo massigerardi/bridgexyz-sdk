@@ -128,40 +128,73 @@ func TestScrubBlinxOnboardingCaptures(t *testing.T) {
 	}
 	for _, capture := range blinxCaptureFields {
 		t.Run(capture.file, func(t *testing.T) {
-			raw, err := os.ReadFile(filepath.Join(blinx, "service", "test", "fixtures", "bridge", capture.file))
-			if errors.Is(err, fs.ErrNotExist) {
-				t.Skip("capture absent from the Blinx checkout")
-			}
-			if err != nil {
-				t.Fatalf("read capture: %v", err)
-			}
-			output, err := scrubCapture(raw)
-			if err != nil {
-				t.Fatalf("scrubCapture: %v", err)
-			}
-			original := decodeCaptureBody(t, raw)
-			scrubbed := map[string]any{}
-			if err := json.Unmarshal(output, &scrubbed); err != nil {
-				t.Fatalf("decode output: %v", err)
-			}
-			for _, field := range capture.kept {
-				value, present := original[field]
-				if !present {
-					t.Errorf("capture has no %s", field)
-					continue
-				}
-				if !reflect.DeepEqual(scrubbed[field], value) {
-					t.Errorf("%s changed in the scrubbed output", field)
-				}
-			}
-			for _, field := range capture.pii {
-				if value, isString := original[field].(string); isString && value != "" && strings.Contains(string(output), value) {
-					t.Errorf("scrubbed output still holds the original %s", field)
-				}
-			}
-			assertNoEmailOrUUID(t, string(output))
+			scrubBlinxCapture(t, blinx, capture.file, capture.kept, capture.pii)
 		})
 	}
+}
+
+// blinxAccountCaptureFields lists, per Blinx account capture, the fields
+// whose values must survive the scrub unchanged and the PII fields whose
+// original values must not appear in the output.
+var blinxAccountCaptureFields = []struct {
+	file string
+	kept []string
+	pii  []string
+}{
+	{"s05-ea-iban.json", []string{"account_type", "account_owner_type", "currency", "active"}, []string{"account_owner_name", "first_name", "last_name"}},
+	{"p60-va-create-usd.json", []string{"status", "developer_fee_percent"}, nil},
+}
+
+func TestScrubBlinxAccountCaptures(t *testing.T) {
+	blinx := os.Getenv("BLINX")
+	if blinx == "" {
+		t.Skip("set BLINX to the root of a Blinx checkout to scrub its account captures")
+	}
+	for _, capture := range blinxAccountCaptureFields {
+		t.Run(capture.file, func(t *testing.T) {
+			scrubBlinxCapture(t, blinx, capture.file, capture.kept, capture.pii)
+		})
+	}
+}
+
+// scrubBlinxCapture scrubs the Blinx capture file under the checkout blinx
+// and checks that the kept top-level fields are unchanged, that the original
+// values of the pii fields are gone and that no email or UUID remains. It
+// skips when the capture is absent and never prints a capture value.
+func scrubBlinxCapture(t *testing.T, blinx, file string, kept, pii []string) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(blinx, "service", "test", "fixtures", "bridge", file))
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("capture absent from the Blinx checkout")
+	}
+	if err != nil {
+		t.Fatalf("read capture: %v", err)
+	}
+	output, err := scrubCapture(raw)
+	if err != nil {
+		t.Fatalf("scrubCapture: %v", err)
+	}
+	original := decodeCaptureBody(t, raw)
+	scrubbed := map[string]any{}
+	if err := json.Unmarshal(output, &scrubbed); err != nil {
+		t.Fatalf("decode output: %v", err)
+	}
+	for _, field := range kept {
+		value, present := original[field]
+		if !present {
+			t.Errorf("capture has no %s", field)
+			continue
+		}
+		if !reflect.DeepEqual(scrubbed[field], value) {
+			t.Errorf("%s changed in the scrubbed output", field)
+		}
+	}
+	for _, field := range pii {
+		if value, isString := original[field].(string); isString && value != "" && strings.Contains(string(output), value) {
+			t.Errorf("scrubbed output still holds the original %s", field)
+		}
+	}
+	assertNoEmailOrUUID(t, string(output))
 }
 
 // decodeCaptureBody returns the response.body object of a Blinx capture.
