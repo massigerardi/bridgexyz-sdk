@@ -5,7 +5,9 @@ package shared
 // unchanged and are never normalized, and IsKnown reports whether the SDK
 // names the value. Values come from the spec schemas PaymentRail,
 // SepaSwiftInclusivePaymentRail, TransferSourcePaymentRail,
-// OnrampSourceDepositPaymentRail and SepaSwiftInclusiveOfframpPaymentRail
+// OnrampSourceDepositPaymentRail, SepaSwiftInclusiveOfframpPaymentRail,
+// VirtualAccountEventPaymentRails and VirtualAccountSourcePaymentRails, and
+// from the description of VirtualAccountDestination.prefunded_account_id
 // (docs/SCHEMA-MAP.md, shared types).
 type PaymentRail string
 
@@ -47,6 +49,13 @@ const (
 	PaymentRailPix PaymentRail = "pix"
 	// PaymentRailPolygon is the Polygon chain.
 	PaymentRailPolygon PaymentRail = "polygon"
+	// PaymentRailPrefunded is a prefunded account. The spec names it only in
+	// the description of VirtualAccountDestination.prefunded_account_id, not
+	// in an enum.
+	PaymentRailPrefunded PaymentRail = "prefunded"
+	// PaymentRailRTP is US Real-Time Payments, seen on virtual account
+	// events.
+	PaymentRailRTP PaymentRail = "rtp"
 	// PaymentRailSEPA is SEPA.
 	PaymentRailSEPA PaymentRail = "sepa"
 	// PaymentRailSolana is the Solana chain.
@@ -76,9 +85,10 @@ func (r PaymentRail) IsKnown() bool {
 		PaymentRailCoBankTransfer, PaymentRailEthereum,
 		PaymentRailFasterPayments, PaymentRailFedNow,
 		PaymentRailFiatDepositReturn, PaymentRailLinea, PaymentRailOptimism,
-		PaymentRailPix, PaymentRailPolygon, PaymentRailSEPA, PaymentRailSolana,
-		PaymentRailSPEI, PaymentRailStellar, PaymentRailSWIFT, PaymentRailTempo,
-		PaymentRailTron, PaymentRailWire, PaymentRailXDC:
+		PaymentRailPix, PaymentRailPolygon, PaymentRailPrefunded,
+		PaymentRailRTP, PaymentRailSEPA, PaymentRailSolana, PaymentRailSPEI,
+		PaymentRailStellar, PaymentRailSWIFT, PaymentRailTempo, PaymentRailTron,
+		PaymentRailWire, PaymentRailXDC:
 		return true
 	default:
 		return false
