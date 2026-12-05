@@ -48,7 +48,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-20**: Developer builds the identity inputs customers and associated persons share from `shared` types: `IdentifyingInformation` with the open `IdentificationType` enum (every spec value as a constant), `Document` with the open `DocumentPurpose` enum, and `PlaceOfBirth`. Each checks its required parts and never prints its contents through any fmt verb or slog.
 - [x] **FND-21**: `sandboxtest.ApprovedCustomer(t)` creates its individual with a residential address (`1 Test Street`, `San Francisco`, subdivision `CA`, `94105`, `USA`, the shape Phase 3 proved in the sandbox) and still reaches `active` after the simulated approval, so external account and virtual account sandbox tests are not refused for missing address data. No endorsement beyond `base` is added, and the changed body is recorded in `CONTRACT-DECISIONS.md`.
 - [x] **FND-22**: The fixture scrub tool keeps the account enum values Phase 4 tests assert on (`account_type`, `account_owner_type`, `checking_or_savings`, `deactivation_reason`, `match_level` and `document_type` as lowercase identifiers, `*_percent` values, and ISO alpha-3 `country` codes) and still replaces every account number, IBAN, name and address. `TestFixtureLeakScan` also fails on account owner, holder, beneficiary, sender, originator and recipient names under `testdata/sandbox/` and `testdata/errors/`, and allowlists with reasons the verbatim spec examples `spec/externalaccounts/create_us.json` and `spec/virtualaccounts/create_gb.json`.
-- [ ] **FND-23**: Developer finds the account-phase shared types in `shared`: `ChainMonad`, `PaymentRailRTP` and `PaymentRailPrefunded` (the `prefunded` rail comes from a field description, not an enum), with `docs/SCHEMA-MAP.md` rows for `BridgeWalletChain` and the virtual account rail schemas; and `Receipt`, `TransferRailReference` and `DeveloperRejection`, which virtual account events and Phase 5 transfers share, decoded with `Amount` fields and never printing amounts, hashes, URLs, bank details or reference ids through any fmt verb or slog.
+- [x] **FND-23**: Developer finds the account-phase shared types in `shared`: `ChainMonad`, `PaymentRailRTP` and `PaymentRailPrefunded` (the `prefunded` rail comes from a field description, not an enum), with `docs/SCHEMA-MAP.md` rows for `BridgeWalletChain` and the virtual account rail schemas; and `Receipt`, `TransferRailReference` and `DeveloperRejection`, which virtual account events and Phase 5 transfers share, decoded with `Amount` fields and never printing amounts, hashes, URLs, bank details or reference ids through any fmt verb or slog.
 
 ### Exchange Rates
 
@@ -264,7 +264,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-20 | Phase 3 | Complete |
 | FND-21 | Phase 4 | Complete |
 | FND-22 | Phase 4 | Complete |
-| FND-23 | Phase 4 | Pending |
+| FND-23 | Phase 4 | Complete |
 | FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Complete |
 | WHK-02 | Phase 2 | Complete |
