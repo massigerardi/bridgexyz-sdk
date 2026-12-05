@@ -232,6 +232,9 @@ How a type that carries a secret or PII plugs into the harness:
   holding an `Address`, an email or an account number, implements its own
   `LogValue`. slog's JSON handler encodes a value without `LogValue` through
   `json.Marshal`, which is the unredacted wire format.
+- `shared.Page[T]` logs its count and each item through the item's own
+  `LogValue`, and logs `[REDACTED]` for an item type without one, so a list
+  item type that carries PII must implement value-receiver `LogValue`.
 - Every such type gets a `TestRedact*` test that runs
   `testkit.RedactionOutputs` on its value, its pointer and a containing
   struct, and checks each sentinel with `testkit.ContainsSecret`.
