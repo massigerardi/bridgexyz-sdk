@@ -88,7 +88,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 - [x] **KYC-01**: Developer can create a KYC link (`POST /kyc_links`, required key) with email, type, endorsements, redirect URI and transliterated names, getting the KYC and ToS URLs and statuses.
 - [x] **KYC-02**: Developer can get a KYC link by id (`GET /kyc_links/{id}`).
-- [ ] **KYC-03**: Developer can list KYC links filtered by `customer_id` or `email` with cursor params (`GET /kyc_links`), and iterate them with `All`.
+- [x] **KYC-03**: Developer can list KYC links filtered by `customer_id` or `email` with cursor params (`GET /kyc_links`), and iterate them with `All`.
 
 ### External Accounts
 
@@ -285,7 +285,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | APR-05 | Phase 3 | Complete |
 | KYC-01 | Phase 3 | Complete |
 | KYC-02 | Phase 3 | Complete |
-| KYC-03 | Phase 3 | Pending |
+| KYC-03 | Phase 3 | Complete |
 | EXT-01 | Phase 4 | Pending |
 | EXT-02 | Phase 4 | Pending |
 | EXT-03 | Phase 4 | Pending |
