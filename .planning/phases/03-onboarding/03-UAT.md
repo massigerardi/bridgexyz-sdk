@@ -3,7 +3,7 @@ status: complete
 phase: 03-onboarding
 source: [03-01-SUMMARY.md, 03-02-SUMMARY.md … 03-26-SUMMARY.md (retroactive, factory jobs 028-051), 03-VALIDATION.md, REQUIREMENTS.md, ROADMAP.md Phase 3 success criteria]
 started: 2026-12-05T10:22:34Z
-updated: 2026-12-05T10:49:59.012Z
+updated: 2026-12-05T10:59:57Z
 ---
 
 ## Current Test
@@ -172,7 +172,9 @@ blocked: 0
 
 - gap_id: G-03-24
   truth: "Sandbox tests address associated persons through the typed, segment-checked API rather than hand-built paths"
-  status: failed
+  status: resolved
+  resolved_by: 03-27-PLAN.md
+  resolved_at: 2026-12-05
   reason: "User reported: issue (customers/sandbox_business_test.go:99 builds /customers/{id}/associated_persons/{apId} by string concatenation via transport.Client.Get, bypassing request.PathSegment validation and escaping)"
   severity: minor
   test: 24
