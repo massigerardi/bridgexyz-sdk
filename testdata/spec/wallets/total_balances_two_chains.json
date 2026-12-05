@@ -1,0 +1,14 @@
+[
+  {
+    "balance": "1.50",
+    "currency": "usdc",
+    "chain": "base",
+    "contract_address": null
+  },
+  {
+    "balance": "2",
+    "currency": "usdc",
+    "chain": "ethereum",
+    "contract_address": null
+  }
+]
