@@ -57,3 +57,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.Update` updates any subset of an individual's or business's fields, never sending unset fields or `type`, and clears `middle_name` with `shared.Null` (CUS-04).
 - `AssociatedPersons.Delete` and `AssociatedPersons.DeleteByID` delete an associated person through the customer-scoped or the top-level route (APR-05).
 - `CreateBusinessParams` covers every property of Bridge's business payload, including KYB questionnaire answers as open enums, publicly traded listings, regulated activity and verification timestamps (CUS-12).
+- `KYCLinks.List` and `KYCLinks.All` list and iterate KYC links by customer or email (KYC-03).
