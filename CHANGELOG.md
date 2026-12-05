@@ -67,3 +67,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.Get` returns an external account with its type-specific details, `active` and `deactivation_reason`, never holding a full account number in a typed field (EXT-02).
 - `ExternalAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's external accounts a page at a time or through iterators (EXT-03).
 - `ExternalAccounts.Delete` deletes an external account (EXT-05).
+- `ExternalAccounts.Deactivate` and `Reactivate` pause and resume an external account's use for payouts (EXT-06).
