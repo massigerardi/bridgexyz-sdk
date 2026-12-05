@@ -1,0 +1,27 @@
+{
+  "account_name": null,
+  "account_owner_country": "X1",
+  "account_owner_name": "X2",
+  "account_owner_type": "business",
+  "account_type": "pix",
+  "active": true,
+  "address": {
+    "city": "X3",
+    "country": "BRA",
+    "postal_code": "X4",
+    "state": "São Paulo",
+    "street_line_1": "X5"
+  },
+  "bank_name": null,
+  "business_name": "X2",
+  "created_at": "2026-10-27T05:33:56.438Z",
+  "currency": "brl",
+  "customer_id": "bridge_customer_id_X6",
+  "first_name": null,
+  "id": "bridge_id_X7",
+  "last_name": null,
+  "pix_key": {
+    "account_preview": "X8"
+  },
+  "updated_at": "2026-10-27T05:33:56.936Z"
+}

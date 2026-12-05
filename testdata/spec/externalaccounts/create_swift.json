@@ -1,0 +1,19 @@
+{
+  "id": "ea_X1",
+  "customer_id": "cus_X1",
+  "account_type": "swift",
+  "currency": "usd",
+  "account_owner_name": "Example Business",
+  "account_owner_type": "business",
+  "business_name": "Example Business",
+  "bank_name": "Example Bank",
+  "active": true,
+  "account": {
+    "last_4": "5678",
+    "bic": "DEUTDEFF",
+    "country": "DEU"
+  },
+  "account_owner_country": "DEU",
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}

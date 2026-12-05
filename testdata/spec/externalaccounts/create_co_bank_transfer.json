@@ -1,0 +1,29 @@
+{
+  "id": "ea_012",
+  "customer_id": "cust_012",
+  "account_type": "co_bank_transfer",
+  "currency": "cop",
+  "account_owner_name": "Maria Lopez",
+  "bank_name": "Bancolombia",
+  "active": true,
+  "account": {
+    "last_4": "1234",
+    "routing_number": "1007"
+  },
+  "account_owner_type": "individual",
+  "first_name": "Maria",
+  "last_name": "Lopez",
+  "account_verification": {
+    "co_bank_transfer": {
+      "matched": true,
+      "reason_code": null,
+      "validated_account_owner_name": "Maria Lopez",
+      "validated_bank_name": "Bancolombia",
+      "validated_document_number_last4": "9012"
+    },
+    "requested_at": "2020-01-01T00:05:00.000Z",
+    "completed_at": "2020-01-01T00:05:05.000Z"
+  },
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ea_456",
+  "customer_id": "cust_456",
+  "account_type": "pix",
+  "currency": "brl",
+  "account_owner_name": "Maria Santos",
+  "bank_name": "Itaú Unibanco",
+  "active": true,
+  "br_code": {
+    "account_preview": "11****1111****1111****1111",
+    "document_number_last4": "0131"
+  },
+  "account_validation": {
+    "validated_account_owner_name": "Maria Santos",
+    "validated_bank_name": "Itaú Unibanco"
+  },
+  "account_owner_type": "individual",
+  "first_name": "Maria",
+  "last_name": "Santos",
+  "account_verification": {
+    "pix": {
+      "matched": true,
+      "reason_code": null,
+      "validated_account_owner_name": "Maria Santos",
+      "validated_bank_name": "Itaú Unibanco"
+    },
+    "requested_at": "2020-01-01T00:05:00.000Z",
+    "completed_at": "2020-01-01T00:05:05.000Z"
+  },
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}
