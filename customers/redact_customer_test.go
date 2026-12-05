@@ -70,6 +70,11 @@ func TestRedactCustomer(t *testing.T) {
 		"zero":    customers.Customer{},
 	}, customerSentinels)
 
+	// A list page logs each item through its own LogValue, so no output
+	// leaks, slog-json included.
+	page := shared.Page[customers.Customer]{Count: 1, Data: []customers.Customer{customer}}
+	assertNoLeaks(t, map[string]any{"page": page, "page pointer": &page}, customerSentinels)
+
 	// slog's JSON handler encodes a container without LogValue through
 	// json.Marshal, which includes the names but never the raw bytes, as for
 	// SimulateKYCApprovalResult.

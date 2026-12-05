@@ -3,6 +3,8 @@ package shared
 import (
 	"encoding/json"
 	"errors"
+	"log/slog"
+	"strconv"
 )
 
 // ErrCursorStalled is returned by a service's All iterator when the next
@@ -16,12 +18,36 @@ var ErrCursorStalled = errors.New("bridge: list cursor did not advance")
 //
 // Each item in Data carries its own raw JSON when T embeds Raw (D-02). Page
 // keeps no envelope bytes (D-03).
+//
+// slog logs a Page as its count plus each item through the item's own
+// LogValue, and logs [REDACTED] for an item type without one, so a page never
+// prints an item's fields or wire JSON.
 type Page[T any] struct {
 	// Count is the number of items on this page, the page size, not a total
 	// (CD-25).
 	Count int `json:"count"`
 	// Data holds the page's items in server order.
 	Data []T `json:"data"`
+}
+
+// LogValue returns a slog group of count and data. data holds one attr per
+// item, keyed by its decimal index: the item itself when it implements
+// slog.LogValuer, so slog logs it through its own LogValue, and [REDACTED]
+// otherwise. It never reads the items' raw bytes.
+func (p Page[T]) LogValue() slog.Value {
+	items := make([]slog.Attr, 0, len(p.Data))
+	for index, item := range p.Data {
+		key := strconv.Itoa(index)
+		if _, ok := any(item).(slog.LogValuer); ok {
+			items = append(items, slog.Any(key, item))
+			continue
+		}
+		items = append(items, slog.String(key, redacted))
+	}
+	return slog.GroupValue(
+		slog.Int("count", p.Count),
+		slog.GroupAttrs("data", items...),
+	)
 }
 
 // pageEnvelope is the wire shape of a list response with its items undecoded.

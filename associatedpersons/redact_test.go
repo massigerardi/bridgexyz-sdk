@@ -62,6 +62,16 @@ func TestRedactPerson(t *testing.T) {
 		P associatedpersons.AssociatedPerson
 	}{P: person}
 	assertNoLeaks(t, values, nested, personSentinels...)
+
+	// A list page logs each item through its own LogValue, so no output
+	// leaks, slog-json included.
+	page := shared.Page[associatedpersons.AssociatedPerson]{Count: 1, Data: []associatedpersons.AssociatedPerson{person}}
+	pages := map[string]any{"page": page, "page pointer": &page}
+	for _, name := range slices.Sorted(maps.Keys(pages)) {
+		if leaking := leakingOutputs(pages[name], personSentinels...); len(leaking) > 0 {
+			t.Errorf("%s leaks under %v", name, leaking)
+		}
+	}
 	if leaking := leakingOutputs(nested, "RAW-SENTINEL"); len(leaking) > 0 {
 		t.Errorf("nested leaks the raw bytes under %v", leaking)
 	}
