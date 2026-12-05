@@ -1,0 +1,81 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "first_name": "John",
+  "last_name": "Doe",
+  "email": "johndoe@example.com",
+  "client_reference_id": "your_internal_id_123",
+  "status": "active",
+  "type": "individual",
+  "persona_inquiry_type": "gov_id_db",
+  "created_at": "2025-11-19T21:14:58.328Z",
+  "updated_at": "2025-11-19T21:16:02.894Z",
+  "rejection_reasons": [],
+  "has_accepted_terms_of_service": true,
+  "endorsements": [
+    {
+      "name": "base",
+      "status": "approved",
+      "requirements": {
+        "complete": [
+          "terms_of_service_v1",
+          "first_name",
+          "last_name",
+          "tax_identification_number",
+          "email_address",
+          "address_of_residence",
+          "date_of_birth",
+          "proof_of_address",
+          "sanctions_screen",
+          "pep_screen",
+          "blocklist_lookup",
+          "min_age_18",
+          "selfie_verification",
+          "government_id_rejection_checks_passed",
+          "government_id_review_checks_passed",
+          "government_id_reliance",
+          "post_processing"
+        ],
+        "pending": [],
+        "missing": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "sepa",
+      "status": "approved",
+      "requirements": {
+        "complete": [
+          "terms_of_service_v2",
+          "first_name",
+          "last_name",
+          "tax_identification_number",
+          "email_address",
+          "address_of_residence",
+          "date_of_birth",
+          "proof_of_address",
+          "sanctions_screen",
+          "pep_screen",
+          "blocklist_lookup",
+          "min_age_18",
+          "selfie_verification",
+          "government_id_rejection_checks_passed",
+          "government_id_review_checks_passed",
+          "government_id_reliance"
+        ],
+        "pending": [],
+        "missing": null,
+        "issues": []
+      }
+    }
+  ],
+  "future_requirements_due": [],
+  "requirements_due": [
+    "external_account"
+  ],
+  "capabilities": {
+    "payin_crypto": "active",
+    "payout_crypto": "active",
+    "payin_fiat": "pending",
+    "payout_fiat": "pending"
+  }
+}
