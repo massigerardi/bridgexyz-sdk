@@ -98,7 +98,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **EXT-01**: Developer can create an external account (`POST /customers/{id}/external_accounts`, required key) for every account type in the current spec: `us`, `iban`, `swift`, `clabe`, `pix` (key or BR code), `gb`, `bre_b`, `co_bank_transfer`. Each type has its own params, and `Validate()` checks the per-type required fields.
 - [x] **EXT-02**: Developer can get an external account (`GET /customers/{id}/external_accounts/{eaId}`), with `active` and `deactivation_reason` decoded and full account numbers never stored or printed by the SDK.
 - [x] **EXT-03**: Developer can list a customer's external accounts and all external accounts across customers with cursor params (`GET /customers/{id}/external_accounts`, `GET /external_accounts`), with `All` iterators.
-- [ ] **EXT-04**: Developer can update an external account's account and address details (`PUT /customers/{id}/external_accounts/{eaId}`) with partial update params.
+- [x] **EXT-04**: Developer can update an external account's account and address details (`PUT /customers/{id}/external_accounts/{eaId}`) with partial update params.
 - [x] **EXT-05**: Developer can delete an external account (`DELETE /customers/{id}/external_accounts/{eaId}`).
 - [x] **EXT-06**: Developer can deactivate and reactivate an external account (`POST …/deactivate`, `POST …/reactivate`, both bodiless and keyed).
 - [ ] **EXT-07**: Developer can ask for an external account name check (`POST …/verify`), which is keyless and bodiless by construction. A 409 while a check is running surfaces as `IsConflict`.
@@ -296,7 +296,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXT-01 | Phase 4 | Complete |
 | EXT-02 | Phase 4 | Complete |
 | EXT-03 | Phase 4 | Complete |
-| EXT-04 | Phase 4 | Pending |
+| EXT-04 | Phase 4 | Complete |
 | EXT-05 | Phase 4 | Complete |
 | EXT-06 | Phase 4 | Complete |
 | EXT-07 | Phase 4 | Pending |
