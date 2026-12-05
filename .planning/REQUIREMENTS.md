@@ -105,7 +105,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Wallets
 
-- [ ] **WAL-01**: Developer can create a Bridge custodial wallet for a customer on a chain (`POST /customers/{id}/wallets` with exactly `{chain}`, required key).
+- [x] **WAL-01**: Developer can create a Bridge custodial wallet for a customer on a chain (`POST /customers/{id}/wallets` with exactly `{chain}`, required key).
 - [ ] **WAL-02**: Developer can get a wallet with its live balances, either customer-scoped (`GET /customers/{id}/wallets/{wId}`) or by wallet id alone (`GET /wallets/{wId}`). Balances decode as `Amount`.
 - [ ] **WAL-03**: Developer can list a customer's wallets and all wallets with cursor params (`GET /customers/{id}/wallets`, `GET /wallets`), with `All` iterators.
 - [ ] **WAL-04**: Developer can get total balances across all wallets (`GET /wallets/total_balances`, a bare JSON array).
@@ -300,7 +300,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXT-05 | Phase 4 | Pending |
 | EXT-06 | Phase 4 | Pending |
 | EXT-07 | Phase 4 | Pending |
-| WAL-01 | Phase 4 | Pending |
+| WAL-01 | Phase 4 | Complete |
 | WAL-02 | Phase 4 | Pending |
 | WAL-03 | Phase 4 | Pending |
 | WAL-04 | Phase 4 | Pending |
