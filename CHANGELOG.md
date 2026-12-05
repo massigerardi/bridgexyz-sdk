@@ -61,3 +61,4 @@ All notable changes to this project are documented in this file. The format is b
 - List pages (`shared.Page[T]`) log their count and each item through the item's own `LogValue`, so `customers`, `associatedpersons` and `kyclinks` list pages never print PII under slog's JSON handler (T-03-48).
 - The sandbox approved customer helper creates its customer with a residential address, so account sandbox tests can run on it (FND-21).
 - The fixture scrub tool keeps account enum values, fee percentages and alpha-3 country codes, and the leak scan catches account owner, holder, beneficiary, sender, originator and recipient names (FND-22).
+- `ExternalAccounts.Create` creates US, IBAN, SWIFT, CLABE, Pix (key and BR code), UK, Bre-B and Colombian bank transfer accounts from one typed params struct each, writes `account_type` and `currency` itself, and never prints account data (EXT-01).
