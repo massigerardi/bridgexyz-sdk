@@ -78,8 +78,13 @@ func (p UpdateParams) Validate() error {
 // an id containing "/" returns *shared.ValidationError for customer_id or
 // external_account_id, and params that fail UpdateParams.Validate return its
 // *shared.ValidationError. Any 2xx is success (CD-9); a status of 300 or
-// above returns *shared.APIError. The sandbox behaviour of address and
-// account updates is recorded in CD-52.
+// above returns *shared.APIError.
+//
+// In the sandbox (CD-52), an address update of an iban account answers 200
+// with the same id, but neither that response nor a later Get carries an
+// address key, so the stored address can't be read back. A
+// checking_or_savings update of a us account answers 200 with the new kind
+// in Account.
 func (s *Service) Update(ctx context.Context, customerID, externalAccountID string, params UpdateParams) (*ExternalAccount, error) {
 	customer, err := request.PathSegment("customer_id", customerID)
 	if err != nil {
