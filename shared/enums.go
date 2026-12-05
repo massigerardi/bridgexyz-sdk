@@ -57,8 +57,8 @@ func (c Currency) IsKnown() bool {
 
 // Chain is a blockchain such as "ethereum". It is an open set: unknown values
 // decode unchanged and are never normalized, and IsKnown reports whether the
-// SDK names the value. Values come from the spec schema OfframpChain
-// (docs/SCHEMA-MAP.md, shared types).
+// SDK names the value. Values come from the spec schemas OfframpChain and
+// BridgeWalletChain (docs/SCHEMA-MAP.md, shared types).
 type Chain string
 
 // Chains the SDK names.
@@ -75,6 +75,8 @@ const (
 	ChainEthereum Chain = "ethereum"
 	// ChainLinea is Linea.
 	ChainLinea Chain = "linea"
+	// ChainMonad is the Monad network, seen on wallets (BridgeWalletChain).
+	ChainMonad Chain = "monad"
 	// ChainOptimism is Optimism.
 	ChainOptimism Chain = "optimism"
 	// ChainPolygon is Polygon.
@@ -95,8 +97,8 @@ const (
 func (c Chain) IsKnown() bool {
 	switch c {
 	case ChainArbitrum, ChainAvalancheCChain, ChainBase, ChainCelo,
-		ChainEthereum, ChainLinea, ChainOptimism, ChainPolygon, ChainSolana,
-		ChainStellar, ChainTempo, ChainTron, ChainXDC:
+		ChainEthereum, ChainLinea, ChainMonad, ChainOptimism, ChainPolygon,
+		ChainSolana, ChainStellar, ChainTempo, ChainTron, ChainXDC:
 		return true
 	default:
 		return false
