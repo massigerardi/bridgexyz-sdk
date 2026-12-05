@@ -19,8 +19,17 @@ const (
 // BusinessType must not be blank, OtherWebsites items must not be blank, and
 // the addresses, endorsements, identity items, associated persons and
 // ClientReferenceID must be well formed. An associated person's fields are
-// reported as associated_persons[i].<name>. Error messages never contain the
-// value.
+// reported as associated_persons[i].<name>.
+//
+// For the KYB fields, set strings and set questionnaire answers must not be
+// blank (unknown non-blank enum values pass), both transliterated addresses
+// must be well formed, BusinessIndustry and HighRiskActivities items must not
+// be blank, every PubliclyTradedListing needs all three parts, a set
+// RegulatedActivity needs its description, authority name and license number
+// and an ISO 3166-1 alpha-3 authority country, OwnershipThreshold must be 5
+// to 25, and ExpectedMonthlyPaymentsUSD and
+// ExpectedMonthlySwiftTransactionVolume must not be negative. Error messages
+// never contain the value.
 //
 // The checks are structural only (D-03): Bridge's 4xx (*shared.APIError)
 // decides which fields each endorsement requires and every other KYB rule.
@@ -48,7 +57,10 @@ func (p *CreateBusinessParams) Validate() error {
 			return err
 		}
 	}
-	return validateClientReferenceID(p.ClientReferenceID)
+	if err := validateClientReferenceID(p.ClientReferenceID); err != nil {
+		return err
+	}
+	return p.validateKYB()
 }
 
 // validateNames checks the set strings, the business type and the other
