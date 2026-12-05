@@ -65,3 +65,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.Create` creates US, IBAN, SWIFT, CLABE, Pix (key and BR code), UK, Bre-B and Colombian bank transfer accounts from one typed params struct each, writes `account_type` and `currency` itself, and never prints account data (EXT-01).
 - `Wallets.Create` creates a custodial wallet on a chain and returns it with balances as `Amount`, never printing them (WAL-01).
 - `ExternalAccounts.Get` returns an external account with its type-specific details, `active` and `deactivation_reason`, never holding a full account number in a typed field (EXT-02).
+- `ExternalAccounts.Update` changes an external account's address or US account details with partial params, and `UpdateParams` never prints account or address data (EXT-04).
