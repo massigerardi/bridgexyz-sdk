@@ -214,7 +214,50 @@ Plans:
   5. Every endpoint passes its opt-in sandbox test with a customer from `sandboxtest.ApprovedCustomer(t)`, and every spec-versus-sandbox disagreement found (such as the `simulate_deposit` response shapes) is recorded in `docs/CONTRACT-DECISIONS.md`.
 **Factory queue**: `EXT-01 → {EXT-02, EXT-03, EXT-04, EXT-05, EXT-06, EXT-07}`; `WAL-01 → {WAL-02, WAL-03, WAL-04, WAL-05, WAL-06}`; `VAC-01 → {VAC-02, VAC-03, VAC-04, VAC-05, VAC-06, VAC-08, VAC-09}`; `VAC-06 → VAC-07` (shared history event type). The three services run in parallel.
 **Research**: Needed. Settle the wallet and virtual account history cursor fields, the `simulate_deposit` response shapes, and whether the cursor/time-filter exclusion applies beyond transfers and virtual account history.
-**Plans**: TBD
+**Plans:** 28 plans in 7 waves (04-01 runs on main through GSD; 04-02..04-28 run as one factory job per requirement, and the EXT-01 job carries 04-05 and 04-06, the VAC-01 job carries 04-19 and 04-20)
+
+Plans:
+**Wave 1**
+- [ ] 04-01-PLAN.md — Register FND-21..FND-23, reword WAL-06, VAC-07 and VAC-09, Phase 4 roadmap queue and AGENTS.md names (`.planning/`, AGENTS.md; run before `/factory from-gsd 4`)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 04-02-PLAN.md — `sandboxtest.ApprovedCustomer` gains a residential address, CD-46 (FND-21)
+- [ ] 04-03-PLAN.md — Scrub keeps account enums and `_percent` keys; leak-scan name patterns and allowances (FND-22)
+- [ ] 04-04-PLAN.md — `ChainMonad`, `PaymentRailRTP`, `PaymentRailPrefunded`, `shared.Receipt` and `shared.DeveloperRejection`, CD-47 (FND-23)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 04-05-PLAN.md — `externalaccounts` package: sealed `CreateParams`, `us`/`iban`/`swift` create, `ExternalAccount`, redaction, CD-48 (EXT-01a)
+- [ ] 04-13-PLAN.md — `wallets` package: create on a chain, `Wallet` with balances, CD-56 (WAL-01)
+- [ ] 04-19-PLAN.md — `virtualaccounts` package: create, deposit instruction variants, `FeeConfig`, redaction, CD-61 (VAC-01a)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 04-06-PLAN.md — `clabe`, Pix key and BR code, `gb`, `bre_b` and `co_bank_transfer` create, sandbox per type, CD-49 (EXT-01b)
+- [ ] 04-14-PLAN.md — `Wallets.SimulateDeposit` and `sandboxtest.FundedWallet(t)`, CD-57 (WAL-06)
+- [ ] 04-20-PLAN.md — Sandbox virtual account helpers, USD create and replay, best-effort currencies, CD-62, CD-63 (VAC-01b)
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 04-07-PLAN.md — `ExternalAccounts.Get` with per-type detail structs, CD-50 (EXT-02)
+- [ ] 04-08-PLAN.md — External account lists and `All` iterators, CD-51 (EXT-03)
+- [ ] 04-09-PLAN.md — `ExternalAccounts.Update` partial params, CD-52 (EXT-04)
+- [ ] 04-10-PLAN.md — `ExternalAccounts.Delete`, CD-53 (EXT-05)
+- [ ] 04-11-PLAN.md — External account deactivate and reactivate, CD-54 (EXT-06)
+- [ ] 04-15-PLAN.md — `Wallets.Get` and `GetByID` (WAL-02)
+- [ ] 04-16-PLAN.md — Wallet lists and `All` iterators, CD-58 (WAL-03)
+- [ ] 04-17-PLAN.md — `Wallets.GetTotalBalances`, CD-59 (WAL-04)
+- [ ] 04-18-PLAN.md — Wallet history with the `starting_time`/`ending_time` window, CD-60 (WAL-05)
+- [ ] 04-21-PLAN.md — `VirtualAccounts.Get` (VAC-02)
+- [ ] 04-22-PLAN.md — Virtual account lists by status and `All` iterators, CD-64 (VAC-03)
+- [ ] 04-23-PLAN.md — `VirtualAccounts.Update` partial params, shared fee validator, CD-65 (VAC-04)
+- [ ] 04-24-PLAN.md — Virtual account deactivate and reactivate, CD-66 (VAC-05)
+- [ ] 04-25-PLAN.md — `VirtualAccounts.SimulateDeposit`, live refusal, settle poll helper, CD-67 (VAC-08)
+- [ ] 04-26-PLAN.md — `virtualaccounts.EventType` (13 values) and status `IsKnown` (VAC-09)
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 04-12-PLAN.md — `ExternalAccounts.Verify`, keyless and bodiless, `AccountVerification`, CD-55 (EXT-07)
+- [ ] 04-27-PLAN.md — Virtual account history with deposit, tx hash and event type filters, `Event`, CD-68 (VAC-06)
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 04-28-PLAN.md — All-customer virtual account history with `updated_*_ms` filters, A5 window probe, CD-69 (VAC-07)
 
 ### Phase 5: Money Movement
 **Goal**: Developer can move money with Bridge from Go (create, preview, track, update, cancel and execute transfers, and run liquidation addresses, static memos and prefunded accounts), with each call proven against the sandbox.
