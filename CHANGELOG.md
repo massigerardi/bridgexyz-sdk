@@ -41,3 +41,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.SimulateKYCApproval` approves a sandbox customer and returns its own result type, refused on a live client, and `sandboxtest.ApprovedCustomer` gives sandbox tests an approved customer (CUS-08).
 - `KYCLinks.Create` creates a hosted KYC link and returns a `KYCLink` with typed KYC and ToS statuses that never prints its URLs (KYC-01).
 - `Customers.Create` creates an individual customer from `CreateIndividualParams`, writing `type` itself, sending only the fields set and refusing malformed params before any request, and returns a `Customer` that never prints personal data (CUS-01).
+- `KYCLinks.Get` reads a KYC link by id with its KYC and ToS statuses (KYC-02).
