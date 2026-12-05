@@ -46,6 +46,9 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-18**: `request.PathSegment` also refuses, with a `*ValidationError` before any network call, an id that contains `/` literally or once percent-decoded, so no service method can be pointed at another path (01-SECURITY residual R1).
 - [x] **FND-19**: The fixture scrub tool keeps onboarding enum values (endorsement names, ToS status, capability states, requirement names) and replaces personal names inside `message` text. `TestFixtureLeakScan` also fails on personal names in name fields and messages under `testdata/sandbox/` and `testdata/errors/`, and allowlists with reasons the verbatim spec examples the onboarding services use (01-SECURITY residual R5).
 - [x] **FND-20**: Developer builds the identity inputs customers and associated persons share from `shared` types: `IdentifyingInformation` with the open `IdentificationType` enum (every spec value as a constant), `Document` with the open `DocumentPurpose` enum, and `PlaceOfBirth`. Each checks its required parts and never prints its contents through any fmt verb or slog.
+- [ ] **FND-21**: `sandboxtest.ApprovedCustomer(t)` creates its individual with a residential address (`1 Test Street`, `San Francisco`, subdivision `CA`, `94105`, `USA`, the shape Phase 3 proved in the sandbox) and still reaches `active` after the simulated approval, so external account and virtual account sandbox tests are not refused for missing address data. No endorsement beyond `base` is added, and the changed body is recorded in `CONTRACT-DECISIONS.md`.
+- [ ] **FND-22**: The fixture scrub tool keeps the account enum values Phase 4 tests assert on (`account_type`, `account_owner_type`, `checking_or_savings`, `deactivation_reason`, `match_level` and `document_type` as lowercase identifiers, `*_percent` values, and ISO alpha-3 `country` codes) and still replaces every account number, IBAN, name and address. `TestFixtureLeakScan` also fails on account owner, holder, beneficiary, sender, originator and recipient names under `testdata/sandbox/` and `testdata/errors/`, and allowlists with reasons the verbatim spec examples `spec/externalaccounts/create_us.json` and `spec/virtualaccounts/create_gb.json`.
+- [ ] **FND-23**: Developer finds the account-phase shared types in `shared`: `ChainMonad`, `PaymentRailRTP` and `PaymentRailPrefunded` (the `prefunded` rail comes from a field description, not an enum), with `docs/SCHEMA-MAP.md` rows for `BridgeWalletChain` and the virtual account rail schemas; and `Receipt`, `TransferRailReference` and `DeveloperRejection`, which virtual account events and Phase 5 transfers share, decoded with `Amount` fields and never printing amounts, hashes, URLs, bank details or reference ids through any fmt verb or slog.
 
 ### Exchange Rates
 
@@ -107,7 +110,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **WAL-03**: Developer can list a customer's wallets and all wallets with cursor params (`GET /customers/{id}/wallets`, `GET /wallets`), with `All` iterators.
 - [ ] **WAL-04**: Developer can get total balances across all wallets (`GET /wallets/total_balances`, a bare JSON array).
 - [ ] **WAL-05**: Developer can get a wallet's history of deposits, withdrawals and returns (`GET /wallets/{wId}/history`) with an optional `starting_time`/`ending_time` window and cursor params. The event `type` is an open enum.
-- [ ] **WAL-06**: Developer can simulate a deposit into a wallet in the sandbox (`POST /customers/{id}/wallets/{wId}/simulate_deposit` with `{amount, currency}`, required key, sandbox only). Godoc flags it as undocumented by Bridge.
+- [ ] **WAL-06**: Developer can simulate a deposit into a wallet in the sandbox (`POST /customers/{id}/wallets/{wId}/simulate_deposit` with `{amount, currency}`, required key, sandbox only) and gets the wallet back. Godoc flags it as undocumented by Bridge. A `sandboxtest.FundedWallet(t)` helper, built on raw transport calls, gives later sandbox tests a funded `base` wallet and its customer.
 
 ### Virtual Accounts
 
@@ -117,9 +120,9 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **VAC-04**: Developer can update a virtual account's destination, developer fee and fee config (`PUT /customers/{id}/virtual_accounts/{vaId}`) with partial update params.
 - [ ] **VAC-05**: Developer can deactivate and reactivate a virtual account (`POST …/deactivate`, `POST …/reactivate`, both bodiless and keyed).
 - [ ] **VAC-06**: Developer can get a virtual account's activity history (`GET /customers/{id}/virtual_accounts/{vaId}/history`) filtered by `deposit_id`, `deposit_ids[]`, `tx_hash` or `event_type`, with cursor params. The event `type` is an open enum, including `funds_below_threshold`.
-- [ ] **VAC-07**: Developer can get every customer's virtual account activity (`GET /virtual_accounts/history`) with `updated_after_ms` / `updated_before_ms` filters. `All` refuses to combine cursors with these time filters.
+- [ ] **VAC-07**: Developer can get every customer's virtual account activity (`GET /virtual_accounts/history`) with the VAC-06 filters plus `updated_after_ms` / `updated_before_ms`. Bridge accepts at most one of `starting_after`, `ending_before`, `updated_after_ms` and `updated_before_ms`, so `Validate()` refuses more than one and `All` refuses the time filters.
 - [ ] **VAC-08**: Developer can simulate a fiat deposit into a virtual account in the sandbox (`POST …/simulate_deposit` with `{currency, amount}`, required key, sandbox only). Godoc flags it as undocumented, and the response shape is taken from a sandbox capture.
-- [ ] **VAC-09**: Developer can check virtual account status (`activated`, `deactivated`) and event types with `IsKnown()`.
+- [ ] **VAC-09**: Developer can check virtual account status (`shared.VirtualAccountActivationStatus`: `activated`, `deactivated`) and the thirteen spec event types (`virtualaccounts.EventType`, `funds_below_threshold` included) with `IsKnown()`; unknown values decode without error.
 
 ### Transfers
 
@@ -223,8 +226,9 @@ Explicit for the factory queue (`A → B` means B needs A):
 - `SPEC-01 → SPEC-02, SPEC-03`
 - `{FND-04, FND-05} → WHK-01 → WHK-02 → {WHK-03, WHK-07}`; `WHK-02 → WHK-04 → WHK-05 → WHK-06`
 - `{FND-17, FND-18, FND-19} → CUS-08 → {CUS-01, APR-02, KYC-01}`; `FND-17 → FND-20 → {CUS-01, APR-02}`; `CUS-01 → {CUS-02, CUS-03, CUS-05, CUS-06, CUS-09, CUS-10, CUS-11}`; `CUS-06 → CUS-07`; `{CUS-01, CUS-11} → CUS-04`; `CUS-11 → CUS-12`; `APR-02 → {APR-01, APR-03, APR-04, APR-05}`; `KYC-01 → {KYC-02, KYC-03}`
+- `{FND-21, FND-22} → EXT-01 → {EXT-02, EXT-03, EXT-04, EXT-05, EXT-06}`; `EXT-02 → EXT-07`; `{FND-22, FND-23} → WAL-01 → WAL-06 → {WAL-02, WAL-03, WAL-04, WAL-05}`; `{FND-21, FND-22, FND-23} → VAC-01 → {VAC-02, VAC-03, VAC-04, VAC-05, VAC-08, VAC-09}`; `{VAC-08, VAC-09} → VAC-06 → VAC-07`
 - `CUS-08 → sandbox tests of EXT-*, WAL-*, VAC-*, TRF-*, LIQ-*, MEM-*`
-- `WAL-06 → TRF sandbox tests` (simulated wallet deposit is the proven money source); `EXT-01 → TRF off-ramp and LIQ-01 sandbox tests`
+- `WAL-06 → TRF sandbox tests` (`sandboxtest.FundedWallet`, built on the simulated wallet deposit, is the proven money source); `EXT-01 → TRF off-ramp and LIQ-01 sandbox tests`
 - `FND-13 → every List/All requirement`
 - `WHM-01 → WHK end-to-end sample using a real endpoint public key` (optional)
 - `REL-01..05 → REL-06 → REL-07` (tag last)
@@ -258,6 +262,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-18 | Phase 3 | Complete |
 | FND-19 | Phase 3 | Complete |
 | FND-20 | Phase 3 | Complete |
+| FND-21 | Phase 4 | Pending |
+| FND-22 | Phase 4 | Pending |
+| FND-23 | Phase 4 | Pending |
 | FX-01 | Phase 1 | Complete |
 | WHK-01 | Phase 2 | Complete |
 | WHK-02 | Phase 2 | Complete |
@@ -351,10 +358,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REL-07 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 114 total
-- Mapped to phases: 114
+- v1 requirements: 117 total
+- Mapped to phases: 117
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-01*
-*Last updated: 2026-12-04 after Phase 3 planning (FND-17..FND-20, CUS-10..CUS-12 added; CUS-01 and CUS-09 reworded)*
+*Last updated: 2026-12-05 after Phase 4 planning (FND-21..FND-23 added; WAL-06, VAC-07 and VAC-09 reworded)*
