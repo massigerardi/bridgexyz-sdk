@@ -52,3 +52,4 @@ All notable changes to this project are documented in this file. The format is b
 - `CreateIndividualParams` covers every property of Bridge's individual payload, including transliterated names and address, questionnaire answers as open enums, nationalities, place of birth, liveness selfies and verification timestamps (CUS-10).
 - `AssociatedPersons.List` lists a business customer's associated persons (APR-01).
 - `Customers.Create` also creates business customers from `CreateBusinessParams`, with associated persons whose ownership, control and signer flags are always sent (CUS-11).
+- `Customers.Update` updates any subset of an individual's or business's fields, never sending unset fields or `type`, and clears `middle_name` with `shared.Null` (CUS-04).
