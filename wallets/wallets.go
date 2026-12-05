@@ -4,6 +4,13 @@ package wallets
 
 import "github.com/massigerardi/bridge-sdk/internal/transport"
 
+const (
+	// pathCustomers is the base path of every customer-scoped wallet route.
+	pathCustomers = "/customers"
+	// segmentWallets is the path segment after a customer id.
+	segmentWallets = "wallets"
+)
+
 // Service covers the Wallets group of the Bridge API.
 type Service struct{ client *transport.Client }
 
