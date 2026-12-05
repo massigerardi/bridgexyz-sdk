@@ -228,12 +228,12 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 04-05-PLAN.md — `externalaccounts` package: sealed `CreateParams`, `us`/`iban`/`swift` create, `ExternalAccount`, redaction, CD-48 (EXT-01a)
 - [ ] 04-13-PLAN.md — `wallets` package: create on a chain, `Wallet` with balances, CD-56 (WAL-01)
-- [ ] 04-19-PLAN.md — `virtualaccounts` package: create, deposit instruction variants, `FeeConfig`, redaction, CD-61 (VAC-01a)
+- [ ] 04-19-PLAN.md — `virtualaccounts` package: create, deposit instruction union with USD decoding, `FeeConfig`, redaction (VAC-01a)
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 04-06-PLAN.md — `clabe`, Pix key and BR code, `gb`, `bre_b` and `co_bank_transfer` create, sandbox per type, CD-49 (EXT-01b)
 - [ ] 04-14-PLAN.md — `Wallets.SimulateDeposit` and `sandboxtest.FundedWallet(t)`, CD-57 (WAL-06)
-- [ ] 04-20-PLAN.md — Sandbox virtual account helpers, USD create and replay, best-effort currencies, CD-62, CD-63 (VAC-01b)
+- [ ] 04-20-PLAN.md — Deposit instruction variants decoded from fixtures, CD-61; sandbox virtual account helpers, USD create and replay, best-effort currencies, CD-62, CD-63 (VAC-01b)
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 04-07-PLAN.md — `ExternalAccounts.Get` with per-type detail structs, CD-50 (EXT-02)
