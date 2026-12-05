@@ -1,0 +1,40 @@
+{
+  "count": 2,
+  "data": [
+    {
+      "id": "kyc_link_123",
+      "full_name": "John Doe",
+      "email": "johndoe@johndoe.com",
+      "type": "individual",
+      "kyc_link": "www.kyclink.com/blah",
+      "tos_link": "www.toslink.com/blah",
+      "kyc_status": "approved",
+      "rejection_reasons": [],
+      "tos_status": "approved",
+      "customer_id": "cust_123"
+    },
+    {
+      "id": "kyc_link_456",
+      "full_name": "Jane Doe",
+      "email": "janedoe@janedoe.com",
+      "type": "individual",
+      "kyc_link": "www.kyclink.com/blah",
+      "tos_link": "www.toslink.com/blah",
+      "kyc_status": "rejected",
+      "rejection_reasons": [
+        {
+          "developer_reason": "Missing required ID details.",
+          "reason": "Cannot validate ID -- upload a clear photo of the full ID",
+          "created_at": "2020-01-02T00:00:00.000Z"
+        },
+        {
+          "developer_reason": "Blurry face portrait.",
+          "reason": "Cannot validate ID -- upload a clear photo of the full ID",
+          "created_at": "2020-01-02T00:00:00.000Z"
+        }
+      ],
+      "tos_status": "approved",
+      "customer_id": "cust_456"
+    }
+  ]
+}

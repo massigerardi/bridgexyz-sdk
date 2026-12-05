@@ -1,6 +1,7 @@
 package kyclinks_test
 
 import (
+	"fmt"
 	"log/slog"
 	"maps"
 	"slices"
@@ -119,6 +120,28 @@ func TestRedactRejectionReason(t *testing.T) {
 	want := "kyclinks.RejectionReason{[REDACTED]}"
 	assertText(t, reason.String(), reason.GoString(), want)
 	if got := reason.LogValue(); got.Kind() != slog.KindString || got.String() != want {
+		t.Errorf("LogValue() = %v %q, want String %q", got.Kind(), got.String(), want)
+	}
+}
+
+func TestRedactListParams(t *testing.T) {
+	params := kyclinks.ListParams{
+		CursorParams: shared.CursorParams{Limit: 5, StartingAfter: "cus_cursor"},
+		CustomerID:   "cus_filter",
+		Email:        "EMAIL-SENTINEL",
+	}
+	nested := struct{ P kyclinks.ListParams }{P: params}
+	assertRedacted(t, params, &params, kyclinks.ListParams{}, nested, "EMAIL-SENTINEL")
+
+	want := "kyclinks.ListParams{[REDACTED]}"
+	assertText(t, params.String(), params.GoString(), want)
+	if got := fmt.Sprint(params); got != want {
+		t.Errorf("Sprint = %q, want %q", got, want)
+	}
+	if got := fmt.Sprintf("%#v", params); got != want {
+		t.Errorf("%%#v = %q, want %q", got, want)
+	}
+	if got := params.LogValue(); got.Kind() != slog.KindString || got.String() != want {
 		t.Errorf("LogValue() = %v %q, want String %q", got.Kind(), got.String(), want)
 	}
 }
