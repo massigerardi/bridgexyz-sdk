@@ -73,7 +73,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **CUS-08**: Developer can approve a customer's KYC in the sandbox (`POST /customers/{id}/simulate_kyc_approval`, bodiless and keyed, sandbox only), getting the `{success, customer_id, kyc_status, message}` response, not a `Customer`. A `sandboxtest.ApprovedCustomer(t)` helper, built on raw transport calls, gives later sandbox tests an approved customer.
 - [x] **CUS-09**: Developer can check customer and KYC statuses with `IsKnown()` and `IsTerminal()`. `customers.Status` is terminal for `active`, `rejected` and `offboarded`, and `shared.KYCStatus` for `approved`, `rejected` and `offboarded`. Terminal means the onboarding outcome is reached, not that it is permanent. Both sets are recorded in `CONTRACT-DECISIONS.md`.
 - [x] **CUS-10**: Developer can send every remaining property of the spec's individual payload with `CreateIndividualParams`: transliterated names and residential address, `account_purpose` and `account_purpose_other`, `employment_status`, `expected_monthly_payments_usd`, `acting_as_intermediary`, `most_recent_occupation`, `source_of_funds`, `nationality`, `nationalities`, `place_of_birth`, `liveness_check_selfies` and the `verified_database_at`, `verified_govid_at` and `verified_selfie_at` timestamps, with open enums for the listed values and structural checks in `Validate()`.
-- [ ] **CUS-11**: Developer can create a business customer through the same `Create` with `CreateBusinessParams`: legal and trade names, description, email, phone, business type, websites, registered and physical addresses, `signed_agreement_id`, endorsements, `has_accepted_terms_of_service`, identifying information, documents, incorporation date, `client_reference_id` and associated persons, whose ownership, control and signer flags are always sent (`false` included). `Validate()` runs before any network call.
+- [x] **CUS-11**: Developer can create a business customer through the same `Create` with `CreateBusinessParams`: legal and trade names, description, email, phone, business type, websites, registered and physical addresses, `signed_agreement_id`, endorsements, `has_accepted_terms_of_service`, identifying information, documents, incorporation date, `client_reference_id` and associated persons, whose ownership, control and signer flags are always sent (`false` included). `Validate()` runs before any network call.
 - [ ] **CUS-12**: Developer can send every remaining property of the spec's business payload with `CreateBusinessParams`: transliterated names and addresses, industry, publicly traded listings, ownership threshold, foreign tax registration, DAO and material intermediary ownership flags, revenue and payment estimates, prohibited-country and money-services answers, account purpose, high-risk activities, source of funds, compliance screening explanation, regulated activity, acting as intermediary and the verification timestamps, with open enums for the listed values and structural checks in `Validate()`.
 
 ### Associated Persons
@@ -276,7 +276,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CUS-08 | Phase 3 | Complete |
 | CUS-09 | Phase 3 | Complete |
 | CUS-10 | Phase 3 | Complete |
-| CUS-11 | Phase 3 | Pending |
+| CUS-11 | Phase 3 | Complete |
 | CUS-12 | Phase 3 | Pending |
 | APR-01 | Phase 3 | Complete |
 | APR-02 | Phase 3 | Complete |
