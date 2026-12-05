@@ -71,3 +71,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.Update` changes an external account's address or US account details with partial params, and `UpdateParams` never prints account or address data (EXT-04).
 - `Wallets.SimulateDeposit` credits a sandbox wallet with test funds and is refused on a live client (WAL-06).
 - `ExternalAccounts.Verify` starts an account name check with no key or body, returns the verification result, and reports a running check as `IsConflict` (EXT-07).
+- `Wallets.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's wallets a page at a time or through iterators, never printing balances (WAL-03).
