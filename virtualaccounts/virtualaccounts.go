@@ -4,6 +4,14 @@ package virtualaccounts
 
 import "github.com/massigerardi/bridge-sdk/internal/transport"
 
+const (
+	// pathCustomers is the base path of every customer-scoped virtual
+	// account route.
+	pathCustomers = "/customers"
+	// segmentVirtualAccounts is the path segment after a customer id.
+	segmentVirtualAccounts = "virtual_accounts"
+)
+
 // Service covers the Virtual Accounts group of the Bridge API.
 type Service struct{ client *transport.Client }
 

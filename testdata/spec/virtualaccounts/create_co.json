@@ -1,0 +1,18 @@
+{
+  "id": "59waova4hbt1vhabj3jo7don6j1mj5peq8i8rhc5l1",
+  "status": "activated",
+  "developer_fee_percent": "0.1",
+  "source_deposit_instructions": {
+    "currency": "cop",
+    "payment_rails": [
+      "bre_b"
+    ],
+    "bre_b_key": "12345678901234567890",
+    "account_holder_name": "Bridge Developer Name"
+  },
+  "destination": {
+    "currency": "usdc",
+    "payment_rail": "ethereum",
+    "address": "0xdeadbeef"
+  }
+}

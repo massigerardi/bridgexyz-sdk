@@ -75,3 +75,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Wallets.GetTotalBalances` returns the balance per currency and chain across all wallets, never printing balances (WAL-04).
 - `Wallets.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's wallets a page at a time or through iterators, never printing balances (WAL-03).
 - `Wallets.ListHistory` and `AllHistory` return a wallet's deposits, withdrawals and returns with an optional time window, never printing amounts (WAL-05).
+- `VirtualAccounts.Create` creates a virtual account with source currency, destination and developer fee or fee config, and returns deposit instructions for every currency without ever printing them (VAC-01).

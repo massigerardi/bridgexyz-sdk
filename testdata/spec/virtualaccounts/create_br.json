@@ -1,0 +1,18 @@
+{
+  "id": "59waova4hbt1vhabj3jo7don6j1mj5peq8i8rhc5l1",
+  "status": "activated",
+  "developer_fee_percent": "0.1",
+  "source_deposit_instructions": {
+    "currency": "brl",
+    "payment_rails": [
+      "pix"
+    ],
+    "br_code": "X1",
+    "account_holder_name": "X2"
+  },
+  "destination": {
+    "currency": "usdc",
+    "payment_rail": "base",
+    "address": "0xdeadbeef"
+  }
+}
