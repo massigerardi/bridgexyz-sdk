@@ -59,3 +59,4 @@ All notable changes to this project are documented in this file. The format is b
 - `CreateBusinessParams` covers every property of Bridge's business payload, including KYB questionnaire answers as open enums, publicly traded listings, regulated activity and verification timestamps (CUS-12).
 - `KYCLinks.List` and `KYCLinks.All` list and iterate KYC links by customer or email (KYC-03).
 - List pages (`shared.Page[T]`) log their count and each item through the item's own `LogValue`, so `customers`, `associatedpersons` and `kyclinks` list pages never print PII under slog's JSON handler (T-03-48).
+- The fixture scrub tool keeps account enum values, fee percentages and alpha-3 country codes, and the leak scan catches account owner, holder, beneficiary, sender, originator and recipient names (FND-22).

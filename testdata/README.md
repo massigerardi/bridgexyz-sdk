@@ -90,9 +90,14 @@ string into a placeholder (`X<n>`, or `bridge_<key>_X<n>` for ids). Onboarding
 enum and requirement names (ToS status, capability states, requirement lists
 and an endorsement's `name`) are kept only when they are lowercase identifiers
 such as `sanctions_screen`; any other string under those keys becomes a
-placeholder. Capitalized words inside a `message` are replaced unless they
-start a sentence, so a name that starts a sentence survives. Scrubbed files are
-never edited by hand: fix the rule in the tool and run it again.
+placeholder. Account enums (`account_type`, `account_owner_type`,
+`checking_or_savings`, `deactivation_reason`, `match_level` and
+`document_type`) are likewise kept only as lowercase identifiers, values under
+keys ending in `_percent` are kept, and `country` is kept only as an upper-case
+ISO 3166-1 alpha-3 code such as `DEU`. Capitalized words inside a `message`
+are replaced unless they start a sentence, so a name that starts a sentence
+survives. Scrubbed files are never edited by hand: fix the rule in the tool
+and run it again.
 
 In the commands below, `$BLINX` is the root of a Blinx checkout.
 
@@ -103,7 +108,9 @@ walks this folder, skipping only this README. It fails on emails (except the
 `example.invalid` and `example.com` domains), `sk-` or `sk_` tokens, UUIDs,
 `0x` wallet addresses, JSON strings of 6 to 17 digits and, under `sandbox/`
 and `errors/`, unscrubbed Bridge-style ids, personal names in name fields
-(`first_name`, `full_name`, `business_legal_name` and the like) and
+(`first_name`, `full_name`, `business_legal_name` and the like, and the
+account owner, holder, beneficiary, sender, originator and recipient name
+fields such as `account_owner_name` and `bank_beneficiary_name`) and
 capitalized words inside a `message` after a lowercase letter, comma,
 semicolon or colon. An exception needs an entry in the test's
 `leakAllowances` list with a non-empty reason.
