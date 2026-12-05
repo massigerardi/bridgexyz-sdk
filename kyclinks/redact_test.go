@@ -74,10 +74,22 @@ func TestRedactLink(t *testing.T) {
 	if !shared.AttachRawJSON(&link, []byte(`{"unmodelled":"RAW-SENTINEL"}`)) {
 		t.Fatal("AttachRawJSON(&link) = false, want true")
 	}
-	nested := struct{ L kyclinks.KYCLink }{L: link}
-	assertRedacted(t, link, &link, kyclinks.KYCLink{}, nested,
+	sentinels := []string{
 		"NAME-SENTINEL", "EMAIL-SENTINEL", "KYC-URL-SENTINEL", "TOS-URL-SENTINEL",
-		"DEVELOPER-REASON-SENTINEL", "REASON-SENTINEL", "RAW-SENTINEL")
+		"DEVELOPER-REASON-SENTINEL", "REASON-SENTINEL", "RAW-SENTINEL",
+	}
+	nested := struct{ L kyclinks.KYCLink }{L: link}
+	assertRedacted(t, link, &link, kyclinks.KYCLink{}, nested, sentinels...)
+
+	// A list page logs each item through its own LogValue, so no output
+	// leaks, slog-json included.
+	page := shared.Page[kyclinks.KYCLink]{Count: 1, Data: []kyclinks.KYCLink{link}}
+	pages := map[string]any{"page": page, "page pointer": &page}
+	for _, name := range slices.Sorted(maps.Keys(pages)) {
+		if leaking := leakingOutputs(pages[name], sentinels...); len(leaking) > 0 {
+			t.Errorf("%s leaks under %v", name, leaking)
+		}
+	}
 	if leaking := leakingOutputs(nested, "RAW-SENTINEL"); len(leaking) > 0 {
 		t.Errorf("nested leaks the raw bytes under %v", leaking)
 	}
