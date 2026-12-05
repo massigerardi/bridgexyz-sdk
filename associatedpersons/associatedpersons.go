@@ -26,8 +26,9 @@ func NewService(client *transport.Client) *Service {
 // A retry must reuse the same key and the same params. Create never modifies
 // *params.
 //
-// The ownership, control and signer flags are always sent, false included
-// (CD-40).
+// The ownership, control and signer flags are always sent, false included.
+// Bridge refuses a person whose three flags are all false with a 400
+// invalid_parameters; Create does not check this itself (CD-40).
 //
 // Before any request, a blank customerID, ".", ".." or an id containing "/"
 // returns *shared.ValidationError for customer_id, and nil params or params

@@ -30,8 +30,9 @@ func sandboxBusinessCustomer(t *testing.T, client *transport.Client) string {
 	return created.ID
 }
 
-// sandboxCreatePerson adds a test associated person with all three flags
-// false to customerID and returns it.
+// sandboxCreatePerson adds a test associated person to customerID and returns
+// it. HasOwnership is true and HasControl and IsSigner are an explicit false:
+// Bridge refuses a create with all three flags false (CD-40).
 func sandboxCreatePerson(t *testing.T, service *associatedpersons.Service, customerID string) *associatedpersons.AssociatedPerson {
 	t.Helper()
 	params := &associatedpersons.CreateParams{
@@ -49,6 +50,7 @@ func sandboxCreatePerson(t *testing.T, service *associatedpersons.Service, custo
 		IdentifyingInformation: []shared.IdentifyingInformation{
 			{Type: shared.IdentificationTypeSSN, IssuingCountry: "USA", Number: "123-45-6789"},
 		},
+		HasOwnership: true,
 	}
 	person, err := service.Create(t.Context(), customerID, params, sandboxtest.IdempotencyKey(t))
 	if err != nil {

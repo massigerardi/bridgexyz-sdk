@@ -17,8 +17,11 @@ func TestSandboxCreatePerson(t *testing.T) {
 	if person.ID == "" {
 		t.Error("ID is empty, want the created person's id")
 	}
-	flags := map[string]*bool{"HasOwnership": person.HasOwnership, "HasControl": person.HasControl, "IsSigner": person.IsSigner}
-	for name, flag := range flags {
+	if person.HasOwnership == nil || !*person.HasOwnership {
+		t.Errorf("HasOwnership is not a non-nil true in %s", person)
+	}
+	falseFlags := map[string]*bool{"HasControl": person.HasControl, "IsSigner": person.IsSigner}
+	for name, flag := range falseFlags {
 		if flag == nil || *flag {
 			t.Errorf("%s is not a non-nil false in %s", name, person)
 		}
