@@ -59,3 +59,4 @@ All notable changes to this project are documented in this file. The format is b
 - `CreateBusinessParams` covers every property of Bridge's business payload, including KYB questionnaire answers as open enums, publicly traded listings, regulated activity and verification timestamps (CUS-12).
 - `KYCLinks.List` and `KYCLinks.All` list and iterate KYC links by customer or email (KYC-03).
 - List pages (`shared.Page[T]`) log their count and each item through the item's own `LogValue`, so `customers`, `associatedpersons` and `kyclinks` list pages never print PII under slog's JSON handler (T-03-48).
+- The sandbox approved customer helper creates its customer with a residential address, so account sandbox tests can run on it (FND-21).

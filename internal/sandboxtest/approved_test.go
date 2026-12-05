@@ -30,8 +30,9 @@ const (
 	simulateFixture   = "sandbox/customers/simulate_kyc_approval.json"
 )
 
-// approveBody is the exact D-13 create body for approveEmail.
-const approveBody = `{"type":"individual","first_name":"Sandbox","last_name":"Tester","email":"` + approveEmail + `","endorsements":["base"]}`
+// approveBody is the exact create body for approveEmail: the D-13 individual
+// plus a residential address (FND-21).
+const approveBody = `{"type":"individual","first_name":"Sandbox","last_name":"Tester","email":"` + approveEmail + `","residential_address":{"street_line_1":"1 Test Street","city":"San Francisco","subdivision":"CA","postal_code":"94105","country":"USA"},"endorsements":["base"]}`
 
 // approveRoutes returns the create and simulate routes plus a GET of the
 // customer serving getFixture.

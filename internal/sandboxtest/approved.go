@@ -30,15 +30,21 @@ var (
 	approvedID string
 	// approvedErr is the cached failure of the first attempt.
 	approvedErr error //nolint:errname // the cached first-attempt result, not a sentinel
+	// approvedCustomerAddress is the US address shape the Phase 3 sandbox
+	// customer create accepted. External account create refuses a customer
+	// without an address with missing_address_data (CD-46).
+	approvedCustomerAddress = shared.Address{StreetLine1: "1 Test Street", City: "San Francisco", Subdivision: "CA", PostalCode: "94105", Country: "USA"}
 )
 
-// approvedCustomerBody is the minimal individual the helper creates (D-13).
+// approvedCustomerBody is the individual the helper creates: the minimal D-13
+// individual plus a residential address (FND-21, CD-46).
 type approvedCustomerBody struct {
-	Type         string   `json:"type"`
-	FirstName    string   `json:"first_name"`
-	LastName     string   `json:"last_name"`
-	Email        string   `json:"email"`
-	Endorsements []string `json:"endorsements"`
+	Type               string         `json:"type"`
+	FirstName          string         `json:"first_name"`
+	LastName           string         `json:"last_name"`
+	Email              string         `json:"email"`
+	ResidentialAddress shared.Address `json:"residential_address"`
+	Endorsements       []string       `json:"endorsements"`
 }
 
 // customerStatus holds the only customer fields the helper reads.
@@ -48,8 +54,9 @@ type customerStatus struct {
 }
 
 // ApprovedCustomer returns the id of a KYC-approved sandbox customer (status
-// active). There is one per test binary: it is created on first use and left
-// in the sandbox, identifiable by its sdk-test- email.
+// active) with a US residential address and only the base endorsement. There
+// is one per test binary: it is created on first use and left in the sandbox,
+// identifiable by its sdk-test- email.
 //
 // The helper skips the test without BRIDGE_SANDBOX=1 or
 // BRIDGE_SANDBOX_WRITE=1. A failed first attempt is cached and fails every
@@ -70,12 +77,12 @@ func ApprovedCustomer(t *testing.T) string {
 	return approvedID
 }
 
-// approve creates the D-13 individual with createKey, simulates its KYC
-// approval with simulateKey and reads it back up to attempts times, delay
-// apart, until its status is exactly active. It returns the customer id.
-// Errors never contain email or the keys.
+// approve creates the D-13 individual plus a residential address with
+// createKey, simulates its KYC approval with simulateKey and reads it back up
+// to attempts times, delay apart, until its status is exactly active. It
+// returns the customer id. Errors never contain email or the keys.
 func approve(ctx context.Context, client *transport.Client, email string, createKey, simulateKey shared.IdempotencyKey, attempts int, delay time.Duration) (string, error) {
-	body := approvedCustomerBody{Type: "individual", FirstName: "Sandbox", LastName: "Tester", Email: email, Endorsements: []string{"base"}}
+	body := approvedCustomerBody{Type: "individual", FirstName: "Sandbox", LastName: "Tester", Email: email, ResidentialAddress: approvedCustomerAddress, Endorsements: []string{"base"}}
 	var created customerStatus
 	if err := client.Post(ctx, "/customers", createKey, body, &created); err != nil {
 		return "", fmt.Errorf("bridge: sandbox approved customer: create: %w", err)
