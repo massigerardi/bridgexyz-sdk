@@ -46,6 +46,26 @@ func (s Status) IsKnown() bool {
 	return false
 }
 
+// IsTerminal reports whether s is StatusActive, StatusRejected or
+// StatusOffboarded. Terminal means the onboarding outcome is reached, so
+// polling can stop. It is not permanent: Bridge can later pause or offboard
+// an active customer. StatusPaused and StatusDepositsRestricted are not
+// terminal because Bridge can lift them, and unknown values are never
+// terminal.
+//
+// IsTerminal is not an access or approval check: it is also true for
+// StatusRejected and StatusOffboarded. Only StatusActive means the customer
+// is approved. The KYC equivalent is shared.KYCStatus, where approval reads
+// "approved" (CD-32).
+func (s Status) IsTerminal() bool {
+	switch s {
+	case StatusActive, StatusRejected, StatusOffboarded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Type is a customer's type. It is an open enum: values the SDK does not name
 // decode without error and report IsKnown false.
 type Type string
