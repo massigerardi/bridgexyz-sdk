@@ -50,3 +50,4 @@ All notable changes to this project are documented in this file. The format is b
 - `customers.Status.IsTerminal()` reports that a customer's onboarding reached an outcome (active, rejected or offboarded), matching `shared.KYCStatus.IsTerminal()`; only `StatusActive` and `KYCStatusApproved` mean approved (CUS-09).
 - `Customers.GetKYCLink` returns a customer's hosted KYC link with optional endorsement, redirect URI and dedicated parameters (CUS-07).
 - `CreateIndividualParams` covers every property of Bridge's individual payload, including transliterated names and address, questionnaire answers as open enums, nationalities, place of birth, liveness selfies and verification timestamps (CUS-10).
+- `AssociatedPersons.List` lists a business customer's associated persons (APR-01).
