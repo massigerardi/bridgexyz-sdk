@@ -95,7 +95,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### External Accounts
 
-- [ ] **EXT-01**: Developer can create an external account (`POST /customers/{id}/external_accounts`, required key) for every account type in the current spec: `us`, `iban`, `swift`, `clabe`, `pix` (key or BR code), `gb`, `bre_b`, `co_bank_transfer`. Each type has its own params, and `Validate()` checks the per-type required fields.
+- [x] **EXT-01**: Developer can create an external account (`POST /customers/{id}/external_accounts`, required key) for every account type in the current spec: `us`, `iban`, `swift`, `clabe`, `pix` (key or BR code), `gb`, `bre_b`, `co_bank_transfer`. Each type has its own params, and `Validate()` checks the per-type required fields.
 - [ ] **EXT-02**: Developer can get an external account (`GET /customers/{id}/external_accounts/{eaId}`), with `active` and `deactivation_reason` decoded and full account numbers never stored or printed by the SDK.
 - [ ] **EXT-03**: Developer can list a customer's external accounts and all external accounts across customers with cursor params (`GET /customers/{id}/external_accounts`, `GET /external_accounts`), with `All` iterators.
 - [ ] **EXT-04**: Developer can update an external account's account and address details (`PUT /customers/{id}/external_accounts/{eaId}`) with partial update params.
@@ -293,7 +293,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | KYC-01 | Phase 3 | Complete |
 | KYC-02 | Phase 3 | Complete |
 | KYC-03 | Phase 3 | Complete |
-| EXT-01 | Phase 4 | Pending |
+| EXT-01 | Phase 4 | Complete |
 | EXT-02 | Phase 4 | Pending |
 | EXT-03 | Phase 4 | Pending |
 | EXT-04 | Phase 4 | Pending |
