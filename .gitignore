@@ -7,3 +7,4 @@ CLAUDE.md
 !.env.test.example
 /.planning/state.json
 testdata/webhook/test_key.pem
+.planning/research/.cache
