@@ -69,6 +69,10 @@ type ExternalAccount struct {
 	CreatedAt shared.Timestamp `json:"created_at"`
 	// UpdatedAt is when the account was last updated.
 	UpdatedAt shared.Timestamp `json:"updated_at"`
+	// AccountVerification is the state of the account name check. It is set
+	// once a check has started, through Verify or, for clabe, pix and bre_b
+	// accounts, by Bridge itself at create (CD-1). It is never printed.
+	AccountVerification *AccountVerification `json:"account_verification,omitempty"`
 	// US is the detail of a "us" account.
 	US *USAccount `json:"-"`
 	// IBAN is the detail of an "iban" account.
