@@ -20,7 +20,7 @@ func NewService(client *transport.Client) *Service {
 }
 
 // CreateParams is the body of a customer create. It is implemented only by
-// *CreateIndividualParams (and later *CreateBusinessParams). The SDK writes
+// *CreateIndividualParams and *CreateBusinessParams. The SDK writes
 // the body's "type" itself from the params type, so a caller cannot send a
 // type that differs from the params.
 type CreateParams interface {
