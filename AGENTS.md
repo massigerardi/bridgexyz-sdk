@@ -296,7 +296,8 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
 - Idempotency keys come from `sandboxtest.IdempotencyKey(t)` and emails from
   `sandboxtest.UniqueEmail(t)`.
 - `sandboxtest.ApprovedCustomer(t)` returns the id of a KYC-approved customer
-  (status `active`), created once per test binary and cached. It needs
+  (status `active`) with a US residential address and only the `base`
+  endorsement, created once per test binary and cached. It needs
   `BRIDGE_SANDBOX_WRITE=1`. Tests that change customer state create their own
   customer.
 - `sandboxtest.FundedWallet(t)` returns a `sandboxtest.Wallet{CustomerID, ID}`:
