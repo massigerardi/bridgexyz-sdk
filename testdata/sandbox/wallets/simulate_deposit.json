@@ -1,0 +1,42 @@
+{
+  "address": "X1",
+  "balances": [
+    {
+      "balance": "0.0",
+      "chain": "ethereum",
+      "contract_address": "X2",
+      "currency": "eurc"
+    },
+    {
+      "balance": "0.0",
+      "chain": "ethereum",
+      "contract_address": "X3",
+      "currency": "pyusd"
+    },
+    {
+      "balance": "0.0",
+      "chain": "ethereum",
+      "contract_address": "X4",
+      "currency": "usdb"
+    },
+    {
+      "balance": "25.0",
+      "chain": "ethereum",
+      "contract_address": "X5",
+      "currency": "usdc"
+    },
+    {
+      "balance": "0.0",
+      "chain": "ethereum",
+      "contract_address": "X6",
+      "currency": "usdt"
+    }
+  ],
+  "chain": "ethereum",
+  "created_at": "2026-11-03T13:03:06.342Z",
+  "customer_id": "bridge_customer_id_X7",
+  "id": "bridge_id_X8",
+  "name": null,
+  "tags": [],
+  "updated_at": "2026-11-03T13:03:06.342Z"
+}
