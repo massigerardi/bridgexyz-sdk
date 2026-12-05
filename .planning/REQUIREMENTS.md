@@ -80,7 +80,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 - [x] **APR-01**: Developer can list a business customer's associated persons (`GET /customers/{id}/associated_persons`, a `{data}` envelope with no cursor).
 - [x] **APR-02**: Developer can create an associated person (`POST /customers/{id}/associated_persons`, required key) with ownership, control and signer flags. `false` booleans are always sent.
-- [ ] **APR-03**: Developer can get an associated person, either scoped to a customer (`GET /customers/{id}/associated_persons/{apId}`) or by id alone (`GET /associated_persons/{apId}`).
+- [x] **APR-03**: Developer can get an associated person, either scoped to a customer (`GET /customers/{id}/associated_persons/{apId}`) or by id alone (`GET /associated_persons/{apId}`).
 - [ ] **APR-04**: Developer can update any subset of an associated person's fields, either customer-scoped or top-level (`PUT /customers/{id}/associated_persons/{apId}`, `PUT /associated_persons/{apId}`). The update type is partial even though the spec reuses the full schema, because the sandbox accepts partial updates.
 - [ ] **APR-05**: Developer can delete an associated person, either customer-scoped or top-level (`DELETE /customers/{id}/associated_persons/{apId}`, `DELETE /associated_persons/{apId}`).
 
@@ -280,7 +280,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CUS-12 | Phase 3 | Pending |
 | APR-01 | Phase 3 | Complete |
 | APR-02 | Phase 3 | Complete |
-| APR-03 | Phase 3 | Pending |
+| APR-03 | Phase 3 | Complete |
 | APR-04 | Phase 3 | Pending |
 | APR-05 | Phase 3 | Pending |
 | KYC-01 | Phase 3 | Complete |
