@@ -292,6 +292,10 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   every state-changing test.
 - Idempotency keys come from `sandboxtest.IdempotencyKey(t)` and emails from
   `sandboxtest.UniqueEmail(t)`.
+- `sandboxtest.ApprovedCustomer(t)` returns the id of a KYC-approved customer
+  (status `active`), created once per test binary and cached. It needs
+  `BRIDGE_SANDBOX_WRITE=1`. Tests that change customer state create their own
+  customer.
 - Credentials come from the environment or `.env.test`; the environment wins.
 - With `BRIDGE_SANDBOX=1`, a missing or non-`sk-test` `BRIDGE_API_KEY` fails
   the test instead of skipping it. The gate flags are read from the
