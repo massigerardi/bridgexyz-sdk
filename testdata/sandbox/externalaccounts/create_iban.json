@@ -1,0 +1,28 @@
+{
+  "account_name": null,
+  "account_owner_country": "X1",
+  "account_owner_name": "X2",
+  "account_owner_type": "business",
+  "account_type": "iban",
+  "active": true,
+  "address": {
+    "city": "X3",
+    "country": "DEU",
+    "postal_code": "X4",
+    "street_line_1": "X5"
+  },
+  "bank_name": null,
+  "business_name": "X2",
+  "created_at": "2026-10-27T05:33:58.086Z",
+  "currency": "eur",
+  "customer_id": "bridge_customer_id_X6",
+  "first_name": null,
+  "iban": {
+    "bic": "X7",
+    "country": "DEU",
+    "last_4": "3391"
+  },
+  "id": "bridge_id_X8",
+  "last_name": null,
+  "updated_at": "2026-10-27T05:33:58.585Z"
+}

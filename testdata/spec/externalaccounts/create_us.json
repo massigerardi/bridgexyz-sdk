@@ -1,0 +1,18 @@
+{
+  "id": "ea_123",
+  "account_type": "us",
+  "currency": "usd",
+  "customer_id": "cust_123",
+  "account_owner_name": "John Doe",
+  "bank_name": "Wells Fargo",
+  "last_4": "1111",
+  "active": true,
+  "beneficiary_address_valid": true,
+  "account": {
+    "last_4": "1111",
+    "routing_number": "121000248",
+    "checking_or_savings": "checking"
+  },
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}

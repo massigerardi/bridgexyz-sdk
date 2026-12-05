@@ -1,0 +1,27 @@
+{
+  "account": {
+    "last_4": "6945",
+    "sort_code": "X1"
+  },
+  "account_name": null,
+  "account_owner_country": "X2",
+  "account_owner_name": "X3",
+  "account_owner_type": "business",
+  "account_type": "gb",
+  "active": true,
+  "address": {
+    "city": "X4",
+    "country": "GBR",
+    "postal_code": "X5",
+    "street_line_1": "X6"
+  },
+  "bank_name": null,
+  "business_name": "X3",
+  "created_at": "2026-10-27T05:33:55.602Z",
+  "currency": "gbp",
+  "customer_id": "bridge_customer_id_X7",
+  "first_name": null,
+  "id": "bridge_id_X8",
+  "last_name": null,
+  "updated_at": "2026-10-27T05:33:56.082Z"
+}
