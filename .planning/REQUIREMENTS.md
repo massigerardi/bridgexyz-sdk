@@ -101,7 +101,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **EXT-04**: Developer can update an external account's account and address details (`PUT /customers/{id}/external_accounts/{eaId}`) with partial update params.
 - [x] **EXT-05**: Developer can delete an external account (`DELETE /customers/{id}/external_accounts/{eaId}`).
 - [x] **EXT-06**: Developer can deactivate and reactivate an external account (`POST …/deactivate`, `POST …/reactivate`, both bodiless and keyed).
-- [ ] **EXT-07**: Developer can ask for an external account name check (`POST …/verify`), which is keyless and bodiless by construction. A 409 while a check is running surfaces as `IsConflict`.
+- [x] **EXT-07**: Developer can ask for an external account name check (`POST …/verify`), which is keyless and bodiless by construction. A 409 while a check is running surfaces as `IsConflict`.
 
 ### Wallets
 
@@ -299,7 +299,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXT-04 | Phase 4 | Complete |
 | EXT-05 | Phase 4 | Complete |
 | EXT-06 | Phase 4 | Complete |
-| EXT-07 | Phase 4 | Pending |
+| EXT-07 | Phase 4 | Complete |
 | WAL-01 | Phase 4 | Complete |
 | WAL-02 | Phase 4 | Pending |
 | WAL-03 | Phase 4 | Pending |
