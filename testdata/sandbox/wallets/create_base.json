@@ -1,0 +1,30 @@
+{
+  "address": "X1",
+  "balances": [
+    {
+      "balance": "0.0",
+      "chain": "base",
+      "contract_address": "X2",
+      "currency": "eurc"
+    },
+    {
+      "balance": "0.0",
+      "chain": "base",
+      "contract_address": "X3",
+      "currency": "usdb"
+    },
+    {
+      "balance": "0.0",
+      "chain": "base",
+      "contract_address": "X4",
+      "currency": "usdc"
+    }
+  ],
+  "chain": "base",
+  "created_at": "2026-10-30T16:20:35.579Z",
+  "customer_id": "bridge_customer_id_X5",
+  "id": "bridge_id_X6",
+  "name": null,
+  "tags": [],
+  "updated_at": "2026-10-30T16:20:35.579Z"
+}
