@@ -68,3 +68,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's external accounts a page at a time or through iterators (EXT-03).
 - `ExternalAccounts.Delete` deletes an external account (EXT-05).
 - `ExternalAccounts.Deactivate` and `Reactivate` pause and resume an external account's use for payouts (EXT-06).
+- `Wallets.SimulateDeposit` credits a sandbox wallet with test funds and is refused on a live client (WAL-06).
