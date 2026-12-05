@@ -1,10 +1,13 @@
 package wallets_test
 
 import (
+	"bytes"
 	"fmt"
 	"log/slog"
 	"maps"
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/shopspring/decimal"
@@ -102,5 +105,36 @@ func assertLogKeys(t *testing.T, value slog.Value, keys ...string) {
 	}
 	if !slices.Equal(got, keys) {
 		t.Errorf("LogValue() keys = %v, want %v", got, keys)
+	}
+}
+
+func TestListLogsSafely(t *testing.T) {
+	service, _ := newService(t, listRoutes(listFixture))
+	page, err := service.List(t.Context(), listCustomerID, wallets.ListParams{})
+	if err != nil {
+		t.Fatalf("List: %v", err)
+	}
+
+	var output bytes.Buffer
+	slog.New(slog.NewJSONHandler(&output, nil)).Info("listed", "page", page)
+	logged := output.String()
+	for _, key := range []string{`"balances"`, `"balance"`} {
+		if strings.Contains(logged, key) {
+			t.Errorf("log contains the key %s", key)
+		}
+	}
+	for _, item := range decodeListFixture(t, listFixture).items {
+		for _, shown := range []string{`"id":"` + item.ID + `"`, `"chain":"` + item.Chain + `"`} {
+			if !strings.Contains(logged, shown) {
+				t.Errorf("log does not show %s", shown)
+			}
+		}
+		for _, balance := range item.Balances {
+			// Scrubbed values such as X2 are substrings of scrubbed ids such
+			// as bridge_id_X22, so match them as whole JSON strings.
+			if strings.Contains(logged, strconv.Quote(balance.ContractAddress)) {
+				t.Errorf("log shows the contract address %q", balance.ContractAddress)
+			}
+		}
 	}
 }

@@ -73,3 +73,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.Verify` starts an account name check with no key or body, returns the verification result, and reports a running check as `IsConflict` (EXT-07).
 - `Wallets.Get` and `Wallets.GetByID` return a wallet with its live balances as `Amount` (WAL-02).
 - `Wallets.GetTotalBalances` returns the balance per currency and chain across all wallets, never printing balances (WAL-04).
+- `Wallets.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's wallets a page at a time or through iterators, never printing balances (WAL-03).

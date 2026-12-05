@@ -3,9 +3,11 @@ package wallets
 import "github.com/massigerardi/bridge-sdk/shared"
 
 // Wallet is a Bridge custodial wallet. It covers the spec schemas
-// CreateBridgeWalletResponse and BridgeWalletWithBalances. On create,
-// customer_id, name, tags and balances were observed in sandbox on 2026-10-30
-// although the spec's create response lacks them (CD-56).
+// CreateBridgeWalletResponse, BridgeWalletWithBalances and BridgeWallet, the
+// list item. On create, customer_id, name, tags and balances were observed in
+// sandbox on 2026-10-30 although the spec's create response lacks them
+// (CD-56). List items carry them too in the sandbox although the spec's
+// BridgeWallet lacks them (CD-58).
 //
 // String, GoString, Format and LogValue show only ID, CustomerID, Chain and
 // Address, never the name, tags, balances, timestamps or raw bytes. RawJSON
