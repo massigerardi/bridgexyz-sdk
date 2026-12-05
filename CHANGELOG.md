@@ -45,3 +45,4 @@ All notable changes to this project are documented in this file. The format is b
 - `KYCLinks.Get` reads a KYC link by id with its KYC and ToS statuses (KYC-02).
 - `Customers.List` and `Customers.All` list and iterate customers, optionally by email, with Bridge's cursor rules (CUS-03).
 - `Customers.Get` returns a customer with its status, endorsements and their requirements, deprecated fields and sandbox-observed fields, and never prints its ToS link, addresses or associated persons' emails (CUS-02).
+- `Customers.CreateTosLink` and `Customers.GetTosAcceptanceLink` return ToS links as a `Link` that never prints its URL (CUS-06).
