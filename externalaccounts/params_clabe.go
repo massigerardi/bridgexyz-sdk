@@ -4,7 +4,10 @@ import "github.com/massigerardi/bridge-sdk/shared"
 
 // CLABEParams creates a Mexican CLABE account reached over SPEI. It covers the
 // spec schema CreateExternalAccountClabeInput; the SDK sends account_type
-// "clabe" and currency "mxn". AccountOwnerName and CLABE are required.
+// "clabe" and currency "mxn". AccountOwnerName and CLABE are required. Bridge
+// refuses the create with 403 missing_required_endorsements unless the
+// customer has the spei endorsement, observed in sandbox on 2026-12-05
+// (CD-49).
 //
 // CLABEParams carries PII. Every fmt verb prints
 // externalaccounts.CLABEParams{[REDACTED]} and slog prints the same. Its JSON

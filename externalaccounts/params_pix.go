@@ -4,7 +4,10 @@ import "github.com/massigerardi/bridge-sdk/shared"
 
 // PixKeyParams creates a Brazilian Pix account from a Pix key. It covers the
 // spec schema CreateExternalAccountPixKeyInput; the SDK sends account_type
-// "pix" and currency "brl". AccountOwnerName and PixKey are required.
+// "pix" and currency "brl". AccountOwnerName and PixKey are required. Bridge
+// refuses the create with 403 missing_required_endorsements unless the
+// customer has the pix_offramp endorsement, observed in sandbox on 2026-12-05
+// (CD-49).
 //
 // PixKeyParams carries PII. Every fmt verb prints
 // externalaccounts.PixKeyParams{[REDACTED]} and slog prints the same. Its
@@ -63,7 +66,10 @@ func (p *PixKeyParams) createBody() any {
 // PixBRCodeParams creates a Brazilian Pix account from a BR code (Pix copia e
 // cola). It covers the spec schema CreateExternalAccountBrCodeInput; the SDK
 // sends account_type "pix" and currency "brl". AccountOwnerName and BRCode
-// are required.
+// are required. Like PixKeyParams it needs the pix_offramp endorsement, and
+// Bridge refuses a BR code with a fixed transaction amount, such as the spec's
+// own example, with 400 invalid_parameters on br_code, observed in sandbox on
+// 2026-12-05 (CD-49).
 //
 // PixBRCodeParams carries PII. Every fmt verb prints
 // externalaccounts.PixBRCodeParams{[REDACTED]} and slog prints the same. Its

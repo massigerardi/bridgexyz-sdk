@@ -4,8 +4,10 @@ import "github.com/massigerardi/bridge-sdk/shared"
 
 // BreBParams creates a Colombian Bre-B account. It covers the spec schema
 // CreateExternalAccountBreBInput; the SDK sends account_type "bre_b" and
-// currency "cop". AccountOwnerName and Account are required. The spec says
-// Bridge requires the customer's cop endorsement.
+// currency "cop". AccountOwnerName and Account are required. Bridge refuses
+// the create with 403 missing_required_endorsements unless the customer has
+// the cop endorsement, as the spec says, observed in sandbox on 2026-12-05
+// (CD-49).
 //
 // BreBParams carries PII. Every fmt verb prints
 // externalaccounts.BreBParams{[REDACTED]} and slog prints the same. Its JSON

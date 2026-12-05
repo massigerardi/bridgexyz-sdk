@@ -6,8 +6,9 @@ import "github.com/massigerardi/bridge-sdk/shared"
 // transfer. It covers the spec schema
 // CreateExternalAccountCoBankTransferInput; the SDK sends account_type
 // "co_bank_transfer" and currency "cop". AccountOwnerName and every field of
-// Account are required. The spec says Bridge requires the customer's cop
-// endorsement.
+// Account are required. Bridge refuses the create with 403
+// missing_required_endorsements unless the customer has the cop endorsement,
+// as the spec says, observed in sandbox on 2026-12-05 (CD-49).
 //
 // COBankTransferParams carries PII. Every fmt verb prints
 // externalaccounts.COBankTransferParams{[REDACTED]} and slog prints the same.

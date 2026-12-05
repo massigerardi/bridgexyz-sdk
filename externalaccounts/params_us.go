@@ -16,7 +16,10 @@ import "github.com/massigerardi/bridge-sdk/shared"
 type USParams struct {
 	// AccountOwnerName is the name of the account holder.
 	AccountOwnerName string `json:"account_owner_name"`
-	// BankName is the optional name of the bank, such as "Chase".
+	// BankName is the optional name of the bank, such as "Chase". Bridge
+	// requires it when it cannot name the bank from the routing number:
+	// observed in sandbox on 2026-12-05 for routing number 021000021, refused
+	// with 400 invalid_parameters on bank_name (CD-48).
 	BankName string `json:"bank_name,omitempty"`
 	// Address is the beneficiary's address. It is required: Bridge refuses a
 	// US account without one. Street line 1, city and country are checked.

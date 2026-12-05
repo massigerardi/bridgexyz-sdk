@@ -4,7 +4,12 @@ import "github.com/massigerardi/bridge-sdk/shared"
 
 // GBParams creates a UK bank account reached over Faster Payments. It covers
 // the spec schema CreateExternalAccountFPSInput; the SDK sends account_type
-// "gb" and currency "gbp". AccountOwnerName and Account are required.
+// "gb" and currency "gbp". AccountOwnerName and Account are required. Bridge
+// refuses the create with 403 missing_required_endorsements unless the
+// customer has the faster_payments endorsement, and with 400
+// invalid_parameters when OwnerDetails.AccountOwnerType is missing, though the
+// spec marks it optional; both observed in sandbox on 2026-12-05 (CD-49).
+// Validate does not require AccountOwnerType here.
 //
 // GBParams carries PII. Every fmt verb prints
 // externalaccounts.GBParams{[REDACTED]} and slog prints the same. Its JSON
@@ -16,7 +21,8 @@ type GBParams struct {
 	BankName string `json:"bank_name,omitempty"`
 	// Address is the optional address of the beneficiary.
 	Address *shared.Address `json:"address,omitempty"`
-	// OwnerDetails says who owns the account. It is optional.
+	// OwnerDetails says who owns the account. Bridge requires its
+	// AccountOwnerType (CD-49).
 	OwnerDetails
 	// Account holds the account number and sort code.
 	Account GBAccountInput `json:"account"`

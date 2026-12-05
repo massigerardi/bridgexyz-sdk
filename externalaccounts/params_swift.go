@@ -13,7 +13,10 @@ const messageLegalIdentifierLength = "must be 4 to 35 characters"
 // SWIFTParams creates a bank account anywhere in the world reached over SWIFT.
 // It covers the spec schema CreateExternalAccountSwiftInput; the SDK sends
 // account_type "swift" and currency "usd". AccountOwnerName,
-// OwnerDetails.AccountOwnerType and Account are required.
+// OwnerDetails.AccountOwnerType and Account are required. Bridge enables SWIFT
+// per developer account: the sandbox refused every swift create with 400
+// invalid_parameters on account_type, observed in sandbox on 2026-12-05
+// (CD-70).
 //
 // SWIFTParams carries PII. Every fmt verb prints
 // externalaccounts.SWIFTParams{[REDACTED]} and slog prints the same. Its JSON
@@ -23,7 +26,10 @@ type SWIFTParams struct {
 	AccountOwnerName string `json:"account_owner_name"`
 	// BankName is the optional name of the bank.
 	BankName string `json:"bank_name,omitempty"`
-	// Address is the optional address of the beneficiary.
+	// Address is the address of the beneficiary. The spec marks it optional,
+	// but Bridge refused a swift create without one with 400
+	// invalid_parameters on address, observed in sandbox on 2026-12-05
+	// (CD-48). Validate does not check it.
 	Address *shared.Address `json:"address,omitempty"`
 	// OwnerDetails says who owns the account. Its AccountOwnerType is
 	// required.
