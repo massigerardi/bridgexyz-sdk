@@ -63,3 +63,4 @@ All notable changes to this project are documented in this file. The format is b
 - The fixture scrub tool keeps account enum values, fee percentages and alpha-3 country codes, and the leak scan catches account owner, holder, beneficiary, sender, originator and recipient names (FND-22).
 - `shared.Receipt`, `shared.DeveloperRejection` and `shared.TransferRailReference` for virtual account events and transfers, which never print amounts, hashes, URLs, bank details or reference ids, plus `shared.ChainMonad`, `shared.PaymentRailRTP` and `shared.PaymentRailPrefunded` (FND-23).
 - `ExternalAccounts.Create` creates US, IBAN, SWIFT, CLABE, Pix (key and BR code), UK, Bre-B and Colombian bank transfer accounts from one typed params struct each, writes `account_type` and `currency` itself, and never prints account data (EXT-01).
+- `Wallets.Create` creates a custodial wallet on a chain and returns it with balances as `Amount`, never printing them (WAL-01).
