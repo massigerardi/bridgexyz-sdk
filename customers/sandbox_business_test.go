@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/massigerardi/bridge-sdk/associatedpersons"
 	"github.com/massigerardi/bridge-sdk/customers"
 	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
@@ -63,7 +63,7 @@ func TestSandboxCreateBusiness(t *testing.T) {
 		t.Errorf("Status %q is not known", customer.Status)
 	}
 
-	assertSandboxPersonFlags(t, client, customer.ID, sandboxPersonID(t, service, customer))
+	assertSandboxPersonFlags(t, associatedpersons.NewService(client), customer.ID, sandboxPersonID(t, service, customer))
 }
 
 // sandboxPersonID returns the id of the business's only associated person,
@@ -85,18 +85,14 @@ func sandboxPersonID(t *testing.T, service *customers.Service, customer *custome
 	return persons[0].ID
 }
 
-// assertSandboxPersonFlags reads the associated person with a raw GET and
-// fails unless has_ownership is true and has_control and is_signer are an
-// explicit false: Bridge returns omitted flags as null (CD-40).
-func assertSandboxPersonFlags(t *testing.T, client *transport.Client, customerID, personID string) {
+// assertSandboxPersonFlags reads the associated person through
+// AssociatedPersons.Get and fails unless has_ownership is true and has_control
+// and is_signer are an explicit false: Bridge returns omitted flags as null
+// (CD-40).
+func assertSandboxPersonFlags(t *testing.T, service *associatedpersons.Service, customerID, personID string) {
 	t.Helper()
-	var person struct {
-		ID           string `json:"id"`
-		HasOwnership *bool  `json:"has_ownership"`
-		HasControl   *bool  `json:"has_control"`
-		IsSigner     *bool  `json:"is_signer"`
-	}
-	if err := client.Get(t.Context(), "/customers/"+customerID+"/associated_persons/"+personID, nil, &person); err != nil {
+	person, err := service.Get(t.Context(), customerID, personID)
+	if err != nil {
 		t.Fatalf("get associated person: %v", err)
 	}
 	t.Logf("associated person %s", person.ID)
