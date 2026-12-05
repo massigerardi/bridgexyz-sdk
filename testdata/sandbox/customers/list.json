@@ -1,0 +1,2543 @@
+{
+  "count": 6,
+  "data": [
+    {
+      "associated_persons": [
+        {
+          "email": "X1",
+          "id": "bridge_id_X2"
+        },
+        {
+          "email": "X3",
+          "id": "bridge_id_X4"
+        }
+      ],
+      "capabilities": {
+        "payin_crypto": "active",
+        "payin_fiat": "pending",
+        "payout_crypto": "active",
+        "payout_fiat": "pending"
+      },
+      "client_reference_id": "bridge_client_reference_id_X5",
+      "created_at": "2026-10-30T15:58:41.720Z",
+      "email": "X6",
+      "endorsements": [
+        {
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "terms_of_service_v1",
+              "business_name",
+              "business_type",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "tax_identification_number",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "business_ein_verification",
+              "business_registry_verification",
+              "business_website",
+              "business_website_verification",
+              "aiprise_business_registry_verification",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              {
+                "associated_person": "X2",
+                "items": [
+                  "has_control",
+                  "tax_identification_number",
+                  "blocklist_lookup",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "address_of_residence",
+                  "associated_person_relationship",
+                  "date_of_birth",
+                  "valid_date_of_birth",
+                  "database_lookup",
+                  "sanctions_screen",
+                  "adverse_media_screen",
+                  "pep_screen",
+                  "min_age_18",
+                  "selfie_verification",
+                  "has_title"
+                ]
+              },
+              {
+                "associated_person": "X4",
+                "items": [
+                  "tax_identification_number",
+                  "blocklist_lookup",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "address_of_residence",
+                  "associated_person_relationship",
+                  "date_of_birth",
+                  "valid_date_of_birth",
+                  "database_lookup",
+                  "sanctions_screen",
+                  "adverse_media_screen",
+                  "pep_screen",
+                  "min_age_18",
+                  "selfie_verification"
+                ]
+              }
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "sepa",
+          "requirements": {
+            "complete": [
+              "terms_of_service_v2",
+              "business_name",
+              "business_type",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "tax_identification_number",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "business_ein_verification",
+              "business_registry_verification",
+              "business_website",
+              "business_website_verification",
+              "aiprise_business_registry_verification",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              {
+                "associated_person": "X2",
+                "items": [
+                  "has_control",
+                  "tax_identification_number",
+                  "blocklist_lookup",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "address_of_residence",
+                  "associated_person_relationship",
+                  "date_of_birth",
+                  "valid_date_of_birth",
+                  "database_lookup",
+                  "sanctions_screen",
+                  "adverse_media_screen",
+                  "pep_screen",
+                  "min_age_18",
+                  "selfie_verification",
+                  "has_title"
+                ]
+              },
+              {
+                "associated_person": "X4",
+                "items": [
+                  "tax_identification_number",
+                  "blocklist_lookup",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "address_of_residence",
+                  "associated_person_relationship",
+                  "date_of_birth",
+                  "valid_date_of_birth",
+                  "database_lookup",
+                  "sanctions_screen",
+                  "adverse_media_screen",
+                  "pep_screen",
+                  "min_age_18",
+                  "selfie_verification"
+                ]
+              }
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        }
+      ],
+      "first_name": "X7",
+      "future_requirements_due": [],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X8",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "registered_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "rejection_reasons": [],
+      "requirements_due": [
+        "external_account"
+      ],
+      "status": "active",
+      "type": "business",
+      "updated_at": "2026-10-30T16:19:56.022Z"
+    },
+    {
+      "associated_persons": [],
+      "capabilities": {
+        "payin_crypto": "active",
+        "payin_fiat": "active",
+        "payout_crypto": "active",
+        "payout_fiat": "active"
+      },
+      "client_reference_id": null,
+      "created_at": "2026-10-29T14:48:27.883Z",
+      "email": "X11",
+      "endorsements": [
+        {
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "cop",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "faster_payments",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix_offramp",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix_onramp",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "sepa",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "spei",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        }
+      ],
+      "first_name": "X7",
+      "future_requirements_due": [],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X12",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "registered_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "rejection_reasons": [],
+      "requirements_due": [],
+      "status": "active",
+      "type": "business",
+      "updated_at": "2026-10-29T14:55:38.772Z"
+    },
+    {
+      "associated_persons": [],
+      "capabilities": {
+        "payin_crypto": "pending",
+        "payin_fiat": "pending",
+        "payout_crypto": "pending",
+        "payout_fiat": "pending"
+      },
+      "client_reference_id": null,
+      "created_at": "2026-10-29T08:45:39.066Z",
+      "email": "X13",
+      "endorsements": [
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_acceptance"
+          ],
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_business_name"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v1",
+                "business_type",
+                "business_description",
+                "address_of_incorporation",
+                "address_of_operation",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "post_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "cop",
+          "requirements": {
+            "complete": [
+              "duplicate_check_business_name",
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "address_of_operation",
+                "address_of_incorporation",
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "account_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_v2_acceptance",
+            "kyc_with_proof_of_address"
+          ],
+          "name": "faster_payments",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_business_name"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "address_of_incorporation",
+                "address_of_operation",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix",
+          "requirements": {
+            "complete": [
+              "duplicate_check_business_name",
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "address_of_operation",
+                "address_of_incorporation",
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "account_processing",
+                "incorporation_date",
+                "phone_number",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document",
+                "has_any_tax_identification"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix_offramp",
+          "requirements": {
+            "complete": [
+              "duplicate_check_business_name",
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "address_of_operation",
+                "address_of_incorporation",
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "account_processing",
+                "incorporation_date",
+                "phone_number",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document",
+                "has_any_tax_identification"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix_onramp",
+          "requirements": {
+            "complete": [
+              "duplicate_check_business_name",
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "address_of_operation",
+                "address_of_incorporation",
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "account_processing",
+                "incorporation_date",
+                "phone_number",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document",
+                "has_any_tax_identification"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_v2_acceptance",
+            "kyc_with_proof_of_address"
+          ],
+          "name": "sepa",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_business_name"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "address_of_incorporation",
+                "address_of_operation",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "spei",
+          "requirements": {
+            "complete": [
+              "duplicate_check_business_name",
+              "business_name",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": {
+              "all_of": [
+                "address_of_operation",
+                "address_of_incorporation",
+                "terms_of_service_v2",
+                "business_type",
+                "business_description",
+                "kyb_review",
+                "tax_identification_number",
+                {
+                  "any_of": [
+                    "control_person_ownership_attestation",
+                    "business_ownership_documents"
+                  ]
+                },
+                "source_of_funds_questionnaire",
+                "associated_persons",
+                "proof_of_address",
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document"
+                  ]
+                },
+                {
+                  "any_of": [
+                    "business_website",
+                    "proof_of_nature_of_business_document_verification"
+                  ]
+                },
+                "business_formation_document",
+                "account_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        }
+      ],
+      "first_name": "X14",
+      "future_requirements_due": [],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X15",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": null,
+        "subdivision": null
+      },
+      "registered_address": {
+        "country": null,
+        "subdivision": null
+      },
+      "rejection_reasons": [],
+      "requirements_due": [
+        "external_account"
+      ],
+      "status": "not_started",
+      "type": "business",
+      "updated_at": "2026-10-29T11:48:01.822Z"
+    },
+    {
+      "associated_persons": [
+        {
+          "email": "X16",
+          "id": "bridge_id_X17"
+        },
+        {
+          "email": "X18",
+          "id": "bridge_id_X19"
+        }
+      ],
+      "capabilities": {
+        "payin_crypto": "pending",
+        "payin_fiat": "pending",
+        "payout_crypto": "pending",
+        "payout_fiat": "pending"
+      },
+      "client_reference_id": null,
+      "created_at": "2026-10-29T08:20:52.559Z",
+      "email": "X20",
+      "endorsements": [
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_acceptance"
+          ],
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control",
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership"
+                ]
+              },
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              }
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v1",
+                "kyb_review",
+                "sof_questionnaire_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "high_risk_eea_manual_review",
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "post_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "cop",
+          "requirements": {
+            "complete": [
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership",
+                  "has_control"
+                ]
+              }
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "high_risk_eea_manual_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                "account_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_v2_acceptance",
+            "kyc_with_proof_of_address"
+          ],
+          "name": "faster_payments",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control",
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership"
+                ]
+              },
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              }
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "high_risk_eea_manual_review",
+                "has_valid_business_registration_number",
+                "business_ownership_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix",
+          "requirements": {
+            "complete": [
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership",
+                  "has_control"
+                ]
+              },
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "incorporation_date",
+              "phone_number",
+              "has_any_tax_identification",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "high_risk_eea_manual_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                "account_processing",
+                "business_formation_document",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix_offramp",
+          "requirements": {
+            "complete": [
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership",
+                  "has_control"
+                ]
+              },
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "incorporation_date",
+              "phone_number",
+              "has_any_tax_identification",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "high_risk_eea_manual_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                "account_processing",
+                "business_formation_document",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "pix_onramp",
+          "requirements": {
+            "complete": [
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership",
+                  "has_control"
+                ]
+              },
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "incorporation_date",
+              "phone_number",
+              "has_any_tax_identification",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "high_risk_eea_manual_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    "phone_number",
+                    "has_any_tax_identification"
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                "account_processing",
+                "business_formation_document",
+                "proof_of_source_of_funds_document",
+                "proof_of_address_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [
+            "kyc_approval",
+            "tos_v2_acceptance",
+            "kyc_with_proof_of_address"
+          ],
+          "name": "sepa",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control",
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership"
+                ]
+              },
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              }
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "high_risk_eea_manual_review",
+                "has_valid_business_registration_number",
+                "business_ownership_document"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        },
+        {
+          "additional_requirements": [],
+          "name": "spei",
+          "requirements": {
+            "complete": [
+              "duplicate_check_tax_id_hash",
+              "duplicate_check_business_name",
+              "evidence_of_good_standing_document",
+              "business_registry_database_lookup",
+              "address_of_operation",
+              "address_of_incorporation",
+              "business_name",
+              "business_type",
+              "business_description",
+              "email_address",
+              "tax_identification_number",
+              "control_person_ownership_attestation",
+              "source_of_funds_questionnaire",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "proof_of_nature_of_business_document_verification",
+              "aiprise_business_registry_verification",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              {
+                "associated_person": "X17",
+                "items": [
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "is_signer"
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  "has_control_response_provided",
+                  "has_ownership_response_provided",
+                  "is_signer_response_provided",
+                  "first_name",
+                  "last_name",
+                  "email_address",
+                  "associated_person_relationship",
+                  "selfie_verification",
+                  "has_title",
+                  "selfie",
+                  "proof_of_address",
+                  "extracted_place_of_birth_match",
+                  "has_ownership",
+                  "has_control"
+                ]
+              }
+            ],
+            "issues": [
+              "high_risk_business_activities",
+              "sole_proprietorship_too_many_ubos",
+              "sole_proprietorship_ubo_missing_ownership_or_control",
+              {
+                "associated_person": "X17",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "associated_person": "X19",
+                "items": [
+                  {
+                    "place_of_birth": [
+                      "X21"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "missing": {
+              "all_of": [
+                "high_risk_eea_manual_review",
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "has_control_response_provided",
+                    "has_ownership_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    },
+                    {
+                      "any_of": [
+                        "has_ownership",
+                        "has_control",
+                        "is_director",
+                        "proof_of_signatory_authority_document"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X17",
+                  "object_type": "X22"
+                },
+                {
+                  "all_of": [
+                    "is_director_response_provided",
+                    "address_of_residence",
+                    "date_of_birth",
+                    "government_id_document",
+                    "min_age_18",
+                    "ownership_percentage",
+                    "nationalities",
+                    {
+                      "any_of": [
+                        "has_valid_national_id",
+                        "has_valid_tax_id_number"
+                      ]
+                    }
+                  ],
+                  "object_id": "bridge_object_id_X19",
+                  "object_type": "X22"
+                },
+                "has_valid_business_registration_number",
+                "business_ownership_document",
+                "terms_of_service_v2",
+                "kyb_review",
+                "sof_questionnaire_review",
+                "account_processing"
+              ]
+            },
+            "pending": []
+          },
+          "status": "incomplete"
+        }
+      ],
+      "first_name": "X23",
+      "future_requirements_due": [],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X24",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": "X25",
+        "subdivision": "X26"
+      },
+      "registered_address": {
+        "country": "X25",
+        "subdivision": "X26"
+      },
+      "rejection_reasons": [],
+      "requirements_due": [
+        "external_account"
+      ],
+      "status": "rejected",
+      "type": "business",
+      "updated_at": "2026-10-29T08:39:38.025Z"
+    },
+    {
+      "associated_persons": [],
+      "capabilities": {
+        "payin_crypto": "active",
+        "payin_fiat": "active",
+        "payout_crypto": "active",
+        "payout_fiat": "active"
+      },
+      "client_reference_id": null,
+      "created_at": "2026-10-27T05:30:59.386Z",
+      "email": "X27",
+      "endorsements": [
+        {
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "terms_of_service_v1",
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "cop",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "faster_payments",
+          "requirements": {
+            "complete": [
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix_offramp",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "pix_onramp",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number",
+              "has_valid_cpf_cnpj"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "sepa",
+          "requirements": {
+            "complete": [
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "address_of_incorporation",
+              "address_of_operation",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        },
+        {
+          "name": "spei",
+          "requirements": {
+            "complete": [
+              "address_of_operation",
+              "address_of_incorporation",
+              "terms_of_service_v2",
+              "business_name",
+              "email_address",
+              "kyb_review",
+              "minimal_source_of_funds_data",
+              "proof_of_address",
+              "adverse_media_screen",
+              "sanctions_screen",
+              "business_blocklist_lookup",
+              "fincen_special_measures_screen",
+              "address_of_incorporation_completeness",
+              "business_lookup",
+              "pre_onboarding_check",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        }
+      ],
+      "first_name": "X7",
+      "future_requirements_due": [],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X28",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "registered_address": {
+        "country": "X9",
+        "subdivision": "X10"
+      },
+      "rejection_reasons": [],
+      "requirements_due": [],
+      "status": "active",
+      "type": "business",
+      "updated_at": "2026-10-27T05:52:09.562Z"
+    },
+    {
+      "associated_persons": [],
+      "capabilities": {
+        "payin_crypto": "active",
+        "payin_fiat": "pending",
+        "payout_crypto": "active",
+        "payout_fiat": "pending"
+      },
+      "client_reference_id": null,
+      "created_at": "2026-10-09T08:50:45.922Z",
+      "email": "X29",
+      "endorsements": [
+        {
+          "name": "base",
+          "requirements": {
+            "complete": [
+              "business_name",
+              "business_type",
+              "email_address",
+              "minimal_source_of_funds_data",
+              "sole_proprietorship_ubo_ownership_and_control",
+              "non_bogus_tax_identification_number"
+            ],
+            "issues": [],
+            "missing": null,
+            "pending": []
+          },
+          "status": "approved"
+        }
+      ],
+      "first_name": "X29",
+      "future_requirements_due": [
+        "id_verification"
+      ],
+      "has_accepted_terms_of_service": true,
+      "id": "bridge_id_X30",
+      "last_name": null,
+      "middle_name": null,
+      "persona_inquiry_type": "business",
+      "physical_address": {
+        "country": null,
+        "subdivision": null
+      },
+      "registered_address": {
+        "country": null,
+        "subdivision": null
+      },
+      "rejection_reasons": [],
+      "requirements_due": [
+        "external_account"
+      ],
+      "status": "active",
+      "type": "business",
+      "updated_at": "2026-10-09T08:50:46.982Z"
+    }
+  ]
+}
