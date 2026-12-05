@@ -48,3 +48,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.CreateTosLink` and `Customers.GetTosAcceptanceLink` return ToS links as a `Link` that never prints its URL (CUS-06).
 - `Customers.Delete` deletes a customer and returns the deleted `Customer` (CUS-05).
 - `customers.Status.IsTerminal()` reports that a customer's onboarding reached an outcome (active, rejected or offboarded), matching `shared.KYCStatus.IsTerminal()`; only `StatusActive` and `KYCStatusApproved` mean approved (CUS-09).
+- `Customers.GetKYCLink` returns a customer's hosted KYC link with optional endorsement, redirect URI and dedicated parameters (CUS-07).
