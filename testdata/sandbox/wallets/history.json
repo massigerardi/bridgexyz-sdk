@@ -1,0 +1,43 @@
+{
+  "count": 2,
+  "data": [
+    {
+      "amount": "7.25",
+      "available_balance": "88.27",
+      "bridge_wallet_id": "bridge_bridge_wallet_id_X1",
+      "created_at": "2026-11-09T18:23:01.938Z",
+      "currency": "usdc",
+      "destination": {
+        "currency": "usdc",
+        "payment_rail": "ethereum",
+        "tx_hash": "X2"
+      },
+      "id": "bridge_id_X3",
+      "source": {
+        "currency": "usdc",
+        "from_address": "X4",
+        "payment_rail": "ethereum"
+      },
+      "type": "direct_deposit"
+    },
+    {
+      "amount": "25.0",
+      "available_balance": "81.02",
+      "bridge_wallet_id": "bridge_bridge_wallet_id_X1",
+      "created_at": "2026-11-09T18:22:47.958Z",
+      "currency": "usdc",
+      "destination": {
+        "currency": "usdc",
+        "payment_rail": "ethereum",
+        "tx_hash": "X5"
+      },
+      "id": "bridge_id_X6",
+      "source": {
+        "currency": "usdc",
+        "from_address": "X7",
+        "payment_rail": "ethereum"
+      },
+      "type": "direct_deposit"
+    }
+  ]
+}
