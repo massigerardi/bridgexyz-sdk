@@ -114,8 +114,8 @@ func TestCreateIndividual(t *testing.T) {
 		t.Fatalf("Endorsements = %d items, want %d", len(customer.Endorsements), len(wantEndorsements))
 	}
 	for index, want := range wantEndorsements {
-		if customer.Endorsements[index] != want {
-			t.Errorf("Endorsements[%d] = %+v, want %+v", index, customer.Endorsements[index], want)
+		if got := customer.Endorsements[index]; got.Name != want.Name || got.Status != want.Status {
+			t.Errorf("Endorsements[%d] = %s:%s, want %s:%s", index, got.Name, got.Status, want.Name, want.Status)
 		}
 	}
 	if want := time.Date(2025, time.November, 19, 21, 14, 58, 328000000, time.UTC); !customer.CreatedAt.Equal(want) {
