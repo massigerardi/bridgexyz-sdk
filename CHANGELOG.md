@@ -68,3 +68,4 @@ All notable changes to this project are documented in this file. The format is b
 - `ExternalAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's external accounts a page at a time or through iterators (EXT-03).
 - `ExternalAccounts.Delete` deletes an external account (EXT-05).
 - `ExternalAccounts.Deactivate` and `Reactivate` pause and resume an external account's use for payouts (EXT-06).
+- `ExternalAccounts.Update` changes an external account's address or US account details with partial params, and `UpdateParams` never prints account or address data (EXT-04).
