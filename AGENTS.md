@@ -72,7 +72,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | Package | Holds |
   |---|---|
   | root `bridge` | `Client`, `New`, the options and `Client.Do`. Wiring only. |
-  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `IdentifyingInformation`, `Document`, `PlaceOfBirth`, `IsCountryCode`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
+  | `shared` | Value types, errors and enums every service uses (`Amount`, `Timestamp`, `Date`, `Nullable[T]`, `Page[T]`, `CursorParams`, `ErrCursorStalled`, `Raw`, `IdempotencyKey`, `Address`, `IdentifyingInformation`, `Document`, `PlaceOfBirth`, `Receipt`, `TransferRailReference`, `DeveloperRejection`, `IsCountryCode`, `APIError`, `ValidationError`, `UnreadableResponseError`, and the cross-service open enums such as `Currency`, `PaymentRail`, `Chain` and `Endorsement`) |
   | `customers`, `associatedpersons`, `kyclinks`, `externalaccounts`, `wallets`, `virtualaccounts`, `transfers`, `liquidationaddresses`, `staticmemos`, `prefundedaccounts`, `exchangerates`, `webhooks` | The 12 services, one `Service` each with its own params, response types and paths. `webhooks` is the webhook management service (endpoints, events, logs) |
   | `webhook` | Inbound webhook verification and event decoding. It sends no request and has no network access |
   | `webhook/webhooktest` | Signing helpers for integrators' webhook handler tests |
@@ -299,6 +299,12 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   (status `active`), created once per test binary and cached. It needs
   `BRIDGE_SANDBOX_WRITE=1`. Tests that change customer state create their own
   customer.
+- `sandboxtest.FundedWallet(t)` returns a `sandboxtest.Wallet{CustomerID, ID}`:
+  a `base` wallet on `ApprovedCustomer`'s customer funded with a simulated
+  `100.00` `usdc` deposit, created once per test binary and cached, failure
+  included (D-12). It needs `BRIDGE_SANDBOX_WRITE=1`. The helper polls only in
+  test code; SDK methods never wait or retry (D-14). A test that must control a
+  wallet's balance creates its own wallet.
 - Credentials come from the environment or `.env.test`; the environment wins.
 - With `BRIDGE_SANDBOX=1`, a missing or non-`sk-test` `BRIDGE_API_KEY` fails
   the test instead of skipping it. The gate flags are read from the
