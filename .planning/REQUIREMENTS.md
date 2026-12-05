@@ -110,7 +110,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **WAL-03**: Developer can list a customer's wallets and all wallets with cursor params (`GET /customers/{id}/wallets`, `GET /wallets`), with `All` iterators.
 - [ ] **WAL-04**: Developer can get total balances across all wallets (`GET /wallets/total_balances`, a bare JSON array).
 - [ ] **WAL-05**: Developer can get a wallet's history of deposits, withdrawals and returns (`GET /wallets/{wId}/history`) with an optional `starting_time`/`ending_time` window and cursor params. The event `type` is an open enum.
-- [ ] **WAL-06**: Developer can simulate a deposit into a wallet in the sandbox (`POST /customers/{id}/wallets/{wId}/simulate_deposit` with `{amount, currency}`, required key, sandbox only) and gets the wallet back. Godoc flags it as undocumented by Bridge. A `sandboxtest.FundedWallet(t)` helper, built on raw transport calls, gives later sandbox tests a funded `base` wallet and its customer.
+- [x] **WAL-06**: Developer can simulate a deposit into a wallet in the sandbox (`POST /customers/{id}/wallets/{wId}/simulate_deposit` with `{amount, currency}`, required key, sandbox only) and gets the wallet back. Godoc flags it as undocumented by Bridge. A `sandboxtest.FundedWallet(t)` helper, built on raw transport calls, gives later sandbox tests a funded `base` wallet and its customer.
 
 ### Virtual Accounts
 
@@ -305,7 +305,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WAL-03 | Phase 4 | Pending |
 | WAL-04 | Phase 4 | Pending |
 | WAL-05 | Phase 4 | Pending |
-| WAL-06 | Phase 4 | Pending |
+| WAL-06 | Phase 4 | Complete |
 | VAC-01 | Phase 4 | Pending |
 | VAC-02 | Phase 4 | Pending |
 | VAC-03 | Phase 4 | Pending |
