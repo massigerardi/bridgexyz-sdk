@@ -69,7 +69,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **CUS-04**: Developer can update any subset of a customer's fields (`PUT /customers/{id}`) with update params that are separate from create params and all optional, so unset fields are never sent. `middle_name` can be cleared with an explicit `null`.
 - [x] **CUS-05**: Developer can delete a customer (`DELETE /customers/{id}`).
 - [x] **CUS-06**: Developer can create a ToS link for a new customer (`POST /customers/tos_links`, bodiless and keyed) and get the ToS acceptance link of an existing customer (`GET /customers/{id}/tos_acceptance_link`).
-- [ ] **CUS-07**: Developer can get a customer's hosted KYC link (`GET /customers/{id}/kyc_link`) with the optional `endorsement`, `redirect_uri` and `dedicated` query params.
+- [x] **CUS-07**: Developer can get a customer's hosted KYC link (`GET /customers/{id}/kyc_link`) with the optional `endorsement`, `redirect_uri` and `dedicated` query params.
 - [x] **CUS-08**: Developer can approve a customer's KYC in the sandbox (`POST /customers/{id}/simulate_kyc_approval`, bodiless and keyed, sandbox only), getting the `{success, customer_id, kyc_status, message}` response, not a `Customer`. A `sandboxtest.ApprovedCustomer(t)` helper, built on raw transport calls, gives later sandbox tests an approved customer.
 - [x] **CUS-09**: Developer can check customer and KYC statuses with `IsKnown()` and `IsTerminal()`. `customers.Status` is terminal for `active`, `rejected` and `offboarded`, and `shared.KYCStatus` for `approved`, `rejected` and `offboarded`. Terminal means the onboarding outcome is reached, not that it is permanent. Both sets are recorded in `CONTRACT-DECISIONS.md`.
 - [ ] **CUS-10**: Developer can send every remaining property of the spec's individual payload with `CreateIndividualParams`: transliterated names and residential address, `account_purpose` and `account_purpose_other`, `employment_status`, `expected_monthly_payments_usd`, `acting_as_intermediary`, `most_recent_occupation`, `source_of_funds`, `nationality`, `nationalities`, `place_of_birth`, `liveness_check_selfies` and the `verified_database_at`, `verified_govid_at` and `verified_selfie_at` timestamps, with open enums for the listed values and structural checks in `Validate()`.
@@ -272,7 +272,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CUS-04 | Phase 3 | Pending |
 | CUS-05 | Phase 3 | Complete |
 | CUS-06 | Phase 3 | Complete |
-| CUS-07 | Phase 3 | Pending |
+| CUS-07 | Phase 3 | Complete |
 | CUS-08 | Phase 3 | Complete |
 | CUS-09 | Phase 3 | Complete |
 | CUS-10 | Phase 3 | Pending |
