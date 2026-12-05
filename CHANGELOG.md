@@ -66,3 +66,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Wallets.Create` creates a custodial wallet on a chain and returns it with balances as `Amount`, never printing them (WAL-01).
 - `ExternalAccounts.Get` returns an external account with its type-specific details, `active` and `deactivation_reason`, never holding a full account number in a typed field (EXT-02).
 - `ExternalAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's external accounts a page at a time or through iterators (EXT-03).
+- `ExternalAccounts.Delete` deletes an external account (EXT-05).
