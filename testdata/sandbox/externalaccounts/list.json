@@ -1,0 +1,197 @@
+{
+  "count": 6,
+  "data": [
+    {
+      "account_name": null,
+      "account_owner_country": "X1",
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "iban",
+      "active": true,
+      "address": {
+        "city": "X3",
+        "country": "DEU",
+        "postal_code": "X4",
+        "street_line_1": "X5"
+      },
+      "bank_name": null,
+      "business_name": "X2",
+      "created_at": "2026-10-27T05:33:58.086Z",
+      "currency": "eur",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "iban": {
+        "bic": "X7",
+        "country": "DEU",
+        "last_4": "3391"
+      },
+      "id": "bridge_id_X8",
+      "last_name": null,
+      "updated_at": "2026-10-27T05:34:00.012Z"
+    },
+    {
+      "account": {
+        "last_4": "6821"
+      },
+      "account_name": null,
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "bre_b",
+      "account_verification": {
+        "bre_b": {
+          "matched": null,
+          "reason_code": "X9",
+          "validated_account_owner_name": null,
+          "validated_bank_name": null,
+          "validated_document_number_last4": null
+        },
+        "completed_at": null,
+        "requested_at": "2026-10-27T05:33:57.670Z"
+      },
+      "active": true,
+      "bank_name": null,
+      "business_name": "X2",
+      "created_at": "2026-10-27T05:33:57.367Z",
+      "currency": "cop",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "id": "bridge_id_X10",
+      "last_name": null,
+      "updated_at": "2026-10-27T05:33:58.743Z"
+    },
+    {
+      "account_name": null,
+      "account_owner_country": "X11",
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "pix",
+      "account_verification": {
+        "completed_at": null,
+        "pix": {
+          "matched": null,
+          "reason_code": "X9",
+          "validated_account_owner_name": null,
+          "validated_bank_name": null,
+          "validated_document_number_last4": null
+        },
+        "requested_at": "2026-10-27T05:33:56.982Z"
+      },
+      "active": true,
+      "address": {
+        "city": "X12",
+        "country": "BRA",
+        "postal_code": "X13",
+        "state": "São Paulo",
+        "street_line_1": "X14"
+      },
+      "bank_name": null,
+      "business_name": "X2",
+      "created_at": "2026-10-27T05:33:56.438Z",
+      "currency": "brl",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "id": "bridge_id_X15",
+      "last_name": null,
+      "pix_key": {
+        "account_preview": "X16"
+      },
+      "updated_at": "2026-10-27T05:33:59.977Z"
+    },
+    {
+      "account": {
+        "last_4": "6945",
+        "sort_code": "X17"
+      },
+      "account_name": null,
+      "account_owner_country": "X18",
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "gb",
+      "active": true,
+      "address": {
+        "city": "X19",
+        "country": "GBR",
+        "postal_code": "X20",
+        "street_line_1": "X21"
+      },
+      "bank_name": null,
+      "business_name": "X2",
+      "created_at": "2026-10-27T05:33:55.602Z",
+      "currency": "gbp",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "id": "bridge_id_X22",
+      "last_name": null,
+      "updated_at": "2026-10-27T05:33:58.244Z"
+    },
+    {
+      "account_name": null,
+      "account_owner_country": "X23",
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "clabe",
+      "account_verification": {
+        "clabe": {
+          "matched": null,
+          "reason_code": "X9",
+          "validated_account_owner_name": null,
+          "validated_bank_name": null,
+          "validated_document_number_last4": null
+        },
+        "completed_at": null,
+        "requested_at": "2026-10-27T05:33:55.152Z"
+      },
+      "active": true,
+      "address": {
+        "city": "X24",
+        "country": "MEX",
+        "postal_code": "X25",
+        "state": "Ciudad de México",
+        "street_line_1": "X26"
+      },
+      "bank_name": null,
+      "business_name": "X2",
+      "clabe": {
+        "last_4": "6224"
+      },
+      "created_at": "2026-10-27T05:33:54.424Z",
+      "currency": "mxn",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "id": "bridge_id_X27",
+      "last_name": null,
+      "updated_at": "2026-10-27T05:33:57.013Z"
+    },
+    {
+      "account": {
+        "checking_or_savings": "checking",
+        "last_4": "8353",
+        "routing_number": "X28"
+      },
+      "account_name": null,
+      "account_owner_country": "X29",
+      "account_owner_name": "X2",
+      "account_owner_type": "business",
+      "account_type": "us",
+      "active": true,
+      "address": {
+        "city": "X30",
+        "country": "USA",
+        "postal_code": "X31",
+        "state": "ADDR_LINE_X2",
+        "street_line_1": "X32"
+      },
+      "bank_name": "X33",
+      "beneficiary_address_valid": true,
+      "business_name": "X2",
+      "created_at": "2026-10-27T05:33:53.296Z",
+      "currency": "usd",
+      "customer_id": "bridge_customer_id_X6",
+      "first_name": null,
+      "id": "bridge_id_X34",
+      "last_4": "8353",
+      "last_name": null,
+      "updated_at": "2026-10-27T05:33:56.028Z"
+    }
+  ]
+}

@@ -1,10 +1,13 @@
 package externalaccounts_test
 
 import (
+	"bytes"
 	"fmt"
 	"log/slog"
 	"maps"
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/massigerardi/bridge-sdk/externalaccounts"
@@ -145,4 +148,34 @@ var (
 // withOwner returns secrets plus the owner and address sentinels.
 func withOwner(secrets ...string) []string {
 	return append(slices.Clone(ownerSentinels), secrets...)
+}
+
+func TestListLogsSafely(t *testing.T) {
+	service, _ := newService(t, listRoutes(listFixture))
+	page, err := service.List(t.Context(), listCustomerID, externalaccounts.ListParams{})
+	if err != nil {
+		t.Fatalf("List: %v", err)
+	}
+
+	var output bytes.Buffer
+	slog.New(slog.NewJSONHandler(&output, nil)).Info("listed", "page", page)
+	logged := output.String()
+	for _, item := range decodeListFixture(t).items {
+		for _, shown := range []string{`"id":"` + item.ID + `"`, `"account_type":"` + item.AccountType + `"`} {
+			if !strings.Contains(logged, shown) {
+				t.Errorf("log does not show %s", shown)
+			}
+		}
+		hidden := []string{item.AccountOwnerName, item.BusinessName}
+		if item.Address != nil {
+			hidden = append(hidden, item.Address.StreetLine1)
+		}
+		for _, value := range hidden {
+			// Scrubbed values such as X2 are substrings of scrubbed ids such
+			// as bridge_id_X22, so match them as whole JSON strings.
+			if value != "" && strings.Contains(logged, strconv.Quote(value)) {
+				t.Errorf("log shows the fixture value %q", value)
+			}
+		}
+	}
 }
