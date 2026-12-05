@@ -1,0 +1,6 @@
+{
+  "customer_id": "bridge_customer_id_X1",
+  "kyc_status": "active",
+  "message": "Simulated KYC approval processed. Customer endorsements will be evaluated.",
+  "success": true
+}
