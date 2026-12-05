@@ -47,3 +47,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.Get` returns a customer with its status, endorsements and their requirements, deprecated fields and sandbox-observed fields, and never prints its ToS link, addresses or associated persons' emails (CUS-02).
 - `Customers.CreateTosLink` and `Customers.GetTosAcceptanceLink` return ToS links as a `Link` that never prints its URL (CUS-06).
 - `Customers.Delete` deletes a customer and returns the deleted `Customer` (CUS-05).
+- `customers.Status.IsTerminal()` reports that a customer's onboarding reached an outcome (active, rejected or offboarded), matching `shared.KYCStatus.IsTerminal()`; only `StatusActive` and `KYCStatusApproved` mean approved (CUS-09).
