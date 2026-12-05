@@ -1,0 +1,18 @@
+{
+  "id": "2ecad10b-f44b-4ffa-8c53-39a6b63ab9ab",
+  "status": "activated",
+  "developer_fee_percent": "0.1",
+  "source_deposit_instructions": {
+    "currency": "gbp",
+    "payment_rails": [
+      "faster_payments"
+    ],
+    "account_number": "01234567",
+    "sort_code": "987654",
+    "bank_name": "Banking Circle S.A.",
+    "bank_address": "2 Boulevard de la Foire, L-1528 Luxembourg",
+    "bank_beneficiary_name": "Bridge Building Sp. Z.o.o.",
+    "bank_beneficiary_address": "2 Boulevard de la Foire, L-1528 Luxembourg",
+    "account_holder_name": "Bridge Building Sp. Z.o.o."
+  }
+}
