@@ -22,8 +22,8 @@ type leakAllowance struct {
 }
 
 // leakAllowances lists the accepted findings of TestFixtureLeakScan. They
-// cover the verbatim spec examples that the Phase 3 onboarding service jobs
-// add. No entry covers a file under sandbox/ or errors/.
+// cover the verbatim spec examples that the Phase 3 onboarding and Phase 4
+// account service jobs add. No entry covers a file under sandbox/ or errors/.
 var leakAllowances = []leakAllowance{
 	{file: "spec/customers/create_individual.json", pattern: "uuid", reason: "verbatim spec example SuccessfulCustomerResponse; its all-zero id is Bridge's documentation placeholder, not a real customer"},
 	{file: "spec/customers/get_rejected.json", pattern: "uuid", reason: "verbatim spec example RejectedCustomerResponse; its all-zero id is Bridge's documentation placeholder, not a real customer"},
@@ -33,6 +33,9 @@ var leakAllowances = []leakAllowance{
 	{file: "spec/associatedpersons/update.json", pattern: "email", reason: "verbatim spec example SuccessfulAssociatedPersonResponse; its email is a documentation address, not a real person"},
 	{file: "spec/associatedpersons/delete.json", pattern: "email", reason: "verbatim spec example SuccessfulAssociatedPersonResponse; its email is a documentation address, not a real person"},
 	{file: "spec/kyclinks/list.json", pattern: "email", reason: "verbatim spec example KycLinksGetResponse; its emails are documentation addresses, not real people"},
+	{file: "spec/externalaccounts/create_us.json", pattern: "digit string", reason: "verbatim spec example SuccessfulExternalAccountResponse; its routing number is Bridge's documentation value, not a real bank account"},
+	{file: "spec/virtualaccounts/create_gb.json", pattern: "digit string", reason: "verbatim spec example gb of POST /customers/{customerID}/virtual_accounts; its account number and sort code are Bridge's documentation values, not a real bank account"},
+	{file: "spec/virtualaccounts/create_gb.json", pattern: "uuid", reason: "verbatim spec example gb of POST /customers/{customerID}/virtual_accounts; its id is Bridge's documentation placeholder, not a real virtual account"},
 }
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it
@@ -53,7 +56,7 @@ var leakPatterns = []leakPattern{
 	{name: "wallet address", pattern: regexp.MustCompile(`0x[0-9A-Fa-f]{40}`)},
 	{name: "digit string", pattern: regexp.MustCompile(`"[0-9]{6,17}"`)},
 	{name: "bridge id", pattern: regexp.MustCompile(`\b[a-z]{2,10}_[0-9a-f]{8,}\b`), folders: []string{"sandbox", "errors"}},
-	{name: "personal name", pattern: regexp.MustCompile(`"(transliterated_)?(first_name|middle_name|last_name|full_name|business_legal_name|business_trade_name)":\s*"[^"]*\p{Ll}`), folders: []string{"sandbox", "errors"}},
+	{name: "personal name", pattern: regexp.MustCompile(`"(transliterated_)?(first_name|middle_name|last_name|full_name|business_legal_name|business_trade_name|account_owner_name|validated_account_owner_name|bank_beneficiary_name|account_holder_name|sender_name|originator_name|business_name|recipient_name|account_name)":\s*"[^"]*\p{Ll}`), folders: []string{"sandbox", "errors"}},
 	{name: "name in message", pattern: regexp.MustCompile(`"message":\s*"[^"]*[\p{Ll},;:] \p{Lu}\p{Ll}+`), folders: []string{"sandbox", "errors"}},
 }
 
@@ -107,7 +110,7 @@ func TestLeakScanDetects(t *testing.T) {
 	}
 	t.Run("clean values", func(t *testing.T) {
 		root := leakTree(t, map[string]string{
-			"sandbox/clean.json": `{"created_at":1761543714805,"email":"user@example.invalid","contact":"ops@example.com","id":"bridge_id_X1","risk_level":"low"}`,
+			"sandbox/clean.json": `{"created_at":1761543714805,"email":"user@example.invalid","contact":"ops@example.com","id":"bridge_id_X1","risk_level":"low","account_owner_name": "X1"}`,
 			"spec/example.json":  `{"id":"cus_0123456789abcdef"}`,
 			"sandbox/names.json": `{"first_name": "X1", "last_name": null, "message": "Simulated KYC approval processed. Customer endorsements will be evaluated."}`,
 		})
@@ -120,7 +123,7 @@ func TestLeakScanDetects(t *testing.T) {
 		}
 	})
 	plantedNames := map[string][]string{
-		"personal name":   {`{"first_name":"Jane"}`, `{"transliterated_last_name": "Doe"}`, `{"business_legal_name": "ACME holdings"}`},
+		"personal name":   {`{"first_name":"Jane"}`, `{"transliterated_last_name": "Doe"}`, `{"business_legal_name": "ACME holdings"}`, `{"account_owner_name":"Jane Doe"}`, `{"bank_beneficiary_name": "Acme inc"}`, `{"validated_account_owner_name":"Jane"}`},
 		"name in message": {`{"message":"Customer with name Jane not found"}`, `{"message": "Mismatch: Jane Doe"}`},
 	}
 	for name, contents := range plantedNames {
