@@ -12,6 +12,9 @@ import (
 // CreateIndividualParams.
 const redactedCreateIndividualParams = "customers.CreateIndividualParams{[REDACTED]}"
 
+// redactedListParams is what fmt prints for a ListParams.
+const redactedListParams = "customers.ListParams{[REDACTED]}"
+
 // String returns customers.Customer{ID: ..., Type: ..., Status: ...,
 // HasAcceptedTermsOfService: ..., Endorsements: [name:status ...]}. It never
 // shows names, email, ClientReferenceID or the raw bytes.
@@ -77,5 +80,22 @@ func (p CreateIndividualParams) String() string {
 
 // LogValue returns [REDACTED] so slog never shows any field.
 func (p CreateIndividualParams) LogValue() slog.Value {
+	return slog.StringValue("[REDACTED]")
+}
+
+// Format writes customers.ListParams{[REDACTED]} for every verb and flag, so
+// no verb can show the email.
+func (p ListParams) Format(state fmt.State, _ rune) {
+	// fmt.State offers no way to report a write error from Format.
+	_, _ = io.WriteString(state, redactedListParams)
+}
+
+// String returns customers.ListParams{[REDACTED]}. It never shows any field.
+func (p ListParams) String() string {
+	return redactedListParams
+}
+
+// LogValue returns [REDACTED] so slog never shows any field.
+func (p ListParams) LogValue() slog.Value {
 	return slog.StringValue("[REDACTED]")
 }

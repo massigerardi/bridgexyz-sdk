@@ -43,3 +43,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.Create` creates an individual customer from `CreateIndividualParams`, writing `type` itself, sending only the fields set and refusing malformed params before any request, and returns a `Customer` that never prints personal data (CUS-01).
 - `AssociatedPersons.Create` adds an associated person to a business customer, always sending the ownership, control and signer flags, and `AssociatedPerson` never prints personal data (APR-02).
 - `KYCLinks.Get` reads a KYC link by id with its KYC and ToS statuses (KYC-02).
+- `Customers.List` and `Customers.All` list and iterate customers, optionally by email, with Bridge's cursor rules (CUS-03).

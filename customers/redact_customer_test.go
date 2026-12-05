@@ -141,3 +141,26 @@ func TestRedactCreateIndividualParams(t *testing.T) {
 		t.Errorf("%%#v = %q, want %q", got, want)
 	}
 }
+
+func TestRedactListParams(t *testing.T) {
+	params := customers.ListParams{Email: "EMAIL-SENTINEL"}
+	sentinels := []string{"EMAIL-SENTINEL"}
+	assertNoLeaks(t, map[string]any{
+		"value":   params,
+		"pointer": &params,
+		"zero":    customers.ListParams{},
+	}, sentinels)
+
+	// As for Customer, slog's JSON handler encodes a container without
+	// LogValue through json.Marshal.
+	nested := struct{ P customers.ListParams }{P: params}
+	assertNestedLeaksOnlySlogJSON(t, nested, sentinels)
+
+	want := "customers.ListParams{[REDACTED]}"
+	if got := fmt.Sprint(customers.ListParams{Email: "x@example.com"}); got != want {
+		t.Errorf("Sprint = %q, want %q", got, want)
+	}
+	if got := fmt.Sprintf("%#v", params); got != want {
+		t.Errorf("%%#v = %q, want %q", got, want)
+	}
+}
