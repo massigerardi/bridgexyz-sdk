@@ -1,0 +1,177 @@
+{
+  "associated_persons": [
+    {
+      "email": "X1",
+      "id": "bridge_id_X2"
+    },
+    {
+      "email": "X3",
+      "id": "bridge_id_X4"
+    }
+  ],
+  "capabilities": {
+    "payin_crypto": "active",
+    "payin_fiat": "pending",
+    "payout_crypto": "active",
+    "payout_fiat": "pending"
+  },
+  "client_reference_id": "bridge_client_reference_id_X5",
+  "created_at": "2026-10-30T15:58:41.720Z",
+  "email": "X6",
+  "endorsements": [
+    {
+      "name": "base",
+      "requirements": {
+        "complete": [
+          "business_name",
+          "business_type",
+          "email_address",
+          "address_of_incorporation",
+          "address_of_operation",
+          "tax_identification_number",
+          "minimal_source_of_funds_data",
+          "proof_of_address",
+          "business_website",
+          "aiprise_business_registry_verification",
+          "address_of_incorporation_completeness",
+          "pre_onboarding_check",
+          "duplicate_check_tax_id_hash",
+          {
+            "associated_person": "X2",
+            "items": [
+              "has_control",
+              "tax_identification_number",
+              "blocklist_lookup",
+              "first_name",
+              "last_name",
+              "email_address",
+              "address_of_residence",
+              "associated_person_relationship",
+              "date_of_birth",
+              "valid_date_of_birth",
+              "database_lookup",
+              "sanctions_screen",
+              "adverse_media_screen",
+              "pep_screen",
+              "min_age_18",
+              "selfie_verification",
+              "has_title"
+            ]
+          },
+          {
+            "associated_person": "X4",
+            "items": [
+              "tax_identification_number",
+              "blocklist_lookup",
+              "first_name",
+              "last_name",
+              "email_address",
+              "address_of_residence",
+              "associated_person_relationship",
+              "date_of_birth",
+              "valid_date_of_birth",
+              "database_lookup",
+              "sanctions_screen",
+              "adverse_media_screen",
+              "pep_screen",
+              "min_age_18",
+              "selfie_verification"
+            ]
+          }
+        ],
+        "issues": [],
+        "missing": null,
+        "pending": []
+      },
+      "status": "approved"
+    },
+    {
+      "name": "sepa",
+      "requirements": {
+        "complete": [
+          "business_name",
+          "business_type",
+          "email_address",
+          "address_of_incorporation",
+          "address_of_operation",
+          "tax_identification_number",
+          "minimal_source_of_funds_data",
+          "proof_of_address",
+          "business_website",
+          "aiprise_business_registry_verification",
+          "address_of_incorporation_completeness",
+          "pre_onboarding_check",
+          "duplicate_check_tax_id_hash",
+          {
+            "associated_person": "X2",
+            "items": [
+              "has_control",
+              "tax_identification_number",
+              "blocklist_lookup",
+              "first_name",
+              "last_name",
+              "email_address",
+              "address_of_residence",
+              "associated_person_relationship",
+              "date_of_birth",
+              "valid_date_of_birth",
+              "database_lookup",
+              "sanctions_screen",
+              "adverse_media_screen",
+              "pep_screen",
+              "min_age_18",
+              "selfie_verification",
+              "has_title"
+            ]
+          },
+          {
+            "associated_person": "X4",
+            "items": [
+              "tax_identification_number",
+              "blocklist_lookup",
+              "first_name",
+              "last_name",
+              "email_address",
+              "address_of_residence",
+              "associated_person_relationship",
+              "date_of_birth",
+              "valid_date_of_birth",
+              "database_lookup",
+              "sanctions_screen",
+              "adverse_media_screen",
+              "pep_screen",
+              "min_age_18",
+              "selfie_verification"
+            ]
+          }
+        ],
+        "issues": [],
+        "missing": null,
+        "pending": []
+      },
+      "status": "approved"
+    }
+  ],
+  "first_name": "X7",
+  "future_requirements_due": [],
+  "has_accepted_terms_of_service": true,
+  "id": "bridge_id_X8",
+  "last_name": null,
+  "middle_name": null,
+  "persona_inquiry_type": "business",
+  "physical_address": {
+    "country": "X9",
+    "subdivision": "X10"
+  },
+  "registered_address": {
+    "country": "X9",
+    "subdivision": "X10"
+  },
+  "rejection_reasons": [],
+  "requirements_due": [
+    "external_account"
+  ],
+  "status": "active",
+  "type": "business",
+  "updated_at": "2026-10-30T15:59:24.302Z"
+}
