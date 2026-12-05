@@ -1,7 +1,7 @@
 ---
 phase: "03"
 slug: "onboarding"
-status: draft
+status: verified
 # threats_open = count of OPEN threats at or above workflow.security_block_on severity (the blocking gate)
 threats_open: 0
 asvs_level: 1
@@ -12,7 +12,7 @@ created: "2026-12-05"
 
 > Per-phase security contract: threat register, accepted risks, and audit trail.
 > Register authored at plan time (27 PLAN `<threat_model>` blocks, 47 threats plus the shared supply-chain entry T-03-SC), extended by one unregistered exposure the audit found (T-03-48). Phase 3 was built by the software factory (jobs 028-051) plus gap-closure plan 03-27 (job 052). Audited against `main` at `43a9512` (ASVS L1, block_on: high) by gsd-security-auditor: `go test -count=1 ./...` green, about 70 named mitigation tests run with `-v` (all PASS, none skipped), `go mod tidy -diff` clean, `go.mod`/`go.sum` unchanged since `7fb7d2f`.
-> **Status `draft`:** no blocking threat is open, but T-03-28 and T-03-48 stay open (non-blocking) until the `shared.Page[T]` `LogValue` fix lands (developer decision 2026-12-05: fix via factory, then re-run `/gsd-secure-phase 3`).
+> T-03-48 (registered at audit) and T-03-28 were fixed by factory job 053 (developer decision 2026-12-05) and re-verified the same day.
 
 ---
 
@@ -65,7 +65,7 @@ created: "2026-12-05"
 | T-03-25 | Information disclosure | LivenessSelfie and questionnaire fields | high | mitigate | customers/selfie.go:24-38; TestRedactIndividualQuestionnaireFields, TestRedactLivenessSelfie | closed |
 | T-03-26 | Information disclosure | CreateBusinessParams, BusinessAssociatedPerson | high | mitigate | customers/redact_business.go:17-50; TestRedactCreateBusinessParams | closed |
 | T-03-27 | Tampering | Owners' attestation flags | medium | mitigate | Plain `bool` (customers/business_person.go:52-58); TestCreateBusiness exact body | closed |
-| T-03-28 | Information disclosure | Listed AssociatedPerson items | medium | mitigate | Items redact and sandbox_list_test.go:30 logs ids/count only, but `List` returns `*shared.Page[AssociatedPerson]`, which has no LogValue, so slog's JSON handler writes each item's wire JSON (reproduced offline). Fix: T-03-48 | open — below high threshold (non-blocking) |
+| T-03-28 | Information disclosure | Listed AssociatedPerson items | medium | mitigate | Items redact and sandbox_list_test.go:30 logs ids/count only; the page `List` returns now has a value-receiver `LogValue` (shared/page.go:37-51, job 053, merge 9dd05e8), so slog JSON logs each item through its own LogValue. TestRedactPerson checks a value and pointer page with no slog-json exemption | closed |
 | T-03-29 | Tampering | Get/GetByID paths | medium | mitigate | PathSegment on each id (associatedpersons/get.go:20-29,46-51); TestGetRefusals | closed |
 | T-03-30 | Tampering | associatedpersons UpdateParams body | medium | mitigate | All tags omitempty/omitzero; TestUpdate exact body, TestUpdateEmpty `{}` | closed |
 | T-03-31 | Information disclosure | associatedpersons UpdateParams formatting | high | mitigate | associatedpersons/update_params.go:202-215; TestRedactUpdateParams | closed |
@@ -85,7 +85,7 @@ created: "2026-12-05"
 | T-03-45 | Tampering | `assertSandboxPersonFlags` path | low | mitigate | Reads via `associatedpersons.Service.Get` (customers/sandbox_business_test.go:92-96) | closed |
 | T-03-46 | Information disclosure | Sandbox logging of the associated person | low | mitigate | Logs `person.ID` only (customers/sandbox_business_test.go:98) | closed |
 | T-03-47 | Elevation of privilege | Sandbox run reaching a live account | low | accept | Sandbox-host client, sk-test prefix check, gate flags from env only (sandboxtest.go:48,55,66; TestLoad_NeverSetsGateFlags) | closed (accepted, AR-03-02) |
-| T-03-48 | Information disclosure | `shared.Page[T]` list pages (customers, associatedpersons, kyclinks `List`) | medium | mitigate | **Registered at audit (F-1).** `shared.Page[T]` has no LogValue, so `slog.NewJSONHandler` prints each item's email, name, KYC URL and ToS URL; fmt and slog text stay redacted. AGENTS.md:229-232 requires LogValue on SDK types holding PII; AR-3 / UAT 25 covers caller-owned containers only. Planned fix: value-receiver `LogValue` on `Page[T]` (count plus each item's own LogValue) and a TestRedact for Page | open — below high threshold (non-blocking) |
+| T-03-48 | Information disclosure | `shared.Page[T]` list pages (customers, associatedpersons, kyclinks `List`) | medium | mitigate | **Registered at audit (F-1).** Fixed by job 053 (merge 9dd05e8): `Page[T].LogValue` (shared/page.go:37-51) logs `count` and each item via its own LogValue, `[REDACTED]` for items without one; never calls json.Marshal or RawJSON. TestRedactPage plus page checks in TestRedactCustomer, TestRedactPerson, TestRedactLink (no slog-json exemption; they fail with `page leaks under [slog-json]` when the fix is reverted). AGENTS.md Redaction rule added | closed |
 | T-03-SC | Tampering | npm/pip/cargo installs | high | accept | No new dependencies; `go mod tidy -diff` clean | closed (accepted, AR-03-01) |
 
 *Status: open · closed · open — below high threshold (non-blocking)*
@@ -119,6 +119,7 @@ created: "2026-12-05"
 | Audit Date | Threats Total | Closed | Open | Run By |
 |------------|---------------|--------|------|--------|
 | 2026-12-05 | 49 | 47 | 2 (non-blocking) | /gsd-secure-phase (gsd-security-auditor, L1; T-03-48 registered at audit) |
+| 2026-12-05 | 49 | 49 | 0 | /gsd-secure-phase re-run (orchestrator, L1; T-03-28 and T-03-48 closed by job 053, merge 9dd05e8) |
 
 ---
 
@@ -127,6 +128,14 @@ created: "2026-12-05"
 - [x] All threats have a disposition (mitigate / accept / transfer)
 - [x] Accepted risks documented in Accepted Risks Log
 - [x] `threats_open: 0` confirmed
-- [ ] `status: verified` set in frontmatter (after the T-03-48 fix and re-audit)
+- [x] `status: verified` set in frontmatter
 
-**Approval:** pending (T-03-28, T-03-48 fix via factory)
+**Approval:** verified 2026-12-05
+
+## Security Audit 2026-12-05
+
+| Metric | Count |
+|---|---|
+| Threats found | 49 |
+| Closed | 49 |
+| Open | 0 |
