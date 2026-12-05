@@ -39,3 +39,4 @@ All notable changes to this project are documented in this file. The format is b
 - The fixture scrub tool keeps onboarding enum values and removes personal names from messages, and the leak scan catches personal names in sandbox and error fixtures (FND-19).
 - `shared.IdentifyingInformation`, `shared.Document` and `shared.PlaceOfBirth`, with every spec identification type and document purpose as constants, structural `Validate` and `shared.IsCountryCode`, shared by customers and associated persons and never printed (FND-20).
 - `Customers.SimulateKYCApproval` approves a sandbox customer and returns its own result type, refused on a live client, and `sandboxtest.ApprovedCustomer` gives sandbox tests an approved customer (CUS-08).
+- `KYCLinks.Create` creates a hosted KYC link and returns a `KYCLink` with typed KYC and ToS statuses that never prints its URLs (KYC-01).
