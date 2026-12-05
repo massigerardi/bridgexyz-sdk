@@ -1,0 +1,146 @@
+{
+  "associated_persons": [],
+  "capabilities": {
+    "payin_crypto": "pending",
+    "payin_fiat": "pending",
+    "payout_crypto": "pending",
+    "payout_fiat": "pending"
+  },
+  "client_reference_id": "bridge_client_reference_id_X1",
+  "created_at": "2026-10-30T15:58:41.720Z",
+  "email": null,
+  "endorsements": [
+    {
+      "additional_requirements": [
+        "kyc_approval",
+        "tos_acceptance"
+      ],
+      "name": "base",
+      "requirements": {
+        "complete": [
+          "business_name",
+          "business_type",
+          "email_address",
+          "address_of_incorporation",
+          "address_of_operation",
+          "tax_identification_number",
+          "minimal_source_of_funds_data",
+          "proof_of_address",
+          "business_website",
+          "aiprise_business_registry_verification",
+          "address_of_incorporation_completeness",
+          "pre_onboarding_check"
+        ],
+        "issues": [
+          "tax_identification_number_fake_pattern"
+        ],
+        "missing": {
+          "all_of": [
+            "terms_of_service_v1",
+            "business_description",
+            "kyb_review",
+            {
+              "any_of": [
+                "control_person_ownership_attestation",
+                "business_ownership_documents"
+              ]
+            },
+            "associated_persons",
+            "manual_review",
+            "post_processing"
+          ]
+        },
+        "pending": [
+          "adverse_media_screen",
+          "sanctions_screen",
+          "business_blocklist_lookup",
+          "fincen_special_measures_screen",
+          "business_ein_verification",
+          "business_registry_verification",
+          "business_website_verification",
+          "business_lookup",
+          "duplicate_check_tax_id_hash",
+          "duplicate_check_business_name"
+        ]
+      },
+      "status": "incomplete"
+    },
+    {
+      "additional_requirements": [
+        "kyc_approval",
+        "tos_v2_acceptance",
+        "kyc_with_proof_of_address"
+      ],
+      "name": "sepa",
+      "requirements": {
+        "complete": [
+          "business_name",
+          "business_type",
+          "email_address",
+          "address_of_incorporation",
+          "address_of_operation",
+          "tax_identification_number",
+          "minimal_source_of_funds_data",
+          "proof_of_address",
+          "business_website",
+          "aiprise_business_registry_verification",
+          "address_of_incorporation_completeness",
+          "pre_onboarding_check"
+        ],
+        "issues": [
+          "tax_identification_number_fake_pattern"
+        ],
+        "missing": {
+          "all_of": [
+            "terms_of_service_v2",
+            "business_description",
+            "kyb_review",
+            {
+              "any_of": [
+                "control_person_ownership_attestation",
+                "business_ownership_documents"
+              ]
+            },
+            "associated_persons",
+            "manual_review"
+          ]
+        },
+        "pending": [
+          "adverse_media_screen",
+          "sanctions_screen",
+          "business_blocklist_lookup",
+          "fincen_special_measures_screen",
+          "business_ein_verification",
+          "business_registry_verification",
+          "business_website_verification",
+          "business_lookup",
+          "duplicate_check_tax_id_hash",
+          "duplicate_check_business_name"
+        ]
+      },
+      "status": "incomplete"
+    }
+  ],
+  "first_name": "X2",
+  "future_requirements_due": [],
+  "has_accepted_terms_of_service": true,
+  "id": "bridge_id_X3",
+  "last_name": null,
+  "middle_name": null,
+  "persona_inquiry_type": "business",
+  "physical_address": {
+    "country": "X4",
+    "subdivision": "X5"
+  },
+  "registered_address": {
+    "country": "X4",
+    "subdivision": "X5"
+  },
+  "rejection_reasons": [],
+  "requirements_due": [
+    "external_account"
+  ],
+  "status": "awaiting_ubo",
+  "type": "business",
+  "updated_at": "2026-10-30T15:58:50.636Z"
+}

@@ -54,3 +54,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Customers.Create` also creates business customers from `CreateBusinessParams`, with associated persons whose ownership, control and signer flags are always sent (CUS-11).
 - `AssociatedPersons.Get` and `AssociatedPersons.GetByID` read an associated person through the customer-scoped or the top-level route (APR-03).
 - `AssociatedPersons.Update` and `AssociatedPersons.UpdateByID` change only the fields set in `UpdateParams`, through the customer-scoped and top-level routes, and `UpdateParams` never prints personal data (APR-04).
+- `Customers.Update` updates any subset of an individual's or business's fields, never sending unset fields or `type`, and clears `middle_name` with `shared.Null` (CUS-04).
