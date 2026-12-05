@@ -259,6 +259,9 @@ Plans:
 **Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 04-28-PLAN.md — All-customer virtual account history with `updated_*_ms` filters, A5 window probe, CD-69 (VAC-07)
 
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- A blank or `/`-containing customer or virtual account id is refused with *shared.ValidationError and zero requests
+
 ### Phase 5: Money Movement
 **Goal**: Developer can move money with Bridge from Go (create, preview, track, update, cancel and execute transfers, and run liquidation addresses, static memos and prefunded accounts), with each call proven against the sandbox.
 **Depends on**: Phase 4
