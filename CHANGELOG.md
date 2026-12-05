@@ -40,3 +40,4 @@ All notable changes to this project are documented in this file. The format is b
 - `shared.IdentifyingInformation`, `shared.Document` and `shared.PlaceOfBirth`, with every spec identification type and document purpose as constants, structural `Validate` and `shared.IsCountryCode`, shared by customers and associated persons and never printed (FND-20).
 - `Customers.SimulateKYCApproval` approves a sandbox customer and returns its own result type, refused on a live client, and `sandboxtest.ApprovedCustomer` gives sandbox tests an approved customer (CUS-08).
 - `KYCLinks.Create` creates a hosted KYC link and returns a `KYCLink` with typed KYC and ToS statuses that never prints its URLs (KYC-01).
+- `Customers.Create` creates an individual customer from `CreateIndividualParams`, writing `type` itself, sending only the fields set and refusing malformed params before any request, and returns a `Customer` that never prints personal data (CUS-01).
