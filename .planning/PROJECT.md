@@ -16,14 +16,14 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 - ✓ **Idempotency**: every POST takes a required caller-supplied idempotency key (refused when blank, before any network), except the documented keyless POSTs (external account `verify`), which cannot send one. Bodiless POSTs (`deactivate`, `reactivate`, `simulate_kyc_approval`, `tos_links`, `execute`) still carry a key. GET/PUT/DELETE never send one. No retry loop in the SDK — Phase 1
 - ✓ **Exchange Rates**: get rate for a currency pair — Phase 1
 - ✓ **Webhooks (incoming)**: `webhook` package (imports only `shared`) verifies `X-Webhook-Signature: t=<ms>,v0=<base64>` with RSA PKCS#1 v1.5 over `SHA256(SHA256("<t>." + raw body))`, several keys for rotation, a configurable freshness window (10 min default), typed `Event` with redaction, `DecodeObject[T]`, a verifying `http.Handler` with `WithErrorHandler`, and `webhook/webhooktest` signing helpers — Phase 2
+- ✓ **Customers**: individual and business create through one sealed `Create` (every spec payload field, `Validate()` before any request), get with endorsements and requirements, list and `All` by email, partial update (`middle_name` clearable with `null`), delete, ToS link and ToS acceptance link, hosted KYC link (`endorsement`, `redirect_uri`, `dedicated`), sandbox-only `SimulateKYCApproval` and `sandboxtest.ApprovedCustomer`, `Status`/`KYCStatus` with `IsKnown`/`IsTerminal` — Phase 3
+- ✓ **Associated Persons**: list, create (false ownership/control/signer flags always sent), get, partial update and delete, on both the customer-scoped and the top-level paths — Phase 3
+- ✓ **KYC Links**: create, get, list and `All` by `customer_id` or `email` (cursor is a customer id, CD-44) — Phase 3
 
 ### Active
 
 <!-- v0.x scope. Hypotheses until verified against the sandbox. -->
 
-- [ ] **Customers**: create, get, list, update, delete, ToS links (`POST /customers/tos_links`, `GET /customers/{id}/tos_acceptance_link`), per-customer KYC link, sandbox-only `simulate_kyc_approval`
-- [ ] **Associated Persons**: list, create, get, update, delete (customer-scoped)
-- [ ] **KYC Links**: create, get, list
 - [ ] **External Accounts**: create, get, list (customer-scoped and global), update, delete, deactivate, reactivate, keyless `verify`
 - [ ] **Wallets**: create, get (with balances), list (customer-scoped and global), total balances, history; sandbox-only `simulate_deposit` (undocumented by Bridge, flagged in godoc)
 - [ ] **Virtual Accounts**: create, get, list (customer-scoped and global), update, deactivate, reactivate, history (per-account and global); sandbox-only `simulate_deposit` (undocumented by Bridge, flagged in godoc)
@@ -95,6 +95,9 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 | `IdempotencyKey` refuses JSON encoding | Keys must never leak via slog JSON or be silently replaced by a constant placeholder | ✓ Accepted in Phase 1 UAT |
 | Every SDK type holding a `shared.Address` implements its own `LogValue`; caller structs are the caller's responsibility | Address JSON is Bridge's request body, so it cannot be redacted at the JSON level | ✓ Accepted in Phase 1 UAT |
 | Resource ids stay in error text; queries and Bridge message/body never do | Ids are needed for debugging and are not treated as PII | ✓ Accepted in Phase 1 UAT |
+| `KYCLinks.All` pages by the last item's `customer_id` | Bridge's `/kyc_links` cursor takes a customer id and refuses a link id (sandbox, CD-44) | ✓ Accepted in Phase 3 UAT (test 23) as a known limit: links of one customer can be skipped at a page boundary |
+| An empty customer update sends `{}`; `UpdateBusinessParams` keeps `associated_persons` for Bridge to reject | Update params alias the create params so every spec field is sendable; no client-side refusal of a valid no-op | ✓ Accepted in Phase 3 UAT (test 22) |
+| `shared.Page[T]` implements `LogValue` (count plus each item's own LogValue, `[REDACTED]` fallback) | List pages are SDK-owned containers, so the caller-container slog limit (AR-3) must not apply to them | ✓ Good — security audit finding T-03-48 fixed by factory job 053 (Phase 3) |
 
 ## Evolution
 
@@ -114,4 +117,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-04 after Phase 2*
+*Last updated: 2026-12-05 after Phase 3*

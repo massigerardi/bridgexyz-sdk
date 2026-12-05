@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundations** - Contract files, the transport choke point with every safety rule, shared types, test harnesses and a pre-wired client; the gate is a real sandbox exchange-rate GET (completed 2026-12-02)
 - [x] **Phase 2: Inbound Webhooks** - Signature verification with the Go double hash, staleness check, typed events, a verifying handler and signing test helpers (completed 2026-12-04)
-- [ ] **Phase 3: Onboarding** - Customers, associated persons and KYC links, plus the sandbox KYC approval every later sandbox test builds on
+- [x] **Phase 3: Onboarding** - Customers, associated persons and KYC links, plus the sandbox KYC approval every later sandbox test builds on (completed 2026-12-05)
 - [ ] **Phase 4: Accounts** - External accounts (including keyless `verify`), custodial wallets and virtual accounts, with sandbox deposits
 - [ ] **Phase 5: Money Movement** - Transfers with dry run, liquidation addresses and drains, static memos and prefunded accounts
 - [ ] **Phase 6: Webhook Management** - Endpoint management, events, logs, redelivery and global events, feeding each endpoint's public key to the verifier
@@ -156,48 +156,51 @@ Plans:
 **Gate**: CUS-08. `sandboxtest.ApprovedCustomer(t)` underpins the sandbox tests of associated persons, KYC links and Phases 4 and 5. It uses raw transport calls and has no intra-phase wait, so queue it first.
 **Factory queue**: `{FND-17, FND-18, FND-19} → CUS-08 → {CUS-01, APR-02, KYC-01}`; `FND-17 → FND-20 → {CUS-01, APR-02}`; `CUS-01 → {CUS-02, CUS-03, CUS-05, CUS-06, CUS-09, CUS-10, CUS-11}`; `CUS-06 → CUS-07`; `{CUS-01, CUS-11} → CUS-04`; `CUS-11 → CUS-12`; `APR-02 → {APR-01, APR-03, APR-04, APR-05}`; `KYC-01 → {KYC-02, KYC-03}`. CUS-08 precedes CUS-01 because it creates `customers/paths.go` and the package's shared test helpers. Queue with `factory/bin/gsd backlog 3 --force --after CUS-08=FND-17,FND-18,FND-19 --after FND-20=FND-17 --after CUS-01=CUS-08,FND-20 --after APR-02=CUS-08,FND-20 --after KYC-01=CUS-08 --after CUS-02=CUS-01 --after CUS-03=CUS-01 --after CUS-05=CUS-01 --after CUS-06=CUS-01 --after CUS-09=CUS-01 --after CUS-10=CUS-01 --after CUS-11=CUS-01 --after CUS-07=CUS-06 --after CUS-04=CUS-01,CUS-11 --after CUS-12=CUS-11 --after APR-01=APR-02 --after APR-03=APR-02 --after APR-04=APR-02 --after APR-05=APR-02 --after KYC-02=KYC-01 --after KYC-03=KYC-01` (`--force` because plan 03-01 ran through GSD first).
 **Research**: Done (03-RESEARCH.md). Blinx's sandbox captures cover about half the endpoints; the rest rely on spec examples and each requirement's sandbox test. The only evidence of a sandbox approval is for business customers, so CUS-08's first sandbox run settles the approved customer's shape (CD-34).
-**Plans:** 1/26 plans executed in 7 waves (03-01 runs on main through GSD; 03-02..03-26 run as one factory job per requirement, and the CUS-01 job carries both 03-07 and 03-26)
+**Plans:** 27/27 plans complete in 7 waves (03-01 runs on main through GSD; 03-02..03-26 run as one factory job per requirement, and the CUS-01 job carries both 03-07 and 03-26)
 
 Plans:
 **Wave 1**
 - [x] 03-01-PLAN.md — Register FND-17..FND-20 and CUS-10..CUS-12, reword CUS-01 and CUS-09, roadmap queue, union merge for `docs/CONTRACT-DECISIONS.md` and `testdata/README.md` (`.planning/`, `.gitattributes`, AGENTS.md; run before `/factory from-gsd 3`)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 03-02-PLAN.md — `shared.KYCStatus` with IsKnown and IsTerminal, CD-32 terminal sets (FND-17)
-- [ ] 03-03-PLAN.md — `request.PathSegment` refuses `/`, raw or percent-encoded (FND-18, residual R1)
-- [ ] 03-04-PLAN.md — Scrub tool keeps onboarding enums and drops names in messages; leak-scan name patterns and spec allowances (FND-19, residual R5)
+- [x] 03-02-PLAN.md — `shared.KYCStatus` with IsKnown and IsTerminal, CD-32 terminal sets (FND-17)
+- [x] 03-03-PLAN.md — `request.PathSegment` refuses `/`, raw or percent-encoded (FND-18, residual R1)
+- [x] 03-04-PLAN.md — Scrub tool keeps onboarding enums and drops names in messages; leak-scan name patterns and spec allowances (FND-19, residual R5)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 03-05-PLAN.md — Shared identity inputs: IdentifyingInformation (145 types), Document, PlaceOfBirth (FND-20)
-- [ ] 03-06-PLAN.md — Tracer for customers: SimulateKYCApproval, `sandboxtest.ApprovedCustomer`, customers test helpers, CD-33, CD-34 (CUS-08, the gate)
+- [x] 03-05-PLAN.md — Shared identity inputs: IdentifyingInformation (145 types), Document, PlaceOfBirth (FND-20)
+- [x] 03-06-PLAN.md — Tracer for customers: SimulateKYCApproval, `sandboxtest.ApprovedCustomer`, customers test helpers, CD-33, CD-34 (CUS-08, the gate)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 03-07-PLAN.md — Create individual customer, sealed CreateParams, Customer, enums, redaction (CUS-01, part 1 of 2)
-- [ ] 03-08-PLAN.md — Create associated person with false flags always sent, CD-39, CD-40 (APR-02)
-- [ ] 03-09-PLAN.md — Create KYC link, KYCLink, TosStatus, CD-43 (KYC-01)
+- [x] 03-07-PLAN.md — Create individual customer, sealed CreateParams, Customer, enums, redaction (CUS-01, part 1 of 2)
+- [x] 03-08-PLAN.md — Create associated person with false flags always sent, CD-39, CD-40 (APR-02)
+- [x] 03-09-PLAN.md — Create KYC link, KYCLink, TosStatus, CD-43 (KYC-01)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 03-10-PLAN.md — Get customer with endorsement requirements and every spec and sandbox field, CD-36, CD-37 (CUS-02)
-- [ ] 03-11-PLAN.md — List and All customers by email (CUS-03)
-- [ ] 03-12-PLAN.md — Delete customer (CUS-05)
-- [ ] 03-13-PLAN.md — ToS link and ToS acceptance link, `customers.Link`, CD-38 (CUS-06)
-- [ ] 03-14-PLAN.md — `customers.Status.IsTerminal` (CUS-09)
-- [ ] 03-17-PLAN.md — List associated persons, CD-41 (APR-01)
-- [ ] 03-18-PLAN.md — Get associated person, scoped and by id (APR-03)
-- [ ] 03-19-PLAN.md — Partial update of associated persons, scoped and by id, CD-42 (APR-04)
-- [ ] 03-20-PLAN.md — Delete associated person, scoped and by id (APR-05)
-- [ ] 03-21-PLAN.md — Get KYC link (KYC-02)
-- [ ] 03-22-PLAN.md — List and All KYC links, cursor probe, CD-44 (KYC-03)
-- [ ] 03-26-PLAN.md — Individual params validation, sandbox create, CD-35 (CUS-01, part 2 of 2)
+- [x] 03-10-PLAN.md — Get customer with endorsement requirements and every spec and sandbox field, CD-36, CD-37 (CUS-02)
+- [x] 03-11-PLAN.md — List and All customers by email (CUS-03)
+- [x] 03-12-PLAN.md — Delete customer (CUS-05)
+- [x] 03-13-PLAN.md — ToS link and ToS acceptance link, `customers.Link`, CD-38 (CUS-06)
+- [x] 03-14-PLAN.md — `customers.Status.IsTerminal` (CUS-09)
+- [x] 03-17-PLAN.md — List associated persons, CD-41 (APR-01)
+- [x] 03-18-PLAN.md — Get associated person, scoped and by id (APR-03)
+- [x] 03-19-PLAN.md — Partial update of associated persons, scoped and by id, CD-42 (APR-04)
+- [x] 03-20-PLAN.md — Delete associated person, scoped and by id (APR-05)
+- [x] 03-21-PLAN.md — Get KYC link (KYC-02)
+- [x] 03-22-PLAN.md — List and All KYC links, cursor probe, CD-44 (KYC-03)
+- [x] 03-26-PLAN.md — Individual params validation, sandbox create, CD-35 (CUS-01, part 2 of 2)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 03-15-PLAN.md — Remaining individual payload fields and enums (CUS-10)
-- [ ] 03-16-PLAN.md — Create business customer with associated persons (CUS-11)
-- [ ] 03-23-PLAN.md — Customer hosted KYC link with endorsement, redirect_uri and dedicated (CUS-07)
+- [x] 03-15-PLAN.md — Remaining individual payload fields and enums (CUS-10)
+- [x] 03-16-PLAN.md — Create business customer with associated persons (CUS-11)
+- [x] 03-23-PLAN.md — Customer hosted KYC link with endorsement, redirect_uri and dedicated (CUS-07)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 03-24-PLAN.md — Partial customer update with `middle_name` null clear (CUS-04)
-- [ ] 03-25-PLAN.md — Remaining business payload fields and enums (CUS-12)
+- [x] 03-24-PLAN.md — Partial customer update with `middle_name` null clear (CUS-04)
+- [x] 03-25-PLAN.md — Remaining business payload fields and enums (CUS-12)
+
+**Gap closure** *(after UAT)*
+- [x] 03-27-PLAN.md — CUS-11 sandbox test reads the associated person through the typed `AssociatedPersons.Get` (G-03-24, factory job 052)
 
 ### Phase 4: Accounts
 **Goal**: Developer can set up the accounts money moves through (external bank accounts, Bridge custodial wallets and virtual accounts) and fund wallets and virtual accounts in the sandbox.
@@ -263,7 +266,7 @@ Phase 1 starts alone. Once FND-04 and FND-05 merge, Phase 2 runs alongside the r
 |-------|----------------|--------|-----------|
 | 1. Foundations | 21/21 | Complete    | 2026-12-02 |
 | 2. Inbound Webhooks | 9/9 | Complete    | 2026-12-04 |
-| 3. Onboarding | 1/26 | In Progress | - |
+| 3. Onboarding | 27/27 | Complete    | 2026-12-05 |
 | 4. Accounts | 0/TBD | Not started | - |
 | 5. Money Movement | 0/TBD | Not started | - |
 | 6. Webhook Management | 0/TBD | Not started | - |

@@ -1,43 +1,44 @@
 ---
 gsd_state_version: "1.0"
 milestone: v0.1.0
-current_phase: 03
-current_phase_name: Onboarding
-status: executing
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-12-04T15:00:58.084Z"
-last_activity: 2026-12-04
-last_activity_desc: Phase 03 execution started
-state_head: 8f2fff10f6e0b8f080df3a54d139fe8382591db4
+current_phase: 4
+current_phase_name: Accounts
+status: planning
+stopped_at: Phase 3 complete, ready to plan Phase 4
+last_updated: "2026-12-05T13:54:40.013Z"
+last_activity: 2026-12-05
+last_activity_desc: Phase 3 complete, transitioned to Phase 4
+state_head: 837c976df16c94375b8cdf52b51048d836c28a69
 progress:
   total_phases: 7
-  completed_phases: 2
-  total_plans: 56
-  completed_plans: 31
+  completed_phases: 3
+  total_plans: 57
+  completed_plans: 57
+  percent: 43
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-04)
+See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 03 — Onboarding
+**Current focus:** Phase 4 — Accounts
 
 ## Current Position
 
-Phase: 03 (Onboarding) — EXECUTING
-Plan: 2 of 26
-Status: Ready to execute
-Last activity: 2026-12-04 — Phase 03 execution started
+Phase: 4 — Accounts
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-05 — Phase 3 complete, transitioned to Phase 4
 
-Progress: [███░░░░░░░] 29%
+Progress: [████░░░░░░] 43%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 30
+- Total plans completed: 57
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -47,6 +48,7 @@ Progress: [███░░░░░░░] 29%
 |-------|-------|-------|----------|
 | 01 | 21 | - | - |
 | 02 | 9 | - | - |
+| 3 | 27 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -79,6 +81,7 @@ Recent decisions affecting current work:
 - [Phase 2]: Built through the factory (jobs 021-027) plus gap closure 02-09; retroactive SUMMARYs as in Phase 1. Golden proof is digest-only (D-01); the private test key is never committed (UAT 16). UAT 21 tests (20 pass, 1 resolved), SECURITY 33/33 closed, verification passed.
 - [Phase 03]: Phase 3 prerequisites FND-17..FND-20 queue ahead of CUS-08; CUS-01 split into CUS-01, CUS-10, CUS-11, CUS-12 (D-02)
 - [Phase 03]: docs/CONTRACT-DECISIONS.md and testdata/README.md are merge=union; jobs only append to union-merged files
+- [Phase 3]: Built through the factory (jobs 028-051) plus gap closure 03-27 (job 052) and security fix job 053 (`shared.Page[T].LogValue`, T-03-48); retroactive SUMMARYs as before. UAT 25 tests (24 pass, 1 resolved by 03-27), SECURITY 49/49 closed, VALIDATION nyquist-compliant, verification passed 32/32 (re-verified after job 053).
 
 ### Pending Todos
 
@@ -91,10 +94,10 @@ None yet.
 - [Phase 6]: The `POST /webhooks/{id}/send` idempotency-key behaviour must be probed in the sandbox.
 - [All]: The live key prefix is unverified. The guard only tells `sk-test` from everything else (accepted risk AR-6 in 01-SECURITY.md).
 - [Release]: Module path `github.com/massigerardi/bridge-sdk` does not match the GitHub repo `massigerardi/bridgexyz-sdk`; decide before the first tag.
-- [Phase 3]: Before service methods accept untrusted ids, refuse path segments whose unescaped text contains `/` (01-SECURITY R1); before porting customer/KYC captures, make the scrub tool and leak scan catch personal names in `message` text (R5).
 - [Phase 1 follow-ups, non-blocking]: `withoutQuery` recursion depth cap (R4); dotenv gate-flag check case-sensitive on Windows (U1); `TestClient_WithFlagReturnsClient` loads `.env.test` in-process (U6); vendored spec has drifted (specdrift exits 1); CD-21 provenance needs a correcting row; plan 01-09 revive wording; `01-VALIDATION.md` still draft with three filters that match no tests; `development` branch behind `main`.
 
 - [Phase 2 follow-ups, non-blocking]: review WR-01 strict envelope decode (real delivery decodes, UAT 20), WR-02 nil `*Verifier` panics, WR-03 `WithTolerance` has no upper cap; doc notes from UAT 18 (DecodeObject value-type T, Handler logging/rate-limit guidance, rename `handlerCallbackErr`); `02-VALIDATION.md` still draft (nyquist audit not run).
+- [Phase 3 follow-ups, non-blocking]: 03-REVIEW WR-01 customer update omits the spec `type` discriminator with no CD row (CONTEXT D-04 asked for one), WR-02 `Address.State` not refused while onboarding addresses read only `subdivision`; IN-01 `%2e%2e` double-decode residual (R1), IN-02 `GetKYCLink` params unvalidated, IN-03 redaction text inconsistent (kyclinks params log the type name), IN-04 duplicated AssociatedPerson schema with no drift test, IN-05 scrubber name residuals (R5), IN-06 whitespace-only optional strings in associatedpersons; test-only raw paths in `customers/sandbox_delete_test.go:39` and `internal/sandboxtest/approved.go:86`; all dispositions `open` in 03-REVIEW-DISPOSITION.md.
 
 ### Quick Tasks Completed
 
@@ -112,6 +115,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T15:00:57.956Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-12-05
+Stopped at: Phase 3 complete, ready to plan Phase 4
 Resume file: None
