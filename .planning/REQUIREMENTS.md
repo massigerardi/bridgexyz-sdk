@@ -64,7 +64,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Customers
 
 - [x] **CUS-01**: Developer can create an individual customer (`POST /customers`, required idempotency key) through `Customers.Create`, which takes any `CreateParams` and writes `type` itself. `CreateIndividualParams` covers names, email, phone, residential address, birth date, `signed_agreement_id`, endorsements, `has_accepted_terms_of_service`, identifying information, documents and `client_reference_id`. `Validate()` runs before any network call, and the returned `Customer` decodes its id, type, status, names, email, endorsements and timestamps.
-- [ ] **CUS-02**: Developer can get a customer by id (`GET /customers/{id}`) with its status, endorsements and requirements decoded.
+- [x] **CUS-02**: Developer can get a customer by id (`GET /customers/{id}`) with its status, endorsements and requirements decoded.
 - [x] **CUS-03**: Developer can list customers with an optional `email` filter and cursor params (`GET /customers`), and iterate all of them with `All`.
 - [ ] **CUS-04**: Developer can update any subset of a customer's fields (`PUT /customers/{id}`) with update params that are separate from create params and all optional, so unset fields are never sent. `middle_name` can be cleared with an explicit `null`.
 - [ ] **CUS-05**: Developer can delete a customer (`DELETE /customers/{id}`).
@@ -267,7 +267,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WHK-06 | Phase 2 | Complete |
 | WHK-07 | Phase 2 | Complete |
 | CUS-01 | Phase 3 | Complete |
-| CUS-02 | Phase 3 | Pending |
+| CUS-02 | Phase 3 | Complete |
 | CUS-03 | Phase 3 | Complete |
 | CUS-04 | Phase 3 | Pending |
 | CUS-05 | Phase 3 | Pending |
