@@ -16,6 +16,7 @@ const (
 	messageCountryCode       = "must be an ISO 3166-1 alpha-3 code"
 	messageSubdivisionLength = "must be 1 to 3 characters"
 	messageReferenceIDLength = "must be 1 to 256 characters"
+	messageMiddleNameNull    = "must not be set when middle_name is null"
 )
 
 // validateSetString refuses a set value that is blank after trimming space.
