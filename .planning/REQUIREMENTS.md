@@ -68,7 +68,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **CUS-03**: Developer can list customers with an optional `email` filter and cursor params (`GET /customers`), and iterate all of them with `All`.
 - [ ] **CUS-04**: Developer can update any subset of a customer's fields (`PUT /customers/{id}`) with update params that are separate from create params and all optional, so unset fields are never sent. `middle_name` can be cleared with an explicit `null`.
 - [ ] **CUS-05**: Developer can delete a customer (`DELETE /customers/{id}`).
-- [ ] **CUS-06**: Developer can create a ToS link for a new customer (`POST /customers/tos_links`, bodiless and keyed) and get the ToS acceptance link of an existing customer (`GET /customers/{id}/tos_acceptance_link`).
+- [x] **CUS-06**: Developer can create a ToS link for a new customer (`POST /customers/tos_links`, bodiless and keyed) and get the ToS acceptance link of an existing customer (`GET /customers/{id}/tos_acceptance_link`).
 - [ ] **CUS-07**: Developer can get a customer's hosted KYC link (`GET /customers/{id}/kyc_link`) with the optional `endorsement`, `redirect_uri` and `dedicated` query params.
 - [x] **CUS-08**: Developer can approve a customer's KYC in the sandbox (`POST /customers/{id}/simulate_kyc_approval`, bodiless and keyed, sandbox only), getting the `{success, customer_id, kyc_status, message}` response, not a `Customer`. A `sandboxtest.ApprovedCustomer(t)` helper, built on raw transport calls, gives later sandbox tests an approved customer.
 - [ ] **CUS-09**: Developer can check customer and KYC statuses with `IsKnown()` and `IsTerminal()`. `customers.Status` is terminal for `active`, `rejected` and `offboarded`, and `shared.KYCStatus` for `approved`, `rejected` and `offboarded`. Terminal means the onboarding outcome is reached, not that it is permanent. Both sets are recorded in `CONTRACT-DECISIONS.md`.
@@ -271,7 +271,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CUS-03 | Phase 3 | Complete |
 | CUS-04 | Phase 3 | Pending |
 | CUS-05 | Phase 3 | Pending |
-| CUS-06 | Phase 3 | Pending |
+| CUS-06 | Phase 3 | Complete |
 | CUS-07 | Phase 3 | Pending |
 | CUS-08 | Phase 3 | Complete |
 | CUS-09 | Phase 3 | Pending |
