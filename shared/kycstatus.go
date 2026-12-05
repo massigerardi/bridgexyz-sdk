@@ -23,7 +23,8 @@ const (
 	KYCStatusAwaitingUBO KYCStatus = "awaiting_ubo"
 	// KYCStatusUnderReview is a review Bridge is processing.
 	KYCStatusUnderReview KYCStatus = "under_review"
-	// KYCStatusApproved is an approved review.
+	// KYCStatusApproved is an approved review. It is the only KYC status
+	// that means approved.
 	KYCStatusApproved KYCStatus = "approved"
 	// KYCStatusRejected is a rejected review.
 	KYCStatusRejected KYCStatus = "rejected"
@@ -55,6 +56,10 @@ func (s KYCStatus) IsKnown() bool {
 // offboard an approved customer. KYCStatusPaused and
 // KYCStatusDepositsRestricted are not terminal because Bridge can lift them,
 // and unknown values are never terminal (CD-32).
+//
+// IsTerminal is not an access or approval check: it is also true for
+// KYCStatusRejected and KYCStatusOffboarded. Only KYCStatusApproved means
+// approved.
 func (s KYCStatus) IsTerminal() bool {
 	switch s {
 	case KYCStatusApproved, KYCStatusRejected, KYCStatusOffboarded:
