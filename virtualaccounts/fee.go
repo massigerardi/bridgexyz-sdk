@@ -6,11 +6,17 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/shopspring/decimal"
+
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
 // keyDefault is the fee_config source key of the catch-all fee.
 const keyDefault = "default"
+
+// maximumDeveloperFeePercent is the exclusive upper bound of
+// developer_fee_percent.
+var maximumDeveloperFeePercent = decimal.NewFromInt(100)
 
 // feeParamKeys are the FeeParams keys that may sit directly under a
 // fee_config source as a shorthand for its default.
@@ -157,4 +163,22 @@ func (c FeeConfig) Validate() error {
 		}
 	}
 	return nil
+}
+
+// validateFees returns a *shared.ValidationError for the first problem with
+// the developer fee fields of a create or update body, and nil otherwise. It
+// refuses, in order, a developerFeePercent below 0 or at least 100, a
+// feeConfig set together with developerFeePercent, and a feeConfig that fails
+// FeeConfig.Validate.
+func validateFees(developerFeePercent *shared.Amount, feeConfig *FeeConfig) error {
+	if fee := developerFeePercent; fee != nil && (fee.IsNegative() || fee.GreaterThanOrEqual(maximumDeveloperFeePercent)) {
+		return &shared.ValidationError{Field: "developer_fee_percent", Message: "must be at least 0 and below 100"}
+	}
+	if feeConfig == nil {
+		return nil
+	}
+	if developerFeePercent != nil {
+		return &shared.ValidationError{Field: "fee_config", Message: "cannot be combined with developer_fee_percent"}
+	}
+	return feeConfig.Validate()
 }

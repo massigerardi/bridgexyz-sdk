@@ -4,15 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/shopspring/decimal"
-
 	"github.com/massigerardi/bridge-sdk/internal/request"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
-
-// maximumDeveloperFeePercent is the exclusive upper bound of
-// developer_fee_percent.
-var maximumDeveloperFeePercent = decimal.NewFromInt(100)
 
 // Source is the fiat side of a virtual account: the currency its deposits
 // arrive in. It covers the spec schema VirtualAccountSourceInput.
@@ -98,16 +92,7 @@ func (p CreateParams) Validate() error {
 	if p.Destination.targetCount() != 1 {
 		return &shared.ValidationError{Field: "destination", Message: "must set exactly one of address, bridge_wallet_id and prefunded_account_id"}
 	}
-	if fee := p.DeveloperFeePercent; fee != nil && (fee.IsNegative() || fee.GreaterThanOrEqual(maximumDeveloperFeePercent)) {
-		return &shared.ValidationError{Field: "developer_fee_percent", Message: "must be at least 0 and below 100"}
-	}
-	if p.FeeConfig == nil {
-		return nil
-	}
-	if p.DeveloperFeePercent != nil {
-		return &shared.ValidationError{Field: "fee_config", Message: "cannot be combined with developer_fee_percent"}
-	}
-	return p.FeeConfig.Validate()
+	return validateFees(p.DeveloperFeePercent, p.FeeConfig)
 }
 
 // targetCount returns how many of Address, BridgeWalletID and
