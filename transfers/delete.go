@@ -16,7 +16,7 @@ import (
 //
 // Any 2xx is success. The spec documents no response body, and an empty 200
 // body, as Blinx observed (CD-6), yields a transfer with zero fields and an
-// empty RawJSON() (CD-81). A JSON body decodes as Get decodes it. The
+// empty RawJSON() (CD-82). A JSON body decodes as Get decodes it. The
 // returned transfer's RawJSON() holds the unredacted response, including
 // amounts, addresses and deposit instructions; do not log it.
 //
@@ -26,7 +26,7 @@ import (
 // Behaviour observed in sandbox on 2026-12-06: the route answered 200 with
 // the body {}, so the returned transfer has zero fields and RawJSON() is {}.
 // A repeated delete also answered 200 with {}, and a following Get showed
-// the state canceled (CD-81).
+// the state canceled (CD-82).
 func (s *Service) Delete(ctx context.Context, transferID string) (*Transfer, error) {
 	segment, err := request.PathSegment("transfer_id", transferID)
 	if err != nil {

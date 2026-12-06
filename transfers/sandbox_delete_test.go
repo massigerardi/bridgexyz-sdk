@@ -23,7 +23,7 @@ func deleteSandboxTransfer(t *testing.T, service *transfers.Service, transferID 
 // TestSandboxDelete pins what the sandbox answered on 2026-12-06: deleting an
 // awaiting_funds transfer answered 200 with the body {}, not the empty body
 // CD-6 records, a repeated delete answered the same, and a following Get
-// showed canceled (CD-81).
+// showed canceled (CD-82).
 func TestSandboxDelete(t *testing.T) {
 	service := sandboxService(t)
 	created := createSandboxTransfer(t, service, transfers.CreateParams{
