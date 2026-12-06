@@ -12,14 +12,12 @@ import (
 // the conventional EVM burn address.
 const sandboxDestinationAddress = "0x000000000000000000000000000000000000dEaD"
 
-func TestSandboxCreate(t *testing.T) {
-	service := sandboxService(t)
-	wallet := sandboxtest.FundedWallet(t)
-	key := sandboxtest.IdempotencyKey(t)
-	params := transfers.CreateParams{
-		OnBehalfOf:        wallet.CustomerID,
-		ClientReferenceID: "sdk-trf01-" + string(sandboxtest.IdempotencyKey(t)),
-		Amount:            newAmount("1.00"),
+// sandboxWalletParams returns the create params of a 1.00 usdc transfer from
+// wallet to sandboxDestinationAddress on base.
+func sandboxWalletParams(wallet sandboxtest.Wallet) transfers.CreateParams {
+	return transfers.CreateParams{
+		OnBehalfOf: wallet.CustomerID,
+		Amount:     newAmount("1.00"),
 		Source: transfers.Source{
 			Currency: shared.CurrencyUSDC, PaymentRail: shared.PaymentRailBridgeWallet, BridgeWalletID: wallet.ID,
 		},
@@ -27,6 +25,14 @@ func TestSandboxCreate(t *testing.T) {
 			Currency: shared.CurrencyUSDC, PaymentRail: shared.PaymentRailBase, ToAddress: sandboxDestinationAddress,
 		},
 	}
+}
+
+func TestSandboxCreate(t *testing.T) {
+	service := sandboxService(t)
+	wallet := sandboxtest.FundedWallet(t)
+	key := sandboxtest.IdempotencyKey(t)
+	params := sandboxWalletParams(wallet)
+	params.ClientReferenceID = "sdk-trf01-" + string(sandboxtest.IdempotencyKey(t))
 
 	transfer, err := service.Create(t.Context(), params, key)
 	if err != nil {
