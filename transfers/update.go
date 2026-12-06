@@ -73,8 +73,12 @@ func (p UpdateParams) Validate() error {
 // Bridge's refusal of a transfer in another state, returns *shared.APIError.
 //
 // An amount and developer fee update of an awaiting_funds wire onramp
-// succeeded, echoed the new values and kept the state awaiting_funds,
-// observed in sandbox on 2026-12-06 (CD-77).
+// succeeded, echoed the new values and kept the state awaiting_funds, and a
+// return instructions update of an awaiting_funds usdc on base transfer
+// succeeded and echoed the address lowercased, observed in sandbox on
+// 2026-12-06. An amount update of a wallet-sourced transfer in in_review was
+// refused with 400 invalid_parameters and no field names, observed in
+// sandbox on 2026-12-06 (CD-78).
 func (s *Service) Update(ctx context.Context, transferID string, params UpdateParams) (*Transfer, error) {
 	segment, err := request.PathSegment("transfer_id", transferID)
 	if err != nil {
