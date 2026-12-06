@@ -1,0 +1,36 @@
+{
+  "id": "X1",
+  "client_reference_id": "client_transfer_id_123",
+  "state": "awaiting_funds",
+  "on_behalf_of": "X2",
+  "amount": "75.0",
+  "developer_fee": "0.0",
+  "source": {
+    "payment_rail": "ethereum",
+    "currency": "usdc",
+    "from_address": "X3"
+  },
+  "destination": {
+    "payment_rail": "ach",
+    "currency": "usd",
+    "external_account_id": "X4"
+  },
+  "source_deposit_instructions": {
+    "payment_rail": "ethereum",
+    "amount": "75.0",
+    "currency": "usdc",
+    "from_address": "X3",
+    "to_address": "X5"
+  },
+  "receipt": {
+    "initial_amount": "75.0",
+    "developer_fee": "0.0",
+    "exchange_fee": "0.0",
+    "subtotal_amount": "75.0",
+    "gas_fee": "0.0",
+    "final_amount": "75.0",
+    "url": "https://dashboard.bridge.xyz/transaction/X6/receipt/X6"
+  },
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}

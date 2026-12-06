@@ -1,0 +1,47 @@
+{
+  "id": "X1",
+  "client_reference_id": "client_transfer_id_123",
+  "state": "awaiting_funds",
+  "on_behalf_of": "X2",
+  "amount": "75.0",
+  "developer_fee": "0.0",
+  "source": {
+    "payment_rail": "wire",
+    "currency": "usd",
+    "external_account_id": null,
+    "bank_beneficiary_name": "Sender name, if available",
+    "bank_beneficiary_address": "Sender address, if available",
+    "bank_routing_number": "Sender routing, if available",
+    "bank_name": "Sender bank, if available",
+    "imad": "IMAD of incoming wire, if available",
+    "omad": "OMAD of incoming wire, if available (deprecated)"
+  },
+  "destination": {
+    "payment_rail": "ethereum",
+    "currency": "usdc",
+    "to_address": "X3"
+  },
+  "source_deposit_instructions": {
+    "payment_rail": "wire",
+    "amount": "75.0",
+    "currency": "usd",
+    "deposit_message": "BVI7depositmessage",
+    "bank_name": "Bank name",
+    "bank_address": "Bank address",
+    "bank_routing_number": "X4",
+    "bank_account_number": "X5",
+    "bank_beneficiary_name": "Bank beneficiary",
+    "bank_beneficiary_address": "Bank beneficiary address"
+  },
+  "receipt": {
+    "initial_amount": "75.0",
+    "developer_fee": "0.0",
+    "exchange_fee": "0.0",
+    "subtotal_amount": "75.0",
+    "gas_fee": "0.0",
+    "final_amount": "75.0",
+    "url": "https://dashboard.bridge.xyz/transaction/X6/receipt/X6"
+  },
+  "created_at": "2020-01-01T00:00:00.000Z",
+  "updated_at": "2020-01-02T00:00:00.000Z"
+}

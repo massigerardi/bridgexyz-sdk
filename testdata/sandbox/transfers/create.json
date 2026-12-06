@@ -1,0 +1,36 @@
+{
+  "amount": "1.23",
+  "client_reference_id": "bridge_client_reference_id_X1",
+  "created_at": "2026-11-01T13:55:21.790Z",
+  "currency": "usd",
+  "destination": {
+    "currency": "usdc",
+    "payment_rail": "base",
+    "to_address": "X2"
+  },
+  "developer_fee": "0.0",
+  "id": "bridge_id_X4",
+  "on_behalf_of": "X5",
+  "receipt": {
+    "developer_fee": "0.0",
+    "developer_fee_currency": "usdc",
+    "exchange_fee": "0.0",
+    "exchange_fee_currency": "usdc",
+    "final_amount": "1.23",
+    "final_amount_currency": "usdc",
+    "gas_fee": "0.0",
+    "gas_fee_currency": "usdc",
+    "initial_amount": "1.23",
+    "initial_amount_currency": "usdc",
+    "subtotal_amount": "1.23",
+    "subtotal_amount_currency": "usdc"
+  },
+  "source": {
+    "bridge_wallet_id": "bridge_bridge_wallet_id_X6",
+    "currency": "usdc",
+    "from_address": "X7",
+    "payment_rail": "bridge_wallet"
+  },
+  "state": "in_review",
+  "updated_at": "2026-11-01T13:55:21.854Z"
+}

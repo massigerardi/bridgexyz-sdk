@@ -4,6 +4,9 @@ package transfers
 
 import "github.com/massigerardi/bridge-sdk/internal/transport"
 
+// pathTransfers is the collection path of transfers.
+const pathTransfers = "/transfers"
+
 // Service covers the Transfers group of the Bridge API.
 type Service struct{ client *transport.Client }
 
