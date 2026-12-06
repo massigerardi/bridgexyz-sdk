@@ -85,3 +85,4 @@ All notable changes to this project are documented in this file. The format is b
 - `VirtualAccounts.ListHistory` and `AllHistory` read a virtual account's activity, filtered by deposit, transaction hash or event type (VAC-06).
 - `VirtualAccounts.ListHistoryAcrossCustomers` and `AllHistoryAcrossCustomers` read every customer's virtual account activity, filtered like `ListHistory` or by update time (VAC-07).
 - `StaticMemos.Create` creates a static memo with a source, destination and optional developer fee, and returns its deposit instructions without ever printing them (MEM-01).
+- `StaticMemos.Get` returns a static memo with its status, deposit instructions and destination, never printing the instructions or the address (MEM-02).
