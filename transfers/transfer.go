@@ -62,7 +62,9 @@ type Transfer struct {
 // false for it.
 type TransferState string
 
-// The transfer states of the spec schema TransferState.
+// The transfer states the SDK names: the union of the spec schema
+// TransferState, the spec's state filter of GET /transfers, Bridge's transfer
+// states docs and its webhook docs (CD-82).
 const (
 	// TransferStateAwaitingFunds means Bridge waits for the source deposit.
 	TransferStateAwaitingFunds TransferState = "awaiting_funds"
@@ -88,16 +90,64 @@ const (
 	TransferStateRefundFailed TransferState = "refund_failed"
 	// TransferStateRefunded means the funds went back to the source.
 	TransferStateRefunded TransferState = "refunded"
+	// TransferStatePending means the transfer is pending.
+	TransferStatePending TransferState = "pending"
+	// TransferStatePaymentValidated means Bridge validated the payment.
+	TransferStatePaymentValidated TransferState = "payment_validated"
+	// TransferStateKYCRequired means the customer must complete KYC first.
+	TransferStateKYCRequired TransferState = "kyc_required"
+	// TransferStateKYCInReview means the customer's KYC is under review.
+	TransferStateKYCInReview TransferState = "kyc_in_review"
+	// TransferStateDeveloperKYBRequired means the developer must complete
+	// KYB first.
+	TransferStateDeveloperKYBRequired TransferState = "developer_kyb_required"
+	// TransferStateUnderfunded means the deposit was less than the transfer
+	// amount.
+	TransferStateUnderfunded TransferState = "underfunded"
+	// TransferStateMissingReturnPolicy means the transfer waits for a return
+	// policy.
+	TransferStateMissingReturnPolicy TransferState = "missing_return_policy"
+	// TransferStateError means a problem blocked processing and Bridge is
+	// investigating.
+	TransferStateError TransferState = "error"
+	// TransferStateDeactivated means the transfer was deactivated and no
+	// longer accepts funds.
+	TransferStateDeactivated TransferState = "deactivated"
 )
 
-// IsKnown reports whether s is one of the 11 states the spec names.
+// IsKnown reports whether s is one of the TransferState constants, matched
+// exactly.
 func (s TransferState) IsKnown() bool {
 	switch s {
 	case TransferStateAwaitingFunds, TransferStateInReview, TransferStateFundsReceived,
 		TransferStatePaymentSubmitted, TransferStatePaymentProcessed, TransferStateCanceled,
 		TransferStateUndeliverable, TransferStateReturned, TransferStateRefundInFlight,
-		TransferStateRefundFailed, TransferStateRefunded:
+		TransferStateRefundFailed, TransferStateRefunded, TransferStatePending,
+		TransferStatePaymentValidated, TransferStateKYCRequired, TransferStateKYCInReview,
+		TransferStateDeveloperKYBRequired, TransferStateUnderfunded,
+		TransferStateMissingReturnPolicy, TransferStateError, TransferStateDeactivated:
 		return true
 	}
 	return false
+}
+
+// IsTerminal reports whether s is TransferStatePaymentProcessed,
+// TransferStateCanceled, TransferStateRefunded, TransferStateRefundFailed or
+// TransferStateDeactivated. Terminal means Bridge will not move the transfer
+// to another state on its own, so polling can stop. TransferStateError is not
+// terminal because Bridge is still investigating and the transfer can still
+// progress. TransferStateReturned and TransferStateUndeliverable are not
+// terminal because a refund follows. Unknown values are never terminal.
+//
+// IsTerminal is not a success check: it is also true for canceled, refunded,
+// refund failed and deactivated transfers. Only TransferStatePaymentProcessed
+// means the funds were delivered (CD-82).
+func (s TransferState) IsTerminal() bool {
+	switch s {
+	case TransferStatePaymentProcessed, TransferStateCanceled, TransferStateRefunded,
+		TransferStateRefundFailed, TransferStateDeactivated:
+		return true
+	default:
+		return false
+	}
 }
