@@ -89,3 +89,4 @@ All notable changes to this project are documented in this file. The format is b
 - `LiquidationAddresses.Create` creates a liquidation address with chain, currency and one destination, plus rail, currency, references, SWIFT details, developer fee and return instructions, never printing addresses or references (LIQ-01).
 - `StaticMemos.Get` returns a static memo with its status, deposit instructions and destination, never printing the instructions or the address (MEM-02).
 - `Transfers.Get` gets a transfer by id with its state, receipt and source deposit instructions (TRF-03).
+- `Transfers.DryRun` previews a transfer with `dry_run: true` on a copy of the params and returns `DryRunResult{State, Notes}`, never a transfer (TRF-02).
