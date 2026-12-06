@@ -79,3 +79,4 @@ All notable changes to this project are documented in this file. The format is b
 - `VirtualAccounts.Get` returns a virtual account with its status, deposit instructions and destination (VAC-02).
 - `VirtualAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's virtual accounts by status, a page at a time or through iterators (VAC-03).
 - `VirtualAccounts.Update` changes a virtual account's destination, developer fee or fee config with partial params (VAC-04).
+- `VirtualAccounts.Deactivate` and `Reactivate` turn a virtual account off and on (VAC-05).
