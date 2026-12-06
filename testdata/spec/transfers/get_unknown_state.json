@@ -1,0 +1,15 @@
+{
+  "id": "trf_1",
+  "state": "sdk_unnamed_state",
+  "on_behalf_of": "cus_1",
+  "currency": "usd",
+  "amount": "1.0",
+  "source": {
+    "currency": "usdc",
+    "payment_rail": "bridge_wallet"
+  },
+  "destination": {
+    "currency": "usdc",
+    "payment_rail": "base"
+  }
+}
