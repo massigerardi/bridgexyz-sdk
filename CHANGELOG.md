@@ -77,3 +77,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Wallets.ListHistory` and `AllHistory` return a wallet's deposits, withdrawals and returns with an optional time window, never printing amounts (WAL-05).
 - `VirtualAccounts.Create` creates a virtual account with source currency, destination and developer fee or fee config, and returns deposit instructions for every currency without ever printing them (VAC-01).
 - `VirtualAccounts.Get` returns a virtual account with its status, deposit instructions and destination (VAC-02).
+- `VirtualAccounts.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list one customer's or every customer's virtual accounts by status, a page at a time or through iterators (VAC-03).
