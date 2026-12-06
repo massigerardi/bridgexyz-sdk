@@ -18,7 +18,7 @@ import (
 // UpdatedAfter and UpdatedBefore are sent as Unix milliseconds
 // (updated_after_ms, updated_before_ms), and only when non-zero. Bridge
 // accepts at most one of starting_after, ending_before, updated_after_ms and
-// updated_before_ms (CD-25, CD-75). Bridge's undocumented created_after_ms
+// updated_before_ms (CD-25, CD-77). Bridge's undocumented created_after_ms
 // and created_before_ms are not modelled.
 type ListParams struct {
 	shared.CursorParams
@@ -37,7 +37,7 @@ type ListParams struct {
 
 // Validate returns a *shared.ValidationError when the cursor params are
 // invalid, or when more than one of StartingAfter, EndingBefore,
-// UpdatedAfter and UpdatedBefore is set (field updated_after_ms, CD-75),
+// UpdatedAfter and UpdatedBefore is set (field updated_after_ms, CD-77),
 // checked in that order. State is not checked. It runs before any I/O.
 func (p ListParams) Validate() error {
 	if err := p.CursorParams.Validate(); err != nil {
@@ -97,7 +97,7 @@ func (s *Service) List(ctx context.Context, params ListParams) (*shared.Page[Tra
 // Params that fail Validate, set StartingAfter or EndingBefore, or set
 // UpdatedAfter or UpdatedBefore yield one *shared.ValidationError before any
 // request: Bridge answers 400 to a time filter alongside the cursor this
-// iterator sets from the second page on (CD-25, CD-75). Use List to page
+// iterator sets from the second page on (CD-25, CD-77). Use List to page
 // manually or to filter by update time.
 func (s *Service) All(ctx context.Context, params ListParams) iter.Seq2[Transfer, error] {
 	if err := params.Validate(); err != nil {
