@@ -135,7 +135,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **TRF-07**: Developer can cancel an `awaiting_funds` transfer (`DELETE /transfers/{id}`). An empty 200 body is tolerated.
 - [ ] **TRF-08**: Developer can execute a transfer with a pending trade (`POST /transfers/{id}/execute`, bodiless and keyed).
 - [x] **TRF-09**: Developer can list transfers with pending trades (`GET /transfers/pending`) with cursor params and an `All` iterator.
-- [ ] **TRF-10**: Developer can check `TransferState.IsTerminal()` and `IsKnown()` over the union of states from the spec, the docs and real webhook payloads. The terminal set follows Bridge's transfer-states docs (`error` is not terminal) and is recorded in `CONTRACT-DECISIONS.md`. Unknown states return `false` for both.
+- [x] **TRF-10**: Developer can check `TransferState.IsTerminal()` and `IsKnown()` over the union of states from the spec, the docs and real webhook payloads. The terminal set follows Bridge's transfer-states docs (`error` is not terminal) and is recorded in `CONTRACT-DECISIONS.md`. Unknown states return `false` for both.
 
 ### Liquidation Addresses
 
@@ -324,7 +324,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRF-07 | Phase 5 | Complete |
 | TRF-08 | Phase 5 | Pending |
 | TRF-09 | Phase 5 | Complete |
-| TRF-10 | Phase 5 | Pending |
+| TRF-10 | Phase 5 | Complete |
 | LIQ-01 | Phase 5 | Complete |
 | LIQ-02 | Phase 5 | Pending |
 | LIQ-03 | Phase 5 | Pending |
