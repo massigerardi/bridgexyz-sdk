@@ -1,0 +1,97 @@
+{
+  "count": 4,
+  "data": [
+    {
+      "id": "va_event_456",
+      "customer_id": "cust_alice",
+      "virtual_account_id": "va_123",
+      "type": "payment_submitted",
+      "amount": "120.0",
+      "currency": "usdc",
+      "developer_fee_amount": "1.25",
+      "exchange_fee_amount": "2.2",
+      "subtotal_amount": "120.0",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2024-01-01T00:00:00.000Z",
+      "destination_tx_hash": "0xdeadbeef",
+      "source": {
+        "payment_rail": "ach_push",
+        "description": "ACH description",
+        "sender_name": "The name of the business or individual who initiated the ACH",
+        "sender_bank_routing_number": "The routing number of the entity that initiated this ACH transaction",
+        "trace_number": "The unique, a 15-digit number associated with each ACH transaction that is used for tracking and reconciling transactions"
+      }
+    },
+    {
+      "id": "va_event_123",
+      "customer_id": "cust_alice",
+      "virtual_account_id": "va_123",
+      "type": "funds_received",
+      "amount": "123.45",
+      "currency": "usd",
+      "developer_fee_amount": "0.0",
+      "exchange_fee_amount": "0.0",
+      "subtotal_amount": "123.45",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2024-01-01T00:00:00.000Z",
+      "source": {
+        "payment_rail": "ach_push",
+        "description": "ACH description",
+        "sender_name": "The name of the business or individual who initiated the ACH",
+        "sender_bank_routing_number": "The routing number of the entity that initiated this ACH transaction",
+        "trace_number": "The unique, a 15-digit number associated with each ACH transaction that is used for tracking and reconciling transactions"
+      }
+    },
+    {
+      "id": "va_event_789",
+      "customer_id": "cust_alice",
+      "virtual_account_id": "va_456",
+      "type": "payment_processed",
+      "amount": "123.45",
+      "currency": "usdc",
+      "developer_fee_amount": "0.0",
+      "exchange_fee_amount": "0.0",
+      "subtotal_amount": "123.45",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_789",
+      "created_at": "2025-06-01T00:00:00.000Z",
+      "source": {
+        "payment_rail": "spei",
+        "description": "Receiving CLABE | clave de rastreo | SPEI reference",
+        "tracking_number": "The unique tracking number or clave de rastreo for this SPEI transaction",
+        "sender_name": "The name of the business or individual who initiated the SPEI credit",
+        "clabe": "646180546700000164",
+        "reference": "The reference or concepto de pago for this SPEI transaction"
+      }
+    },
+    {
+      "id": "va_event_321",
+      "customer_id": "cust_alice",
+      "virtual_account_id": "va_123",
+      "type": "refund",
+      "amount": "250.0",
+      "currency": "usd",
+      "developer_fee_amount": "0.0",
+      "exchange_fee_amount": "0.0",
+      "subtotal_amount": "250.0",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_456",
+      "created_at": "2024-01-02T00:00:00.000Z",
+      "refund": {
+        "code": "R03",
+        "reason": "Risk Rejection",
+        "refunded_at": "2024-01-02T00:00:00.000Z",
+        "risk_rejection_reason": "Exceeds Transaction Limits"
+      },
+      "source": {
+        "payment_rail": "ach_push",
+        "description": "ACH description",
+        "sender_name": "The name of the business or individual who initiated the ACH",
+        "sender_bank_routing_number": "The routing number of the entity that initiated this ACH transaction",
+        "trace_number": "The unique, a 15-digit number associated with each ACH transaction that is used for tracking and reconciling transactions"
+      }
+    }
+  ]
+}
