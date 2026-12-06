@@ -64,7 +64,7 @@ type TransferState string
 
 // The transfer states the SDK names: the union of the spec schema
 // TransferState, the spec's state filter of GET /transfers, Bridge's transfer
-// states docs and its webhook docs (CD-82).
+// states docs and its webhook docs (CD-83).
 const (
 	// TransferStateAwaitingFunds means Bridge waits for the source deposit.
 	TransferStateAwaitingFunds TransferState = "awaiting_funds"
@@ -141,7 +141,7 @@ func (s TransferState) IsKnown() bool {
 //
 // IsTerminal is not a success check: it is also true for canceled, refunded,
 // refund failed and deactivated transfers. Only TransferStatePaymentProcessed
-// means the funds were delivered (CD-82).
+// means the funds were delivered (CD-83).
 func (s TransferState) IsTerminal() bool {
 	switch s {
 	case TransferStatePaymentProcessed, TransferStateCanceled, TransferStateRefunded,
