@@ -97,3 +97,4 @@ All notable changes to this project are documented in this file. The format is b
 - `transfers.TransferState` names every transfer state from the spec, the docs and webhook payloads, and gains `IsTerminal()`, which reports `error` as not terminal (TRF-10).
 - `Transfers.Delete` cancels an `awaiting_funds` transfer through `DELETE /transfers/{id}` and accepts Bridge's empty or `{}` 200 body (TRF-07).
 - `Transfers.Execute` force-executes a transfer's pending USDT trade through the bodiless, keyed `POST /transfers/{id}/execute` (TRF-08).
+- `LiquidationAddresses.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list a customer's liquidation addresses and every liquidation address with cursor params and iterators (LIQ-03).
