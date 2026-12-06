@@ -15,7 +15,7 @@ type dryRunBody struct {
 
 // DryRunResult is Bridge's answer to a valid dry run, the spec schema
 // TransferRouteResponse. It is its own small type, not a Transfer: it has no
-// id, and "valid" is not a TransferState (CD-75).
+// id, and "valid" is not a TransferState (CD-76).
 //
 // It carries no credential or PII. RawJSON returns the unredacted response;
 // do not log it.
@@ -38,7 +38,7 @@ const (
 	DryRunStateValid DryRunState = "valid"
 	// DryRunStateInvalid means Bridge would refuse the transfer. It is in the
 	// spec but has not been observed: an invalid route was observed in
-	// sandbox on 2026-10-27 to answer an error status instead (CD-75).
+	// sandbox on 2026-10-27 to answer an error status instead (CD-76).
 	DryRunStateInvalid DryRunState = "invalid"
 )
 
@@ -63,14 +63,14 @@ func (s DryRunState) IsKnown() bool {
 // order has been seen: a create that reused a dry-run key was observed in
 // sandbox on 2026-10-27 to create a real transfer, because Bridge does not
 // store dry runs under their key. The SDK cannot enforce distinct keys across calls
-// (CD-75).
+// (CD-76).
 //
 // Params that fail Validate return *shared.ValidationError, and a blank key
 // returns shared.ErrIdempotencyKeyRequired, before any request. An invalid
 // route returns the same error as Create, a *shared.APIError, not a result.
 // A valid route was observed in sandbox on 2026-11-01 to answer 200
 // {"state":"valid","notes":[]}; the spec documents 201, and any 2xx is
-// success (CD-9, CD-75).
+// success (CD-9, CD-76).
 func (s *Service) DryRun(ctx context.Context, params CreateParams, key shared.IdempotencyKey) (*DryRunResult, error) {
 	if err := params.Validate(); err != nil {
 		return nil, err
