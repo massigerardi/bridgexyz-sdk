@@ -4,6 +4,14 @@ package staticmemos
 
 import "github.com/massigerardi/bridge-sdk/internal/transport"
 
+const (
+	// pathCustomers is the base path of every customer-scoped static memo
+	// route.
+	pathCustomers = "/customers"
+	// segmentStaticMemos is the path segment after a customer id.
+	segmentStaticMemos = "static_memos"
+)
+
 // Service covers the Static Memos group of the Bridge API.
 type Service struct{ client *transport.Client }
 

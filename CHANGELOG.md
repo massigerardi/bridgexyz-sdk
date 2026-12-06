@@ -84,3 +84,4 @@ All notable changes to this project are documented in this file. The format is b
 - `VirtualAccounts.SimulateDeposit` simulates a fiat deposit into a sandbox virtual account and is refused on a live client (VAC-08).
 - `VirtualAccounts.ListHistory` and `AllHistory` read a virtual account's activity, filtered by deposit, transaction hash or event type (VAC-06).
 - `VirtualAccounts.ListHistoryAcrossCustomers` and `AllHistoryAcrossCustomers` read every customer's virtual account activity, filtered like `ListHistory` or by update time (VAC-07).
+- `StaticMemos.Create` creates a static memo with a source, destination and optional developer fee, and returns its deposit instructions without ever printing them (MEM-01).
