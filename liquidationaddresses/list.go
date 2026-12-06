@@ -42,7 +42,7 @@ func (s *Service) List(ctx context.Context, customerID string, params ListParams
 //
 // All sends params.Limit on every page, or limit 100 when Limit is 0, and
 // sets starting_after itself from the second page on, to the liquidation
-// address id of the last item (CD-85). It stops after a page shorter than the
+// address id of the last item (CD-86). It stops after a page shorter than the
 // limit, and yields shared.ErrCursorStalled once when the next cursor is
 // empty or was already used.
 //
@@ -79,7 +79,7 @@ func (s *Service) ListAcrossCustomers(ctx context.Context, params ListParams) (*
 // liquidation address id of the last item. It stops after a page shorter
 // than the limit, and yields shared.ErrCursorStalled once when the next
 // cursor is empty or was already used, so a cursor Bridge ignores ends the
-// range instead of looping (CD-85).
+// range instead of looping (CD-86).
 //
 // Params that fail Validate, or that set StartingAfter or EndingBefore,
 // yield one *shared.ValidationError before any request. Use

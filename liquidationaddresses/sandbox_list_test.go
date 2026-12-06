@@ -155,7 +155,7 @@ func TestSandboxListAcrossCustomers(t *testing.T) {
 	t.Logf("AllAcrossCustomers with limit 1: %d requests, ids %v, error %v", len(recorder.recorded()), ids, iterationErr)
 	if iterationErr != nil {
 		// A cursor Bridge ignores repeats the first page, which the
-		// iterator reports as a stalled cursor (CD-85).
+		// iterator reports as a stalled cursor (CD-86).
 		if !errors.Is(iterationErr, shared.ErrCursorStalled) {
 			t.Fatalf("AllAcrossCustomers: %v, want nil or shared.ErrCursorStalled", iterationErr)
 		}
