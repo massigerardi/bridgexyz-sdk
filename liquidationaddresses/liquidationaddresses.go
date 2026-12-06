@@ -4,6 +4,14 @@ package liquidationaddresses
 
 import "github.com/massigerardi/bridge-sdk/internal/transport"
 
+const (
+	// pathCustomers is the base path of every customer-scoped liquidation
+	// address route.
+	pathCustomers = "/customers"
+	// segmentLiquidationAddresses is the path segment after a customer id.
+	segmentLiquidationAddresses = "liquidation_addresses"
+)
+
 // Service covers the Liquidation Addresses group of the Bridge API.
 type Service struct{ client *transport.Client }
 
