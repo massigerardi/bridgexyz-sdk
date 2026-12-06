@@ -50,7 +50,7 @@ func TestSandboxUpdateAwaitingFunds(t *testing.T) {
 // TestSandboxUpdateWalletSource pins the refusal the sandbox answered on
 // 2026-12-06: an amount update of a wallet-sourced transfer, which starts in
 // in_review, is refused with 400 invalid_parameters and no field names
-// (CD-78).
+// (CD-79).
 func TestSandboxUpdateWalletSource(t *testing.T) {
 	service := sandboxService(t)
 	created := createSandboxTransfer(t, service, sandboxWalletParams(sandboxtest.FundedWallet(t)))
@@ -72,7 +72,7 @@ func TestSandboxUpdateWalletSource(t *testing.T) {
 // TestSandboxUpdateReturnInstructions updates the return instructions of an
 // awaiting_funds transfer from usdc on base, a crypto source rail. The
 // sandbox echoed the address lowercased on 2026-12-06, so it is compared
-// without case (CD-78).
+// without case (CD-79).
 func TestSandboxUpdateReturnInstructions(t *testing.T) {
 	service := sandboxService(t)
 	created := createSandboxTransfer(t, service, transfers.CreateParams{

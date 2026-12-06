@@ -78,7 +78,7 @@ func (p UpdateParams) Validate() error {
 // succeeded and echoed the address lowercased, observed in sandbox on
 // 2026-12-06. An amount update of a wallet-sourced transfer in in_review was
 // refused with 400 invalid_parameters and no field names, observed in
-// sandbox on 2026-12-06 (CD-78).
+// sandbox on 2026-12-06 (CD-79).
 func (s *Service) Update(ctx context.Context, transferID string, params UpdateParams) (*Transfer, error) {
 	segment, err := request.PathSegment("transfer_id", transferID)
 	if err != nil {
