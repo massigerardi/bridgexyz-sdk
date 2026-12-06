@@ -98,3 +98,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Transfers.Delete` cancels an `awaiting_funds` transfer through `DELETE /transfers/{id}` and accepts Bridge's empty or `{}` 200 body (TRF-07).
 - `Transfers.Execute` force-executes a transfer's pending USDT trade through the bodiless, keyed `POST /transfers/{id}/execute` (TRF-08).
 - `LiquidationAddresses.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list a customer's liquidation addresses and every liquidation address with cursor params and iterators (LIQ-03).
+- `LiquidationAddresses.Get` reads one liquidation address of a customer through `GET /customers/{id}/liquidation_addresses/{id}`, never printing its addresses or references (LIQ-02).
