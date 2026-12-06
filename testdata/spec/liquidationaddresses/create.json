@@ -1,0 +1,16 @@
+{
+  "id": "la_123",
+  "chain": "ethereum",
+  "customer_id": "cust_123",
+  "external_account_id": "ext_123",
+  "address": "0x4d0280da2f2fDA5103914bCc5aad114743152A9c",
+  "currency": "usdc",
+  "supported_currencies": {
+    "ethereum": [
+      "usdc"
+    ]
+  },
+  "state": "active",
+  "created_at": "2023-11-22T21:31:30.515Z",
+  "updated_at": "2023-11-22T21:31:30.515Z"
+}
