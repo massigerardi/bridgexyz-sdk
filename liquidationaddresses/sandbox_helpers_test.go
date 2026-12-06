@@ -105,7 +105,7 @@ func createUSExternalAccount(ctx context.Context, client *transport.Client, cust
 // externalAccountSandboxParams returns usdc on chain paid out by ach in usd
 // to the external account externalAccountID. Bridge refuses a second address
 // with the same external account, chain, currency and rail for one customer
-// (CD-73), so each test that shares the customer's external account uses its
+// (CD-80), so each test that shares the customer's external account uses its
 // own chain.
 func externalAccountSandboxParams(externalAccountID string, chain shared.Chain) liquidationaddresses.CreateParams {
 	return liquidationaddresses.CreateParams{
