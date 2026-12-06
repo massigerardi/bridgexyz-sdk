@@ -151,7 +151,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Static Memos
 
-- [ ] **MEM-01**: Developer can create a static memo (`POST /customers/{id}/static_memos`, required key) with source and destination, getting the deposit instructions.
+- [x] **MEM-01**: Developer can create a static memo (`POST /customers/{id}/static_memos`, required key) with source and destination, getting the deposit instructions.
 - [ ] **MEM-02**: Developer can get a static memo (`GET /customers/{id}/static_memos/{smId}`).
 - [ ] **MEM-03**: Developer can list a customer's static memos and all static memos, filtered by `status`, with cursor params (`GET /customers/{id}/static_memos`, `GET /static_memos`), with `All` iterators.
 - [ ] **MEM-04**: Developer can update a static memo's destination and developer fee (`PUT /customers/{id}/static_memos/{smId}`) with partial params.
@@ -334,7 +334,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LIQ-07 | Phase 5 | Pending |
 | LIQ-08 | Phase 5 | Pending |
 | LIQ-09 | Phase 5 | Pending |
-| MEM-01 | Phase 5 | Pending |
+| MEM-01 | Phase 5 | Complete |
 | MEM-02 | Phase 5 | Pending |
 | MEM-03 | Phase 5 | Pending |
 | MEM-04 | Phase 5 | Pending |
