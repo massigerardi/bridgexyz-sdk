@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-11-09T18:17:38.127Z",
+  "customer_id": "bridge_customer_id_X1",
+  "destination": {
+    "address": "X2",
+    "currency": "usdc",
+    "payment_rail": "ethereum"
+  },
+  "developer_fee_percent": "0.0",
+  "id": "bridge_id_X3",
+  "source_deposit_instructions": {
+    "bank_account_number": "X4",
+    "bank_address": "X5",
+    "bank_beneficiary_address": "X6",
+    "bank_beneficiary_name": "X7",
+    "bank_name": "X8",
+    "bank_routing_number": "X9",
+    "currency": "usd",
+    "payment_rail": "ach_push",
+    "payment_rails": [
+      "ach_push",
+      "fednow",
+      "wire"
+    ]
+  },
+  "status": "activated"
+}
