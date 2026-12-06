@@ -129,7 +129,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **TRF-01**: Developer can create a transfer (`POST /transfers`, required key) with `on_behalf_of`, a typed source and destination (currency, payment rail, wallet, external account or address, references, SWIFT details), an optional amount, developer fee, features, return instructions and client reference id.
 - [x] **TRF-02**: Developer can dry-run a transfer with `Transfers.DryRun`. It copies the params with `dry_run: true` (never changing the caller's value) and returns `DryRunResult{State, Notes}`, never a `*Transfer`. Godoc says the dry-run key must differ from the real create's key, because the reverse order (dry run after create) has not been tested in the sandbox.
 - [x] **TRF-03**: Developer can get a transfer by id (`GET /transfers/{id}`), with `receipt`, `source_deposit_instructions` and the state decoded.
-- [ ] **TRF-04**: Developer can list transfers (`GET /transfers`) filtered by `tx_hash`, `state`, `template_id` and `updated_after_ms` / `updated_before_ms`, with cursor params. `All` refuses to combine cursors with the time filters (Bridge answers 400 on page 2).
+- [x] **TRF-04**: Developer can list transfers (`GET /transfers`) filtered by `tx_hash`, `state`, `template_id` and `updated_after_ms` / `updated_before_ms`, with cursor params. `All` refuses to combine cursors with the time filters (Bridge answers 400 on page 2).
 - [ ] **TRF-05**: Developer can list a customer's transfers (`GET /customers/{id}/transfers`) with the same filters and an `All` iterator.
 - [ ] **TRF-06**: Developer can update an `awaiting_funds` transfer's amount, developer fee or return instructions (`PUT /transfers/{id}`, which answers 201) with partial update params.
 - [ ] **TRF-07**: Developer can cancel an `awaiting_funds` transfer (`DELETE /transfers/{id}`). An empty 200 body is tolerated.
@@ -318,7 +318,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRF-01 | Phase 5 | Complete |
 | TRF-02 | Phase 5 | Complete |
 | TRF-03 | Phase 5 | Complete |
-| TRF-04 | Phase 5 | Pending |
+| TRF-04 | Phase 5 | Complete |
 | TRF-05 | Phase 5 | Pending |
 | TRF-06 | Phase 5 | Pending |
 | TRF-07 | Phase 5 | Pending |
