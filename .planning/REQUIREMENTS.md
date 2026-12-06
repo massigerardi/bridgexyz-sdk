@@ -132,7 +132,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **TRF-04**: Developer can list transfers (`GET /transfers`) filtered by `tx_hash`, `state`, `template_id` and `updated_after_ms` / `updated_before_ms`, with cursor params. `All` refuses to combine cursors with the time filters (Bridge answers 400 on page 2).
 - [x] **TRF-05**: Developer can list a customer's transfers (`GET /customers/{id}/transfers`) with the same filters and an `All` iterator.
 - [x] **TRF-06**: Developer can update an `awaiting_funds` transfer's amount, developer fee or return instructions (`PUT /transfers/{id}`, which answers 201) with partial update params.
-- [ ] **TRF-07**: Developer can cancel an `awaiting_funds` transfer (`DELETE /transfers/{id}`). An empty 200 body is tolerated.
+- [x] **TRF-07**: Developer can cancel an `awaiting_funds` transfer (`DELETE /transfers/{id}`). An empty 200 body is tolerated.
 - [ ] **TRF-08**: Developer can execute a transfer with a pending trade (`POST /transfers/{id}/execute`, bodiless and keyed).
 - [x] **TRF-09**: Developer can list transfers with pending trades (`GET /transfers/pending`) with cursor params and an `All` iterator.
 - [ ] **TRF-10**: Developer can check `TransferState.IsTerminal()` and `IsKnown()` over the union of states from the spec, the docs and real webhook payloads. The terminal set follows Bridge's transfer-states docs (`error` is not terminal) and is recorded in `CONTRACT-DECISIONS.md`. Unknown states return `false` for both.
@@ -321,7 +321,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRF-04 | Phase 5 | Complete |
 | TRF-05 | Phase 5 | Complete |
 | TRF-06 | Phase 5 | Complete |
-| TRF-07 | Phase 5 | Pending |
+| TRF-07 | Phase 5 | Complete |
 | TRF-08 | Phase 5 | Pending |
 | TRF-09 | Phase 5 | Complete |
 | TRF-10 | Phase 5 | Pending |
