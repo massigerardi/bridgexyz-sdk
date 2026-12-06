@@ -127,6 +127,12 @@ func TestRedactParts(t *testing.T) {
 			struct{ P transfers.CreateParams }{P: params}, sentinels...)
 		assertConstantForm(t, params, params.LogValue(), "transfers.CreateParams{[REDACTED]}")
 	})
+	t.Run("UpdateParams", func(t *testing.T) {
+		params := transfers.UpdateParams{Amount: newAmount("20.00"), ReturnInstructions: sentinelReturnInstructions()}
+		assertRedacted(t, params, &params, transfers.UpdateParams{},
+			struct{ P transfers.UpdateParams }{P: params}, sentinels...)
+		assertConstantForm(t, params, params.LogValue(), "transfers.UpdateParams{[REDACTED]}")
+	})
 	t.Run("Source", func(t *testing.T) {
 		source := sentinelSource()
 		assertRedacted(t, source, &source, transfers.Source{},
