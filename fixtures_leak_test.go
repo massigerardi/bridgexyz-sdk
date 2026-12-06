@@ -36,6 +36,9 @@ var leakAllowances = []leakAllowance{
 	{file: "spec/externalaccounts/create_us.json", pattern: "digit string", reason: "verbatim spec example SuccessfulExternalAccountResponse; its routing number is Bridge's documentation value, not a real bank account"},
 	{file: "spec/virtualaccounts/create_gb.json", pattern: "digit string", reason: "verbatim spec example gb of POST /customers/{customerID}/virtual_accounts; its account number and sort code are Bridge's documentation values, not a real bank account"},
 	{file: "spec/virtualaccounts/create_gb.json", pattern: "uuid", reason: "verbatim spec example gb of POST /customers/{customerID}/virtual_accounts; its id is Bridge's documentation placeholder, not a real virtual account"},
+	{file: "spec/liquidationaddresses/create.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulLiquidationAddressCreateResponse; its address is Bridge's documentation value, not a real wallet"},
+	{file: "spec/liquidationaddresses/create_sepa.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulSepaLiquidationAddressCreateResponse; its address is Bridge's documentation value, not a real wallet"},
+	{file: "spec/liquidationaddresses/create_multichain.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulMultiChainLiquidationAddressCreateResponse; its address is Bridge's documentation value, not a real wallet"},
 }
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it

@@ -1,0 +1,26 @@
+{
+  "id": "la_123",
+  "chain": "ethereum",
+  "customer_id": "cust_123",
+  "external_account_id": "ext_123",
+  "address": "0xdeadbeef",
+  "currency": "usdc",
+  "destination_payment_rail": "swift",
+  "destination_currency": "usd",
+  "destination_swift_reference": "SWIFT reference",
+  "destination_charge_bearer": "our",
+  "destination_swift_details": {
+    "instructed_currency": "sgd",
+    "purpose": "Salary payment",
+    "category_purpose_code": "SALA"
+  },
+  "custom_developer_fee_percent": "0.5",
+  "global_developer_fee_percent": {
+    "percent": "0.2"
+  },
+  "return_address": null,
+  "return_memo": "return memo",
+  "state": "active",
+  "created_at": "2023-11-22T21:31:30.515Z",
+  "updated_at": "2023-11-23T09:12:45.120Z"
+}
