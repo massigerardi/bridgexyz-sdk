@@ -122,7 +122,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **VAC-06**: Developer can get a virtual account's activity history (`GET /customers/{id}/virtual_accounts/{vaId}/history`) filtered by `deposit_id`, `deposit_ids[]`, `tx_hash` or `event_type`, with cursor params. The event `type` is an open enum, including `funds_below_threshold`.
 - [ ] **VAC-07**: Developer can get every customer's virtual account activity (`GET /virtual_accounts/history`) with the VAC-06 filters plus `updated_after_ms` / `updated_before_ms`. Bridge accepts at most one of `starting_after`, `ending_before`, `updated_after_ms` and `updated_before_ms`, so `Validate()` refuses more than one and `All` refuses the time filters.
 - [ ] **VAC-08**: Developer can simulate a fiat deposit into a virtual account in the sandbox (`POST …/simulate_deposit` with `{currency, amount}`, required key, sandbox only). Godoc flags it as undocumented, and the response shape is taken from a sandbox capture.
-- [ ] **VAC-09**: Developer can check virtual account status (`shared.VirtualAccountActivationStatus`: `activated`, `deactivated`) and the thirteen spec event types (`virtualaccounts.EventType`, `funds_below_threshold` included) with `IsKnown()`; unknown values decode without error.
+- [x] **VAC-09**: Developer can check virtual account status (`shared.VirtualAccountActivationStatus`: `activated`, `deactivated`) and the thirteen spec event types (`virtualaccounts.EventType`, `funds_below_threshold` included) with `IsKnown()`; unknown values decode without error.
 
 ### Transfers
 
@@ -314,7 +314,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAC-06 | Phase 4 | Pending |
 | VAC-07 | Phase 4 | Pending |
 | VAC-08 | Phase 4 | Pending |
-| VAC-09 | Phase 4 | Pending |
+| VAC-09 | Phase 4 | Complete |
 | TRF-01 | Phase 5 | Pending |
 | TRF-02 | Phase 5 | Pending |
 | TRF-03 | Phase 5 | Pending |
