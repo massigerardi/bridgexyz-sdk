@@ -1,0 +1,83 @@
+{
+  "count": 3,
+  "data": [
+    {
+      "created_at": "2026-11-09T18:17:40.411Z",
+      "customer_id": "bridge_customer_id_X1",
+      "destination": {
+        "address": "X2",
+        "currency": "eurc",
+        "payment_rail": "base"
+      },
+      "developer_fee_percent": "0.0",
+      "id": "bridge_id_X3",
+      "source_deposit_instructions": {
+        "account_holder_name": "X4",
+        "bank_address": "X5",
+        "bank_beneficiary_address": "X6",
+        "bank_beneficiary_name": "X4",
+        "bank_name": "X7",
+        "bic": "X8",
+        "currency": "eur",
+        "iban": "X9",
+        "payment_rails": [
+          "sepa"
+        ]
+      },
+      "status": "activated"
+    },
+    {
+      "created_at": "2026-11-09T18:17:39.156Z",
+      "customer_id": "bridge_customer_id_X1",
+      "destination": {
+        "address": "X10",
+        "currency": "eurc",
+        "payment_rail": "ethereum"
+      },
+      "developer_fee_percent": "0.0",
+      "id": "bridge_id_X11",
+      "source_deposit_instructions": {
+        "account_holder_name": "X4",
+        "bank_address": "X5",
+        "bank_beneficiary_address": "X6",
+        "bank_beneficiary_name": "X4",
+        "bank_name": "X7",
+        "bic": "X8",
+        "currency": "eur",
+        "iban": "X12",
+        "payment_rails": [
+          "sepa"
+        ]
+      },
+      "status": "activated"
+    },
+    {
+      "created_at": "2026-11-09T18:17:38.127Z",
+      "customer_id": "bridge_customer_id_X1",
+      "destination": {
+        "address": "X10",
+        "currency": "usdc",
+        "payment_rail": "ethereum"
+      },
+      "developer_fee_percent": "0.0",
+      "id": "bridge_id_X13",
+      "source_deposit_instructions": {
+        "bank_account_number": "X14",
+        "bank_address": "X15",
+        "bank_beneficiary_address": "X16",
+        "bank_beneficiary_name": "X4",
+        "bank_name": "X17",
+        "bank_routing_number": "X18",
+        "currency": "usd",
+        "payment_rail": "ach_push",
+        "payment_rails": [
+          "ach_push",
+          "fednow",
+          "wire"
+        ]
+      },
+      "status": "activated"
+    }
+  ],
+  "pagination_token": null
+}
