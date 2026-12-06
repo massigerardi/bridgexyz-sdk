@@ -95,3 +95,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Transfers.Update` partially updates an `awaiting_funds` transfer's amount, developer fee, developer fee percent or return instructions through `PUT /transfers/{id}` and accepts the 201 (TRF-06).
 - `Transfers.ListPending` and `Transfers.AllPending` list transfers with pending trades through `GET /transfers/pending`, with cursor params only (TRF-09).
 - `transfers.TransferState` names every transfer state from the spec, the docs and webhook payloads, and gains `IsTerminal()`, which reports `error` as not terminal (TRF-10).
+- `Transfers.Delete` cancels an `awaiting_funds` transfer through `DELETE /transfers/{id}` and accepts Bridge's empty or `{}` 200 body (TRF-07).
