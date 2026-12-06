@@ -66,21 +66,7 @@ func (p ListParams) Validate() error {
 // Params that fail Validate return *shared.ValidationError before any
 // request. Use All to iterate every page.
 func (s *Service) List(ctx context.Context, params ListParams) (*shared.Page[Transfer], error) {
-	if err := params.Validate(); err != nil {
-		return nil, err
-	}
-	query := url.Values{}
-	request.SetCursorParams(query, params.CursorParams)
-	request.SetString(query, "tx_hash", params.TxHash)
-	request.SetString(query, "state", string(params.State))
-	request.SetString(query, "template_id", params.TemplateID)
-	request.SetMillis(query, "updated_after_ms", params.UpdatedAfter)
-	request.SetMillis(query, "updated_before_ms", params.UpdatedBefore)
-	var page shared.Page[Transfer]
-	if err := s.client.Get(ctx, pathTransfers, query, &page); err != nil {
-		return nil, err
-	}
-	return &page, nil
+	return s.list(ctx, pathTransfers, params)
 }
 
 // All returns an iterator over every transfer, fetched one page at a time
@@ -100,6 +86,31 @@ func (s *Service) List(ctx context.Context, params ListParams) (*shared.Page[Tra
 // iterator sets from the second page on (CD-25, CD-77). Use List to page
 // manually or to filter by update time.
 func (s *Service) All(ctx context.Context, params ListParams) iter.Seq2[Transfer, error] {
+	return s.all(ctx, pathTransfers, params)
+}
+
+// list sends one GET to the escaped list path with the query of params.
+func (s *Service) list(ctx context.Context, path string, params ListParams) (*shared.Page[Transfer], error) {
+	if err := params.Validate(); err != nil {
+		return nil, err
+	}
+	query := url.Values{}
+	request.SetCursorParams(query, params.CursorParams)
+	request.SetString(query, "tx_hash", params.TxHash)
+	request.SetString(query, "state", string(params.State))
+	request.SetString(query, "template_id", params.TemplateID)
+	request.SetMillis(query, "updated_after_ms", params.UpdatedAfter)
+	request.SetMillis(query, "updated_before_ms", params.UpdatedBefore)
+	var page shared.Page[Transfer]
+	if err := s.client.Get(ctx, path, query, &page); err != nil {
+		return nil, err
+	}
+	return &page, nil
+}
+
+// all iterates the escaped list path with list, refusing invalid params,
+// caller-set cursors and time filters.
+func (s *Service) all(ctx context.Context, path string, params ListParams) iter.Seq2[Transfer, error] {
 	if err := params.Validate(); err != nil {
 		return pagination.Fail[Transfer](err)
 	}
@@ -120,7 +131,7 @@ func (s *Service) All(ctx context.Context, params ListParams) iter.Seq2[Transfer
 	fetch := func(ctx context.Context, cursor shared.CursorParams) (*shared.Page[Transfer], error) {
 		pageParams := params
 		pageParams.CursorParams = cursor
-		return s.List(ctx, pageParams)
+		return s.list(ctx, path, pageParams)
 	}
 	return pagination.All(ctx, params.Limit, fetch, func(transfer Transfer) string { return transfer.ID })
 }
