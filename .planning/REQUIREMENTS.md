@@ -139,7 +139,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Liquidation Addresses
 
-- [ ] **LIQ-01**: Developer can create a liquidation address (`POST /customers/{id}/liquidation_addresses`, required key) with chain, currency and a destination (external account, Bridge wallet, prefunded account or address), destination rail and currency, references, SWIFT details, developer fee and return address.
+- [x] **LIQ-01**: Developer can create a liquidation address (`POST /customers/{id}/liquidation_addresses`, required key) with chain, currency and a destination (external account, Bridge wallet, prefunded account or address), destination rail and currency, references, SWIFT details, developer fee and return address.
 - [ ] **LIQ-02**: Developer can get a liquidation address (`GET /customers/{id}/liquidation_addresses/{laId}`).
 - [ ] **LIQ-03**: Developer can list a customer's liquidation addresses and all of them with cursor params (`GET /customers/{id}/liquidation_addresses`, `GET /liquidation_addresses`), with `All` iterators.
 - [ ] **LIQ-04**: Developer can update a liquidation address's destination, fee, references and return instructions (`PUT /customers/{id}/liquidation_addresses/{laId}`) with partial params. SWIFT details and charge bearer can be reset with an explicit `null`.
@@ -325,7 +325,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRF-08 | Phase 5 | Pending |
 | TRF-09 | Phase 5 | Pending |
 | TRF-10 | Phase 5 | Pending |
-| LIQ-01 | Phase 5 | Pending |
+| LIQ-01 | Phase 5 | Complete |
 | LIQ-02 | Phase 5 | Pending |
 | LIQ-03 | Phase 5 | Pending |
 | LIQ-04 | Phase 5 | Pending |
