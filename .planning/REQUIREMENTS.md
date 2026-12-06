@@ -115,7 +115,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Virtual Accounts
 
 - [x] **VAC-01**: Developer can create a virtual account (`POST /customers/{id}/virtual_accounts`, required key) with source currency, destination (currency, payment rail, address or Bridge wallet or prefunded account, memo) and optional developer fee. The deposit instructions are returned.
-- [ ] **VAC-02**: Developer can get a virtual account (`GET /customers/{id}/virtual_accounts/{vaId}`).
+- [x] **VAC-02**: Developer can get a virtual account (`GET /customers/{id}/virtual_accounts/{vaId}`).
 - [ ] **VAC-03**: Developer can list a customer's virtual accounts and all virtual accounts, filtered by `status`, with cursor params (`GET /customers/{id}/virtual_accounts`, `GET /virtual_accounts`), with `All` iterators.
 - [ ] **VAC-04**: Developer can update a virtual account's destination, developer fee and fee config (`PUT /customers/{id}/virtual_accounts/{vaId}`) with partial update params.
 - [ ] **VAC-05**: Developer can deactivate and reactivate a virtual account (`POST …/deactivate`, `POST …/reactivate`, both bodiless and keyed).
@@ -307,7 +307,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WAL-05 | Phase 4 | Complete |
 | WAL-06 | Phase 4 | Complete |
 | VAC-01 | Phase 4 | Complete |
-| VAC-02 | Phase 4 | Pending |
+| VAC-02 | Phase 4 | Complete |
 | VAC-03 | Phase 4 | Pending |
 | VAC-04 | Phase 4 | Pending |
 | VAC-05 | Phase 4 | Pending |
