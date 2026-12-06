@@ -82,3 +82,4 @@ All notable changes to this project are documented in this file. The format is b
 - `VirtualAccounts.Deactivate` and `Reactivate` turn a virtual account off and on (VAC-05).
 - `virtualaccounts.EventType` names the thirteen virtual account event types; it and the account status report `IsKnown()` (VAC-09).
 - `VirtualAccounts.SimulateDeposit` simulates a fiat deposit into a sandbox virtual account and is refused on a live client (VAC-08).
+- `VirtualAccounts.ListHistory` and `AllHistory` read a virtual account's activity, filtered by deposit, transaction hash or event type (VAC-06).
