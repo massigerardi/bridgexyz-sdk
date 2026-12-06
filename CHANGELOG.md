@@ -93,3 +93,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Transfers.List` and `Transfers.All` list transfers filtered by tx hash, state, template id or update time, and `All` refuses cursors and time filters that Bridge rejects together (TRF-04).
 - `Transfers.ListForCustomer` and `Transfers.AllForCustomer` list one customer's transfers with the same filters and refusals as `Transfers.List` and `Transfers.All` (TRF-05).
 - `Transfers.Update` partially updates an `awaiting_funds` transfer's amount, developer fee, developer fee percent or return instructions through `PUT /transfers/{id}` and accepts the 201 (TRF-06).
+- `Transfers.ListPending` and `Transfers.AllPending` list transfers with pending trades through `GET /transfers/pending`, with cursor params only (TRF-09).
