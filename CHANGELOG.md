@@ -91,3 +91,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Transfers.Get` gets a transfer by id with its state, receipt and source deposit instructions (TRF-03).
 - `Transfers.DryRun` previews a transfer with `dry_run: true` on a copy of the params and returns `DryRunResult{State, Notes}`, never a transfer (TRF-02).
 - `Transfers.List` and `Transfers.All` list transfers filtered by tx hash, state, template id or update time, and `All` refuses cursors and time filters that Bridge rejects together (TRF-04).
+- `Transfers.ListForCustomer` and `Transfers.AllForCustomer` list one customer's transfers with the same filters and refusals as `Transfers.List` and `Transfers.All` (TRF-05).
