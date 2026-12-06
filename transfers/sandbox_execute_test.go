@@ -13,7 +13,7 @@ import (
 // TestSandboxExecute pins the refusal the sandbox answered on 2026-12-06:
 // execute on an awaiting_funds wire onramp, which has no pending trade, is
 // refused with 400 invalid_parameters. The sandbox cannot produce a pending
-// USDT trade, so the 200 path is not exercised (CD-81).
+// USDT trade, so the 200 path is not exercised (CD-84).
 func TestSandboxExecute(t *testing.T) {
 	service := sandboxService(t)
 	created := createSandboxTransfer(t, service, transfers.CreateParams{
