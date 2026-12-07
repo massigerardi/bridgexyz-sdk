@@ -160,7 +160,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Prefunded Accounts
 
 - [x] **PFA-01**: Developer can list prefunded accounts (`GET /prefunded_accounts`, a `{data}` envelope with no cursor), with `available_balance` as `Amount`.
-- [ ] **PFA-02**: Developer can get a prefunded account (`GET /prefunded_accounts/{paId}`).
+- [x] **PFA-02**: Developer can get a prefunded account (`GET /prefunded_accounts/{paId}`).
 - [ ] **PFA-03**: Developer can get a prefunded account's funding history (`GET /prefunded_accounts/{paId}/history`) with cursor params. The list shape is confirmed in the sandbox, because the spec schema is malformed, and the event type is an open enum that allows values containing spaces (`refunded transfer`).
 
 ### Webhooks: Management
@@ -340,7 +340,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MEM-04 | Phase 5 | Complete |
 | MEM-05 | Phase 5 | Complete |
 | PFA-01 | Phase 5 | Complete |
-| PFA-02 | Phase 5 | Pending |
+| PFA-02 | Phase 5 | Complete |
 | PFA-03 | Phase 5 | Pending |
 | WHM-01 | Phase 6 | Pending |
 | WHM-02 | Phase 6 | Pending |

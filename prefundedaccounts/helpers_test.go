@@ -2,6 +2,7 @@ package prefundedaccounts_test
 
 import (
 	"encoding/json"
+	"errors"
 	"maps"
 	"os"
 	"reflect"
@@ -84,6 +85,26 @@ func assertJSONBody(t *testing.T, got []byte, want string) {
 	}
 	if !reflect.DeepEqual(gotValue, wantValue) {
 		t.Errorf("body = %s, want %s", got, want)
+	}
+}
+
+// assertNoRequests fails unless server recorded no request.
+func assertNoRequests(t *testing.T, server *fakeserver.Server) {
+	t.Helper()
+	if recorded := server.Recorded(); len(recorded) != 0 {
+		t.Errorf("recorded %d requests, want 0", len(recorded))
+	}
+}
+
+// assertValidation fails unless err is a *shared.ValidationError for field.
+func assertValidation(t *testing.T, err error, field string) {
+	t.Helper()
+	validation, ok := errors.AsType[*shared.ValidationError](err)
+	if !ok {
+		t.Fatalf("err = %v, want *shared.ValidationError", err)
+	}
+	if validation.Field != field {
+		t.Errorf("Field = %q, want %q", validation.Field, field)
 	}
 }
 
