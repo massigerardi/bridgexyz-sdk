@@ -15,7 +15,7 @@ import (
 func TestSandboxGetBalances(t *testing.T) {
 	service := sandboxService(t)
 	customerID := sandboxtest.ApprovedCustomer(t)
-	params := externalAccountSandboxParams(sandboxExternalAccount(t, customerID), shared.ChainOptimism)
+	params := externalAccountSandboxParams(sandboxExternalAccount(t, customerID), shared.ChainAvalancheCChain)
 	created, err := service.Create(t.Context(), customerID, params, sandboxtest.IdempotencyKey(t))
 	if err != nil {
 		t.Fatalf("Create: %v", err)
