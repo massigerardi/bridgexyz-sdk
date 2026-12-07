@@ -14,6 +14,7 @@ const (
 	drainsCryptoFixture   = "spec/liquidationaddresses/list_drains_crypto.json"
 	drainsFiatFixture     = "spec/liquidationaddresses/list_drains_fiat.json"
 	drainsReturnedFixture = "spec/liquidationaddresses/list_drains_returned.json"
+	drainsUnknownFixture  = "spec/liquidationaddresses/list_drains_unknown_state.json"
 	drainsAddressID       = "la_1"
 	drainsPath            = "/customers/" + listCustomerID + "/liquidation_addresses/" + drainsAddressID + "/drains"
 )
@@ -86,8 +87,9 @@ func TestListDrainsDecodeCrypto(t *testing.T) {
 		t.Errorf("ID, CustomerID, LiquidationAddressID = %q, %q, %q, want la_123, cust_123, la_456", drain.ID, drain.CustomerID, drain.LiquidationAddressID)
 	}
 	assertAmount(t, "Amount", &drain.Amount, "100.25")
-	if drain.Currency != shared.CurrencyUSDC || drain.State != "funds_received" {
-		t.Errorf("Currency, State = %q, %q, want usdc, funds_received", drain.Currency, drain.State)
+	if drain.Currency != shared.CurrencyUSDC || drain.State != liquidationaddresses.DrainStateFundsReceived || !drain.State.IsKnown() {
+		t.Errorf("Currency, State = %q, %q (IsKnown %v), want usdc, %q and known",
+			drain.Currency, drain.State, drain.State.IsKnown(), liquidationaddresses.DrainStateFundsReceived)
 	}
 	if !drain.CreatedAt.Equal(time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)) {
 		t.Errorf("CreatedAt = %v, want 2020-01-01T00:00:00Z", drain.CreatedAt.Time)
@@ -135,8 +137,9 @@ func TestListDrainsDecodeFiat(t *testing.T) {
 func TestListDrainsDecodeReturned(t *testing.T) {
 	page, _ := listFixtureDrains(t, drainsReturnedFixture, liquidationaddresses.DrainListParams{})
 	drain := onlyDrain(t, page)
-	if drain.ID != "la_789" || drain.State != "refunded" || drain.RefundTxHash != "0xdeadbeef" {
-		t.Errorf("ID, State, RefundTxHash = %q, %q, %q, want la_789, refunded, 0xdeadbeef", drain.ID, drain.State, drain.RefundTxHash)
+	if drain.ID != "la_789" || drain.State != liquidationaddresses.DrainStateRefunded || !drain.State.IsKnown() || drain.RefundTxHash != "0xdeadbeef" {
+		t.Errorf("ID, State, RefundTxHash = %q, %q (IsKnown %v), %q, want la_789, %q and known, 0xdeadbeef",
+			drain.ID, drain.State, drain.State.IsKnown(), drain.RefundTxHash, liquidationaddresses.DrainStateRefunded)
 	}
 	if drain.ReturnDetails == nil || drain.ReturnDetails.RiskRejectionReason != "Exceeds Counterparty Limits" || drain.ReturnDetails.Reason != "" {
 		t.Errorf("ReturnDetails = %+v, want RiskRejectionReason Exceeds Counterparty Limits and no Reason", drain.ReturnDetails)
@@ -146,5 +149,14 @@ func TestListDrainsDecodeReturned(t *testing.T) {
 	}
 	if !drain.UpdatedAt.Equal(time.Date(2020, 1, 2, 0, 0, 0, 0, time.UTC)) {
 		t.Errorf("UpdatedAt = %v, want 2020-01-02T00:00:00Z", drain.UpdatedAt.Time)
+	}
+}
+
+func TestListDrainsUnknownState(t *testing.T) {
+	page, _ := listFixtureDrains(t, drainsUnknownFixture, liquidationaddresses.DrainListParams{})
+	drain := onlyDrain(t, page)
+	if drain.State != "sdk_unnamed_state" || drain.State.IsKnown() || drain.State.IsTerminal() {
+		t.Errorf("State = %q (IsKnown %v, IsTerminal %v), want %q, unknown and not terminal",
+			drain.State, drain.State.IsKnown(), drain.State.IsTerminal(), "sdk_unnamed_state")
 	}
 }

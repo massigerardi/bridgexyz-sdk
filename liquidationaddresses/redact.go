@@ -21,7 +21,7 @@ const (
 func (a LiquidationAddress) String() string {
 	return "liquidationaddresses.LiquidationAddress{ID: " + a.ID +
 		", CustomerID: " + a.CustomerID +
-		", State: " + a.State +
+		", State: " + string(a.State) +
 		", Chain: " + string(a.Chain) +
 		", Currency: " + string(a.Currency) +
 		", DestinationPaymentRail: " + string(a.DestinationPaymentRail) +
@@ -54,7 +54,7 @@ func (a LiquidationAddress) LogValue() slog.Value {
 	return slog.GroupValue(
 		slog.String("id", a.ID),
 		slog.String("customer_id", a.CustomerID),
-		slog.String("state", a.State),
+		slog.String("state", string(a.State)),
 		slog.String("chain", string(a.Chain)),
 		slog.String("currency", string(a.Currency)),
 		slog.String("destination_payment_rail", string(a.DestinationPaymentRail)),

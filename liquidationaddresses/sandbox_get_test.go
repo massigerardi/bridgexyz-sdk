@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
@@ -40,8 +41,8 @@ func TestSandboxGet(t *testing.T) {
 	if address.Address == "" || address.Address != created.Address {
 		t.Errorf("Address set %v and equal to the created address %v, want both true", address.Address != "", address.Address == created.Address)
 	}
-	if address.State != "active" {
-		t.Errorf("State = %q, want active", address.State)
+	if address.State != liquidationaddresses.StateActive || !address.State.IsKnown() {
+		t.Errorf("State = %q (IsKnown %v), want %q and known", address.State, address.State.IsKnown(), liquidationaddresses.StateActive)
 	}
 	logRawKeys(t, address.RawJSON())
 }
