@@ -10,6 +10,7 @@ import (
 const (
 	redactedCreateParams       = "liquidationaddresses.CreateParams{[REDACTED]}"
 	redactedReturnInstructions = "liquidationaddresses.ReturnInstructions{[REDACTED]}"
+	redactedBalance            = "liquidationaddresses.Balance{[REDACTED]}"
 )
 
 // String returns liquidationaddresses.LiquidationAddress{ID: ...,
@@ -105,4 +106,27 @@ func (i ReturnInstructions) Format(state fmt.State, _ rune) {
 // slog never prints the return address or memo.
 func (i ReturnInstructions) LogValue() slog.Value {
 	return slog.StringValue(redactedReturnInstructions)
+}
+
+// String returns liquidationaddresses.Balance{[REDACTED]}.
+func (b Balance) String() string {
+	return redactedBalance
+}
+
+// GoString returns liquidationaddresses.Balance{[REDACTED]}.
+func (b Balance) GoString() string {
+	return redactedBalance
+}
+
+// Format writes liquidationaddresses.Balance{[REDACTED]} for every verb and
+// flag.
+func (b Balance) Format(state fmt.State, _ rune) {
+	// fmt.State offers no way to report a write error from Format.
+	_, _ = io.WriteString(state, redactedBalance)
+}
+
+// LogValue returns liquidationaddresses.Balance{[REDACTED]} so slog never
+// prints the balances.
+func (b Balance) LogValue() slog.Value {
+	return slog.StringValue(redactedBalance)
 }
