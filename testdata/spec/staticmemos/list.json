@@ -1,0 +1,29 @@
+{
+  "count": 1,
+  "data": [
+    {
+      "id": "59waova4hbt1vhabj3jo7don6j1mj5peq8i8rhc5l1",
+      "developer_fee_percent": "0.1",
+      "source_deposit_instructions": {
+        "currency": "usd",
+        "payment_rails": [
+          "ach_push",
+          "wire"
+        ],
+        "deposit_message": "EXAMPLE_MEMO_MESSAGE",
+        "bank_name": "Lead Bank",
+        "bank_address": "1801 Main St., Kansas City, MO 64108",
+        "bank_beneficiary_name": "Bridge Ventures Inc",
+        "bank_beneficiary_address": "21750 Hardy Oak Blvd, Ste 104 PMB 77950, San Antonio, Texas, 78258-4946",
+        "bank_account_number": "X1",
+        "bank_routing_number": "X2"
+      },
+      "destination": {
+        "currency": "usdc",
+        "payment_rail": "polygon",
+        "address": "0xdeadbeef"
+      },
+      "created_at": "2024-01-01T00:00:00.000Z"
+    }
+  ]
+}
