@@ -66,7 +66,7 @@ func assertFixturePage(t *testing.T, page *shared.Page[liquidationaddresses.Liqu
 		t.Errorf("ID, CustomerID, ExternalAccountID = %q, %q, %q, want la_123, %q, %q",
 			address.ID, address.CustomerID, address.ExternalAccountID, want.CustomerID, want.ExternalAccountID)
 	}
-	if string(address.Chain) != want.Chain || string(address.Currency) != want.Currency || address.State != want.State {
+	if string(address.Chain) != want.Chain || string(address.Currency) != want.Currency || string(address.State) != want.State {
 		t.Errorf("Chain, Currency, State = %q, %q, %q, want %q, %q, %q",
 			address.Chain, address.Currency, address.State, want.Chain, want.Currency, want.State)
 	}

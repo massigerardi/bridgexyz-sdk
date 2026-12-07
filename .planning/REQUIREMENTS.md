@@ -147,7 +147,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **LIQ-06**: Developer can list a liquidation address's drains (`GET …/{laId}/drains`) filtered by `tx_hash`, `drain_id` and updated time, with cursor params. The list shape is confirmed in the sandbox, because the spec schema is malformed.
 - [x] **LIQ-07**: Developer can list drains across all liquidation addresses and pending drains (`GET /liquidation_addresses/drains`, `GET /liquidation_addresses/drains/pending`) with filters, cursor params and `All` iterators.
 - [ ] **LIQ-08**: Developer can execute a drain (`POST …/{laId}/drains/{drainId}/execute`, bodiless and keyed).
-- [ ] **LIQ-09**: Developer can check liquidation address state and `DrainState.IsTerminal()` / `IsKnown()` (open enums, terminal set recorded in `CONTRACT-DECISIONS.md`).
+- [x] **LIQ-09**: Developer can check liquidation address state and `DrainState.IsTerminal()` / `IsKnown()` (open enums, terminal set recorded in `CONTRACT-DECISIONS.md`).
 
 ### Static Memos
 
@@ -333,7 +333,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LIQ-06 | Phase 5 | Complete |
 | LIQ-07 | Phase 5 | Complete |
 | LIQ-08 | Phase 5 | Pending |
-| LIQ-09 | Phase 5 | Pending |
+| LIQ-09 | Phase 5 | Complete |
 | MEM-01 | Phase 5 | Complete |
 | MEM-02 | Phase 5 | Complete |
 | MEM-03 | Phase 5 | Complete |

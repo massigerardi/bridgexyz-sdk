@@ -1,0 +1,18 @@
+{
+  "count": 1,
+  "data": [
+    {
+      "id": "dr_1",
+      "amount": "1.0",
+      "customer_id": "cus_1",
+      "liquidation_address_id": "la_1",
+      "currency": "usdc",
+      "state": "sdk_unnamed_state",
+      "destination": {
+        "payment_rail": "ach",
+        "currency": "usd",
+        "external_account_id": "ea_1"
+      }
+    }
+  ]
+}

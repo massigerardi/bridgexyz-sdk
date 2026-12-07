@@ -7,12 +7,14 @@ import (
 	"testing"
 
 	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
 const (
-	getFixture = "spec/liquidationaddresses/get.json"
-	routeGet   = "GET /customers/cus_1/liquidation_addresses/la_1"
+	getFixture             = "spec/liquidationaddresses/get.json"
+	getUnknownStateFixture = "spec/liquidationaddresses/get_unknown_state.json"
+	routeGet               = "GET /customers/cus_1/liquidation_addresses/la_1"
 )
 
 func TestGet(t *testing.T) {
@@ -42,11 +44,23 @@ func TestGet(t *testing.T) {
 	if len(address.SupportedCurrencies) != 1 || !slices.Equal(address.SupportedCurrencies[shared.ChainEthereum], []shared.Currency{shared.CurrencyUSDC}) {
 		t.Errorf("SupportedCurrencies = %v, want {ethereum: [usdc]}", address.SupportedCurrencies)
 	}
-	if address.State != "active" {
-		t.Errorf("State = %q, want active", address.State)
+	if address.State != liquidationaddresses.StateActive || !address.State.IsKnown() {
+		t.Errorf("State = %q (IsKnown %v), want %q and known", address.State, address.State.IsKnown(), liquidationaddresses.StateActive)
 	}
 	if want := fixtureBytes(t, getFixture); !bytes.Equal(address.RawJSON(), want) {
 		t.Errorf("RawJSON() = %s, want the fixture bytes %s", address.RawJSON(), want)
+	}
+}
+
+func TestGetUnknownState(t *testing.T) {
+	service, _ := newService(t, map[string]fakeserver.Route{routeGet: {Status: 200, Fixture: getUnknownStateFixture}})
+
+	address, err := service.Get(t.Context(), "cus_1", "la_1")
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if address.State != "sdk_unnamed_state" || address.State.IsKnown() {
+		t.Errorf("State = %q (IsKnown %v), want %q and unknown", address.State, address.State.IsKnown(), "sdk_unnamed_state")
 	}
 }
 
