@@ -100,3 +100,4 @@ All notable changes to this project are documented in this file. The format is b
 - `LiquidationAddresses.Get` reads one liquidation address of a customer through `GET /customers/{id}/liquidation_addresses/{id}`, never printing its addresses or references (LIQ-02).
 - `LiquidationAddresses.List`, `All`, `ListAcrossCustomers` and `AllAcrossCustomers` list a customer's liquidation addresses and every liquidation address with cursor params and iterators (LIQ-03).
 - `LiquidationAddresses.Update` changes a liquidation address's destination, fee, references and return instructions through a keyless `PUT /customers/{id}/liquidation_addresses/{id}` with partial params, and `shared.Null` clears a reference or resets the SWIFT charge bearer and details (LIQ-04).
+- `LiquidationAddresses.GetBalances` reads a liquidation address's active and pending balances through the deprecated `GET /customers/{id}/liquidation_addresses/{id}/balances`, never printing them (LIQ-05).
