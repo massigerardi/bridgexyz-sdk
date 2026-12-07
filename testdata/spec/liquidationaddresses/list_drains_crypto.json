@@ -1,0 +1,32 @@
+{
+  "count": 1,
+  "data": [
+    {
+      "id": "la_123",
+      "amount": "100.25",
+      "customer_id": "cust_123",
+      "liquidation_address_id": "la_456",
+      "currency": "usdc",
+      "state": "funds_received",
+      "created_at": "2020-01-01T00:00:00.000Z",
+      "updated_at": "2020-01-01T00:00:00.000Z",
+      "deposit_tx_hash": "0xc13d7905be5c989378a945487cd2a1193627ae606009e28e296d48ddaec66162",
+      "destination": {
+        "payment_rail": "ethereum",
+        "currency": "usdt",
+        "to_address": "0xb794f5ea0ba39494ce839613fffba74279579268"
+      },
+      "destination_tx_hash": "0xdeadbeef",
+      "receipt": {
+        "initial_amount": "100.25",
+        "developer_fee": "0.2",
+        "subtotal_amount": "100.05",
+        "exchange_rate": "1.000000",
+        "converted_amount": "100.05",
+        "outgoing_amount": "100.05",
+        "destination_currency": "usd",
+        "url": "https://dashboard.bridge.xyz/transaction/00000000-0000-0000-0000-000000000000/receipt/00000000-0000-0000-0000-000000000000"
+      }
+    }
+  ]
+}

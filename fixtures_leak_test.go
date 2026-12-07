@@ -40,6 +40,12 @@ var leakAllowances = []leakAllowance{
 	{file: "spec/liquidationaddresses/create_sepa.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulSepaLiquidationAddressCreateResponse; its address is Bridge's documentation value, not a real wallet"},
 	{file: "spec/liquidationaddresses/create_multichain.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulMultiChainLiquidationAddressCreateResponse; its address is Bridge's documentation value, not a real wallet"},
 	{file: "spec/liquidationaddresses/get.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulLiquidationAddressGetResponse; its address is Bridge's documentation value, not a real wallet"},
+	{file: "spec/liquidationaddresses/list_drains_crypto.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToCryptoResponse; its deposit tx hash and destination address are Bridge's documentation values, not a real transaction or wallet"},
+	{file: "spec/liquidationaddresses/list_drains_crypto.json", pattern: "uuid", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToCryptoResponse; the all-zero ids in its receipt URL are Bridge's documentation placeholders, not a real transaction"},
+	{file: "spec/liquidationaddresses/list_drains_fiat.json", pattern: "wallet address", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToFiatResponse; its deposit tx hash is Bridge's documentation value, not a real transaction"},
+	{file: "spec/liquidationaddresses/list_drains_fiat.json", pattern: "digit string", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToFiatResponse; its imad 123456 is Bridge's documentation value, not a real wire"},
+	{file: "spec/liquidationaddresses/list_drains_fiat.json", pattern: "uuid", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToFiatResponse; the all-zero ids in its receipt URL are Bridge's documentation placeholders, not a real transaction"},
+	{file: "spec/liquidationaddresses/list_drains_returned.json", pattern: "wallet address", reason: "verbatim spec example ReturnedLiquidationAddressDrainsResponse; its deposit tx hash is Bridge's documentation value, not a real transaction"},
 }
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it
