@@ -1,0 +1,107 @@
+{
+  "count": 4,
+  "data": [
+    {
+      "id": "sm_event_456",
+      "customer_id": "cust_alice",
+      "static_memo_id": "sm_123",
+      "type": "payment_submitted",
+      "amount": "120.0",
+      "currency": "usdc",
+      "developer_fee_amount": "1.25",
+      "exchange_fee_amount": "2.2",
+      "subtotal_amount": "120.0",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2020-01-01T00:00:00.000Z",
+      "destination_tx_hash": "0xdeadbeef",
+      "source_deposit_instructions": {
+        "deposit_message": "BVI7depositmessage"
+      },
+      "source": {
+        "payment_rail": "ach_push",
+        "description": "ACH description, if available"
+      }
+    },
+    {
+      "id": "sm_event_123",
+      "customer_id": "cust_alice",
+      "static_memo_id": "sm_123",
+      "type": "funds_received",
+      "amount": "123.45",
+      "currency": "usd",
+      "developer_fee_amount": "0.0",
+      "exchange_fee_amount": "0.0",
+      "subtotal_amount": "123.45",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2020-01-01T00:00:00.000Z",
+      "source_deposit_instructions": {
+        "deposit_message": "BVI7depositmessage"
+      },
+      "source": {
+        "payment_rail": "ach_push",
+        "description": "ACH description, if available"
+      }
+    },
+    {
+      "id": "sm_event_457",
+      "customer_id": "cust_alice",
+      "static_memo_id": "sm_123",
+      "type": "payment_submitted",
+      "amount": "120.0",
+      "currency": "usdc",
+      "developer_fee_amount": "1.25",
+      "exchange_fee_amount": "2.2",
+      "subtotal_amount": "120.0",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2020-01-01T00:00:00.000Z",
+      "destination_tx_hash": "0xdeadbeef",
+      "source_deposit_instructions": {
+        "deposit_message": "BVI7depositmessage"
+      },
+      "source": {
+        "payment_rail": "wire",
+        "bank_beneficiary_name": "Bank beneficiary",
+        "bank_beneficiary_address": "Bank beneficiary address",
+        "originator_name": "Originator Name",
+        "originator_address": "Originator Address",
+        "bank_routing_number": "1234567890",
+        "bank_name": "Bank name",
+        "imad": "IMAD of incoming wire, if available",
+        "omad": "OMAD of incoming wire, if available (deprecated)",
+        "wire_message": "Memo of incoming wire, if available"
+      }
+    },
+    {
+      "id": "sm_event_124",
+      "customer_id": "cust_alice",
+      "static_memo_id": "sm_123",
+      "type": "funds_received",
+      "amount": "123.45",
+      "currency": "usd",
+      "developer_fee_amount": "0.0",
+      "exchange_fee_amount": "0.0",
+      "subtotal_amount": "123.45",
+      "gas_fee": "0.0",
+      "deposit_id": "deposit_123",
+      "created_at": "2020-01-01T00:00:00.000Z",
+      "source_deposit_instructions": {
+        "deposit_message": "BVI7depositmessage"
+      },
+      "source": {
+        "payment_rail": "wire",
+        "bank_beneficiary_name": "Bank beneficiary",
+        "bank_beneficiary_address": "Bank beneficiary address",
+        "originator_name": "Originator Name",
+        "originator_address": "Originator Address",
+        "bank_routing_number": "1234567890",
+        "bank_name": "Bank name",
+        "imad": "IMAD of incoming wire, if available",
+        "omad": "OMAD of incoming wire, if available (deprecated)",
+        "wire_message": "Memo of incoming wire, if available"
+      }
+    }
+  ]
+}
