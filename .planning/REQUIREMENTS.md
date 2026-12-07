@@ -155,7 +155,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **MEM-02**: Developer can get a static memo (`GET /customers/{id}/static_memos/{smId}`).
 - [x] **MEM-03**: Developer can list a customer's static memos and all static memos, filtered by `status`, with cursor params (`GET /customers/{id}/static_memos`, `GET /static_memos`), with `All` iterators.
 - [x] **MEM-04**: Developer can update a static memo's destination and developer fee (`PUT /customers/{id}/static_memos/{smId}`) with partial params.
-- [ ] **MEM-05**: Developer can get a static memo's activity history and every customer's static memo history (`GET /customers/{id}/static_memos/{smId}/history`, `GET /static_memos/history`) filtered by deposit ids, tx hash and event type, with cursor params. The event type is an open enum.
+- [x] **MEM-05**: Developer can get a static memo's activity history and every customer's static memo history (`GET /customers/{id}/static_memos/{smId}/history`, `GET /static_memos/history`) filtered by deposit ids, tx hash and event type, with cursor params. The event type is an open enum.
 
 ### Prefunded Accounts
 
@@ -338,7 +338,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MEM-02 | Phase 5 | Complete |
 | MEM-03 | Phase 5 | Complete |
 | MEM-04 | Phase 5 | Complete |
-| MEM-05 | Phase 5 | Pending |
+| MEM-05 | Phase 5 | Complete |
 | PFA-01 | Phase 5 | Pending |
 | PFA-02 | Phase 5 | Pending |
 | PFA-03 | Phase 5 | Pending |
