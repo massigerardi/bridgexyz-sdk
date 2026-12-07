@@ -106,17 +106,24 @@ func (s *Service) AllDrains(ctx context.Context, customerID, liquidationAddressI
 	if err != nil {
 		return pagination.Fail[Drain](err)
 	}
+	return s.allDrains(ctx, path, params, "AllDrains", "ListDrains")
+}
+
+// allDrains iterates the escaped drain list path with listDrains, refusing
+// invalid params, caller-set cursors and time filters with messages that
+// name iteratorName and listName.
+func (s *Service) allDrains(ctx context.Context, path string, params DrainListParams, iteratorName, listName string) iter.Seq2[Drain, error] {
 	if err := params.Validate(); err != nil {
 		return pagination.Fail[Drain](err)
 	}
-	const cursorRefusal = "is set by AllDrains; use ListDrains to page manually"
+	cursorRefusal := "is set by " + iteratorName + "; use " + listName + " to page manually"
 	if params.StartingAfter != "" {
 		return pagination.Fail[Drain](&shared.ValidationError{Field: "starting_after", Message: cursorRefusal})
 	}
 	if params.EndingBefore != "" {
 		return pagination.Fail[Drain](&shared.ValidationError{Field: "ending_before", Message: cursorRefusal})
 	}
-	const timeRefusal = "the SDK refuses time filters alongside the cursor AllDrains sets; use ListDrains"
+	timeRefusal := "the SDK refuses time filters alongside the cursor " + iteratorName + " sets; use " + listName
 	if !params.UpdatedAfter.IsZero() {
 		return pagination.Fail[Drain](&shared.ValidationError{Field: "updated_after_ms", Message: timeRefusal})
 	}
