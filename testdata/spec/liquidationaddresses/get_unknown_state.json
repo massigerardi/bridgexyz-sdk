@@ -1,0 +1,10 @@
+{
+  "id": "la_1",
+  "customer_id": "cus_1",
+  "chain": "base",
+  "currency": "usdc",
+  "external_account_id": "ea_1",
+  "destination_payment_rail": "ach",
+  "destination_currency": "usd",
+  "state": "sdk_unnamed_state"
+}

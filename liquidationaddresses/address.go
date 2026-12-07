@@ -86,9 +86,8 @@ type LiquidationAddress struct {
 	// ReturnMemo is the memo sent with returned funds. It is present when
 	// return instructions were set with a memo.
 	ReturnMemo string `json:"return_memo"`
-	// State is the state of the address: active or deactivated. It is a
-	// plain string until LIQ-09 adds a typed state.
-	State string `json:"state"`
+	// State is the state of the address, such as StateActive. See State.
+	State State `json:"state"`
 	// CreatedAt is when the address was created.
 	CreatedAt shared.Timestamp `json:"created_at"`
 	// UpdatedAt is when the address was last updated.

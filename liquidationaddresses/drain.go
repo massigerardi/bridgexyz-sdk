@@ -32,10 +32,9 @@ type Drain struct {
 	Amount shared.Amount `json:"amount"`
 	// Currency is the currency of Amount.
 	Currency shared.Currency `json:"currency"`
-	// State is the state of the drain, such as funds_received or refunded.
-	// It is a plain string until LIQ-09 adds DrainState, as
-	// LiquidationAddress.State is.
-	State string `json:"state"`
+	// State is the state of the drain, such as DrainStateFundsReceived or
+	// DrainStateRefunded. See DrainState.
+	State DrainState `json:"state"`
 	// CreatedAt is when the drain was created.
 	CreatedAt shared.Timestamp `json:"created_at"`
 	// UpdatedAt is when the drain was last updated.

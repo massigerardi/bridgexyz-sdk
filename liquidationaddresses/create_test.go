@@ -90,7 +90,7 @@ func TestCreateExternalAccount(t *testing.T) {
 	if address.ExternalAccountID != want.ExternalAccountID || address.Address != want.Address || address.Address == "" {
 		t.Errorf("ExternalAccountID = %q and Address set %v, want %q and the fixture address", address.ExternalAccountID, address.Address != "", want.ExternalAccountID)
 	}
-	if address.State != "active" || address.State != want.State {
+	if address.State != liquidationaddresses.StateActive || string(address.State) != want.State {
 		t.Errorf("State = %q, want active", address.State)
 	}
 	wantCreatedAt, err := time.Parse(time.RFC3339Nano, want.CreatedAt)

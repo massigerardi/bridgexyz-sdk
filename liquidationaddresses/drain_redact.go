@@ -22,7 +22,7 @@ func (d Drain) String() string {
 	return "liquidationaddresses.Drain{ID: " + d.ID +
 		", CustomerID: " + d.CustomerID +
 		", LiquidationAddressID: " + d.LiquidationAddressID +
-		", State: " + d.State +
+		", State: " + string(d.State) +
 		", Currency: " + string(d.Currency) +
 		", DestinationPaymentRail: " + string(d.Destination.PaymentRail) +
 		", DestinationCurrency: " + string(d.Destination.Currency) + "}"
@@ -55,7 +55,7 @@ func (d Drain) LogValue() slog.Value {
 		slog.String("id", d.ID),
 		slog.String("customer_id", d.CustomerID),
 		slog.String("liquidation_address_id", d.LiquidationAddressID),
-		slog.String("state", d.State),
+		slog.String("state", string(d.State)),
 		slog.String("currency", string(d.Currency)),
 		slog.String("destination_payment_rail", string(d.Destination.PaymentRail)),
 		slog.String("destination_currency", string(d.Destination.Currency)),

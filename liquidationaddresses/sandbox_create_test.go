@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
@@ -31,8 +32,8 @@ func TestSandboxCreateExternalAccount(t *testing.T) {
 	if address.DestinationPaymentRail != shared.PaymentRailACH || address.DestinationCurrency != shared.CurrencyUSD {
 		t.Errorf("DestinationPaymentRail, DestinationCurrency = %q, %q, want ach, usd", address.DestinationPaymentRail, address.DestinationCurrency)
 	}
-	if address.State != "active" {
-		t.Errorf("State = %q, want active", address.State)
+	if address.State != liquidationaddresses.StateActive {
+		t.Errorf("State = %q, want %q", address.State, liquidationaddresses.StateActive)
 	}
 }
 
