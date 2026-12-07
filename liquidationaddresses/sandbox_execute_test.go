@@ -16,7 +16,7 @@ const probeDrainID = "dr_sdk_probe"
 // 2026-12-07: execute of a made-up drain on a fresh solana address is
 // refused with 400 not_found, not 404, so shared.IsNotFound is false. The
 // sandbox produces no drain (CD-89), so the 200 path is not exercised
-// (CD-92).
+// (CD-93).
 func TestSandboxExecuteDrain(t *testing.T) {
 	service := sandboxService(t)
 	customerID := sandboxtest.ApprovedCustomer(t)
