@@ -13,7 +13,7 @@ const segmentBalances = "balances"
 
 // Balance is the balance of a liquidation address, the spec schema Balance.
 // It is modelled on the spec example, because the sandbox refuses the route
-// (CD-88).
+// (CD-90).
 //
 // String, GoString, Format and LogValue print only
 // liquidationaddresses.Balance{[REDACTED]}, never the balances or raw bytes.
@@ -39,7 +39,7 @@ type Balance struct {
 //
 // The sandbox refused the route with 401 not_allowed, for an existing and an
 // unknown address alike, as observed in sandbox on 2026-12-07, so the 200
-// path is unverified and Balance follows the spec example (CD-88).
+// path is unverified and Balance follows the spec example (CD-90).
 //
 // The returned Balance never prints its balances. Its RawJSON() holds the
 // unredacted response; do not log it.

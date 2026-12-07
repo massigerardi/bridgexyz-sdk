@@ -11,7 +11,7 @@ import (
 
 // TestSandboxGetBalances pins the refusal the sandbox answered on 2026-12-07:
 // the deprecated balances route of a freshly created address is refused with
-// 401 not_allowed, so the 200 path is not exercised (CD-88).
+// 401 not_allowed, so the 200 path is not exercised (CD-90).
 func TestSandboxGetBalances(t *testing.T) {
 	service := sandboxService(t)
 	customerID := sandboxtest.ApprovedCustomer(t)
