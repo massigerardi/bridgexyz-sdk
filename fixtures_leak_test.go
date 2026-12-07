@@ -47,6 +47,7 @@ var leakAllowances = []leakAllowance{
 	{file: "spec/liquidationaddresses/list_drains_fiat.json", pattern: "uuid", reason: "verbatim spec example SuccessfulLiquidationAddressDrainsToFiatResponse; the all-zero ids in its receipt URL are Bridge's documentation placeholders, not a real transaction"},
 	{file: "spec/liquidationaddresses/list_drains_returned.json", pattern: "wallet address", reason: "verbatim spec example ReturnedLiquidationAddressDrainsResponse; its deposit tx hash is Bridge's documentation value, not a real transaction"},
 	{file: "spec/staticmemos/history.json", pattern: "digit string", reason: "verbatim spec example StaticMemoHistoryExample; its wire source bank routing number is Bridge's documentation value, not a real bank account"},
+	{file: "spec/prefundedaccounts/list.json", pattern: "uuid", reason: "verbatim spec example PrefundedAccountsFound of GET /prefunded_accounts; its id is Bridge's documentation example, not a real account"},
 }
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it
