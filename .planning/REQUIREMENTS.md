@@ -144,7 +144,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **LIQ-03**: Developer can list a customer's liquidation addresses and all of them with cursor params (`GET /customers/{id}/liquidation_addresses`, `GET /liquidation_addresses`), with `All` iterators.
 - [x] **LIQ-04**: Developer can update a liquidation address's destination, fee, references and return instructions (`PUT /customers/{id}/liquidation_addresses/{laId}`) with partial params. SWIFT details and charge bearer can be reset with an explicit `null`.
 - [ ] **LIQ-05**: Developer can get a liquidation address's balances (`GET …/{laId}/balances`). It is marked `// Deprecated:` per the spec, and its shape is taken from a sandbox capture.
-- [ ] **LIQ-06**: Developer can list a liquidation address's drains (`GET …/{laId}/drains`) filtered by `tx_hash`, `drain_id` and updated time, with cursor params. The list shape is confirmed in the sandbox, because the spec schema is malformed.
+- [x] **LIQ-06**: Developer can list a liquidation address's drains (`GET …/{laId}/drains`) filtered by `tx_hash`, `drain_id` and updated time, with cursor params. The list shape is confirmed in the sandbox, because the spec schema is malformed.
 - [ ] **LIQ-07**: Developer can list drains across all liquidation addresses and pending drains (`GET /liquidation_addresses/drains`, `GET /liquidation_addresses/drains/pending`) with filters, cursor params and `All` iterators.
 - [ ] **LIQ-08**: Developer can execute a drain (`POST …/{laId}/drains/{drainId}/execute`, bodiless and keyed).
 - [ ] **LIQ-09**: Developer can check liquidation address state and `DrainState.IsTerminal()` / `IsKnown()` (open enums, terminal set recorded in `CONTRACT-DECISIONS.md`).
@@ -330,7 +330,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LIQ-03 | Phase 5 | Complete |
 | LIQ-04 | Phase 5 | Complete |
 | LIQ-05 | Phase 5 | Pending |
-| LIQ-06 | Phase 5 | Pending |
+| LIQ-06 | Phase 5 | Complete |
 | LIQ-07 | Phase 5 | Pending |
 | LIQ-08 | Phase 5 | Pending |
 | LIQ-09 | Phase 5 | Pending |
