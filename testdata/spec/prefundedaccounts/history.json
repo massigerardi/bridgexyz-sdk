@@ -1,0 +1,14 @@
+{
+  "count": 1,
+  "data": [
+    {
+      "id": "abced012-4cdd-460c-9da3-34f7321bfa3f",
+      "amount": "500.00",
+      "available_balance": "1300.31",
+      "currency": "usd",
+      "name": "my_account",
+      "type": "funding",
+      "created_at": "2020-01-01T00:00:00.000Z"
+    }
+  ]
+}
