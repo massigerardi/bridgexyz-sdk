@@ -17,8 +17,14 @@ import (
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
-// acrossItems is how many items TestSandboxListAcrossCustomers reads.
-const acrossItems = 3
+const (
+	// acrossItems is how many items TestSandboxListAcrossCustomers reads.
+	acrossItems = 3
+	// listAccountNumber is the US account number of the account
+	// TestSandboxList creates. It differs from sharedAccountNumber so a
+	// duplicate_external_account refusal cannot hit it.
+	listAccountNumber = "1234567891"
+)
 
 // queryRecorder is an http.RoundTripper that records each request's query
 // and sends it with http.DefaultTransport.
@@ -74,10 +80,11 @@ func assertDistinct(t *testing.T, name string, ids []string) {
 // createListAddresses creates a fresh usd US external account for
 // customerID and one liquidation address to it on each of base and
 // ethereum, and returns the address ids. The fresh account keeps the
-// addresses clear of CD-80's duplicate refusal.
+// addresses clear of CD-80's duplicate address refusal, and its own account
+// number keeps it clear of the duplicate_external_account refusal.
 func createListAddresses(t *testing.T, service *liquidationaddresses.Service, customerID string) []string {
 	t.Helper()
-	externalAccountID, err := createUSExternalAccount(t.Context(), sandboxtest.Client(t), customerID, sandboxtest.IdempotencyKey(t))
+	externalAccountID, err := createUSExternalAccount(t.Context(), sandboxtest.Client(t), customerID, listAccountNumber, sandboxtest.IdempotencyKey(t))
 	if err != nil {
 		t.Fatalf("external account: %v", err)
 	}

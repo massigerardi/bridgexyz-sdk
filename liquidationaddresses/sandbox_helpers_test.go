@@ -14,6 +14,10 @@ import (
 	"github.com/massigerardi/bridge-sdk/shared"
 )
 
+// sharedAccountNumber is the US account number of the external account
+// sandboxExternalAccount creates.
+const sharedAccountNumber = "1234567890"
+
 var (
 	// externalAccountMutex guards externalAccounts.
 	externalAccountMutex sync.Mutex
@@ -74,7 +78,7 @@ func sandboxExternalAccount(t *testing.T, customerID string) string {
 	defer externalAccountMutex.Unlock()
 	result, cached := externalAccounts[customerID]
 	if !cached {
-		result.id, result.err = createUSExternalAccount(t.Context(), client, customerID, sandboxtest.IdempotencyKey(t))
+		result.id, result.err = createUSExternalAccount(t.Context(), client, customerID, sharedAccountNumber, sandboxtest.IdempotencyKey(t))
 		externalAccounts[customerID] = result
 	}
 	if result.err != nil {
@@ -84,13 +88,14 @@ func sandboxExternalAccount(t *testing.T, customerID string) string {
 	return result.id
 }
 
-// createUSExternalAccount creates a usd US external account for customerID
-// with key and returns its id. Errors never contain the key.
-func createUSExternalAccount(ctx context.Context, client *transport.Client, customerID string, key shared.IdempotencyKey) (string, error) {
+// createUSExternalAccount creates a usd US external account with
+// accountNumber for customerID with key and returns its id. Errors never
+// contain the account number or the key.
+func createUSExternalAccount(ctx context.Context, client *transport.Client, customerID, accountNumber string, key shared.IdempotencyKey) (string, error) {
 	body := usExternalAccountBody{
 		AccountType: "us", Currency: "usd", AccountOwnerName: "Sandbox Tester", BankName: "JPMorgan Chase",
 		Address: shared.Address{StreetLine1: "1 Test Street", City: "San Francisco", State: "CA", PostalCode: "94105", Country: "USA"},
-		Account: usAccount{AccountNumber: "1234567890", RoutingNumber: "021000021", CheckingOrSavings: "checking"},
+		Account: usAccount{AccountNumber: accountNumber, RoutingNumber: "021000021", CheckingOrSavings: "checking"},
 	}
 	var created createdExternalAccount
 	if err := client.Post(ctx, "/customers/"+url.PathEscape(customerID)+"/external_accounts", key, body, &created); err != nil {
