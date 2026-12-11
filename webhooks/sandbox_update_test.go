@@ -23,7 +23,7 @@ func TestSandboxUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
-	t.Cleanup(func() { deleteEndpoint(t, client, created.ID) })
+	t.Cleanup(func() { deleteEndpoint(t, service, created.ID) })
 	t.Logf("created webhook endpoint %s with status %s", created.ID, created.Status)
 
 	activate := webhooks.UpdateParams{
