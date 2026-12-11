@@ -1,17 +1,17 @@
 ---
-status: diagnosed
+status: resolved
 trigger: "verifier-no-keys-status: A Verifier with no usable keys makes Handler answer 401 (not 500)"
 created: 2026-12-03T17:10:00Z
-updated: 2026-12-03T17:25:00Z
-goal: find_root_cause_only
+updated: 2026-12-11T14:50:00Z
+goal: find_and_fix (continuation); the first run was find_root_cause_only
 ---
 
 ## Current Focus
 
-hypothesis: CONFIRMED. Verify returns the unexported errNoKeys for a keyless Verifier; handler.go eventStatus has no case for it, so it falls to `default: 500`. The 500 is a plan 02-08 / factory-027 design decision, pinned by tests and godoc.
-test: done (overlay scratch test + code trace)
+hypothesis: CONFIRMED and already fixed on main. Verify returned the unexported errNoKeys for a keyless Verifier; eventStatus had no case for it, so it fell to `default: 500`. GSD gap-closure plan 02-09 (G-02-17) exported ErrNoKeys and added it to the 401 arm on 2026-12-04, after this session's diagnosis. The continuation run found nothing left to change.
+test: done (validation suite, golangci-lint v2.15.0, overlay scratch test of the zero Verifier)
 expecting: n/a
-next_action: return ROOT CAUSE FOUND to orchestrator (goal: find_root_cause_only)
+next_action: none (session resolved, archived to .planning/debug/resolved/)
 bug_class: Bohrbug (deterministic spec/decision mismatch, not a code defect)
 reasoning_checkpoint:
   hypothesis: "Handler answers 500 for a zero Verifier because Verify returns unexported errNoKeys and eventStatus's default branch maps unmatched errors to 500"
@@ -101,9 +101,47 @@ started: Introduced by factory job 027-webhook-handler (merge 2fbff10 on main); 
   found: the SDK's own model is "Bridge redelivers on any non-2xx answer"; stale -> 400 is justified as "so Bridge retries"
   implication: the factory rationale for 500 ("so Bridge retries once keys are fixed") is equally satisfied by 401 under the SDK's documented model; switching to 401 does not change redelivery (not sandbox-verified)
 
+- timestamp: 2026-12-11T14:40:00Z
+  checked: continuation run, find_and_fix. Read webhook/handler.go before editing; git log, git branch --contains
+  found: |
+    The fix is already on main. webhook/handler.go eventStatus has `errors.Is(err, ErrNoKeys)` in the 401 arm and `default: 500` is kept; ErrNoKeys is exported (webhook/verifier.go:36) and returned by NewVerifier (verifier.go:104) and Verify (signature.go:38).
+    Commits: 7602db1 (failing test), 0c2743b (feat: map a keyless Verifier to 401 with exported ErrNoKeys, 2026-12-04 09:33), 1676861 (pin ErrNoKeys in TestNewVerifier), 8cb78d2 (godoc + CHANGELOG), all from GSD plan 02-09, gap G-02-17.
+    02-UAT.md: gap G-02-17 status resolved, resolved_by 02-09-PLAN.md, resolved_at 2026-12-04; UAT complete at 2026-12-04T11:14Z.
+    This session's diagnosis (2026-12-03) pre-dates the fix by about 16 hours; the debug file was stale.
+  implication: nothing to implement. No fix branch was created and no code was changed in this run.
+
+- timestamp: 2026-12-11T14:44:00Z
+  checked: stale pins of the 500 for a keyless Verifier. grep -rnE "500|InternalServerError|without keys|zero verifier|keyless|no keys|errNoKeys|ErrNoKeys" webhook/ ; same terms in CHANGELOG.md, README.md, docs/, examples/
+  found: |
+    Remaining 500s are only the callback-error path (handler.go:27 godoc, :60 code; handler_test.go:211) and the default arm for unknown errors (handler.go:95). handler.go:25 godoc and :85-87 comment say 401 for a Verifier without keys. WithErrorHandler godoc (verifier.go:84-85) lists ErrNoKeys under 401. handler_test.go:118 row "zero verifier" expects 401; handler_errors_test.go:57 checks errors.Is(err, ErrNoKeys); key_test.go:107 pins ErrNoKeys for NewVerifier. CHANGELOG.md:36 has the single WHK-06 line for ErrNoKeys. docs/CONTRACT-DECISIONS.md has no keyless-Verifier row (CD rows are for spec-versus-sandbox disagreements; none applies), and README/examples/doc.go carry no status text.
+  implication: no test, godoc or doc line still pins the 500 for this case; no CD row or CHANGELOG line needs adding.
+
+- timestamp: 2026-12-11T14:47:00Z
+  checked: validation on main (go1.26.0) - go build ./..., go vet ./..., go test -race -count=1 ./webhook/..., go test ./..., golangci-lint v2.15.0 run ./..., go mod tidy -diff
+  found: all pass; golangci-lint "0 issues". The system golangci-lint at /usr/local/bin is a 2023 v1 binary that cannot read the repo's `version: "2"` config, so v2.15.0 was installed with GOBIN in the scratchpad (go.mod untouched). git status clean after all runs.
+  implication: the shipped fix passes the full guardrail set.
+
+- timestamp: 2026-12-11T14:48:00Z
+  checked: overlay scratch test (go test -overlay, scratchpad file, no repo edits) driving (&webhook.Verifier{}).Handler directly
+  found: |
+    zero Verifier POST with header "t=1,v0=abc" -> 401
+    zero Verifier POST with no header -> 401
+    zero Verifier POST with header "nonsense" -> 401
+    zero Verifier GET -> 405 (method check still precedes verification)
+    zero Verifier with WithErrorHandler applied -> 401 and errors.Is(seen, ErrNoKeys) == true
+  implication: the original symptom (500) no longer reproduces; the integrator can tell misconfiguration from forgery through the error handler. 401 is not widened: handler_test.go:211 (callback error) still asserts 500 and passes.
+
 ## Resolution
 
 root_cause: "Design decision, not a code defect. Plan 02-08 (must_have line 25, behaviour line 81, test line 114, threat T-02-25) and the factory 027 spec Assumption ('server misconfiguration, so Bridge retrying ... is the useful outcome') chose 500 for a keyless Verifier. In code this is implicit: Verify (webhook/signature.go:37-38) returns the unexported errNoKeys first for any Verifier with len(keys)==0, ConstructEvent passes it through unchanged, and eventStatus (webhook/handler.go:88-96) has no case for it, so it falls into `default: return http.StatusInternalServerError`. The only integrator-reachable keyless Verifier is the zero value (webhook.Verifier{} / new(webhook.Verifier) / var v webhook.Verifier), because NewVerifier refuses empty and nil-containing key slices and keys is unexported."
-fix: "(diagnose-only; not applied) Suggested: export the sentinel (e.g. ErrNoKeys, reused by NewVerifier) and add an explicit `errors.Is(err, ErrNoKeys)` arm to the 401 case of eventStatus, so the catch-all default stays 500 for genuinely unknown errors; update godoc and tests listed in Evidence."
-verification: ""
-files_changed: []
+fix: "Applied outside this session by GSD plan 02-09 (gap G-02-17), commits 7602db1, 0c2743b, 1676861, 8cb78d2 on main: export the sentinel as webhook.ErrNoKeys (same message; returned by NewVerifier and Verify) and add `errors.Is(err, ErrNoKeys)` to the 401 case of eventStatus; the default arm stays 500 for unknown errors and for callback errors. Godoc (Handler, WithErrorHandler, Verify), tests and one CHANGELOG line updated. The continuation run made no change."
+verification: "On main, go1.26.0: go build ./..., go vet ./..., go test -race -count=1 ./webhook/..., go test ./..., golangci-lint v2.15.0 (0 issues) and go mod tidy -diff all pass. An overlay scratch test shows a zero Verifier answering 401 to every POST and 405 to GET, with ErrNoKeys reaching the error handler. UAT gap G-02-17 is recorded resolved by 02-09 (02-UAT.md, complete 2026-12-04). guardrail_verdict: accepted (no new diff to mutate or revert; the regression test at handler_test.go:118 and the RED evidence in .planning/phases/02-inbound-webhooks/red-evidence/02-09-red.json were produced by plan 02-09). The human-verify checkpoint was not re-run: the user's own UAT ruling is the source of the change and the orchestrator directed resolved status."
+oracle_type: specified (the user's UAT ruling: a Verifier with no usable keys answers 401)
+files_changed:
+  - webhook/handler.go
+  - webhook/verifier.go
+  - webhook/signature.go
+  - webhook/handler_test.go
+  - webhook/handler_errors_test.go
+  - webhook/key_test.go
+  - CHANGELOG.md
