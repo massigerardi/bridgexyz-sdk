@@ -50,6 +50,8 @@ var leakAllowances = []leakAllowance{
 	{file: "spec/prefundedaccounts/list.json", pattern: "uuid", reason: "verbatim spec example PrefundedAccountsFound of GET /prefunded_accounts; its id is Bridge's documentation example, not a real account"},
 	{file: "spec/prefundedaccounts/history.json", pattern: "uuid", reason: "verbatim spec example SuccessfulPrefundedAccountHistoryResponse of GET /prefunded_accounts/{prefundedAccountID}/history; its event id is Bridge's documentation example, not a real event"},
 	{file: "spec/prefundedaccounts/get.json", pattern: "uuid", reason: "verbatim spec example SuccessfulPrefundedAccountResponse of GET /prefunded_accounts/{prefundedAccountID}; its id is Bridge's documentation example, not a real account"},
+	{file: "spec/webhooks/upcoming_events.json", pattern: "uuid", reason: "verbatim spec example WebhookEventsFound of GET /webhooks/{webhookID}/events; its developer, transfer, external account and on_behalf_of ids and the all-zero ids in its receipt URL are Bridge's documentation examples, not real objects"},
+	{file: "spec/webhooks/upcoming_events.json", pattern: "wallet address", reason: "verbatim spec example WebhookEventsFound of GET /webhooks/{webhookID}/events; its from_address is Bridge's documentation value, not a real wallet"},
 }
 
 // leakPattern is one kind of leak, by name, and the testdata/ folders it
