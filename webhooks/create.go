@@ -29,15 +29,25 @@ type CreateParams struct {
 // and categories pass and are left to Bridge. The error never contains the
 // URL. It runs before any I/O.
 func (p CreateParams) Validate() error {
-	if strings.TrimSpace(p.URL) == "" {
-		return &shared.ValidationError{Field: "url", Message: "is required"}
-	}
-	parsed, err := url.Parse(p.URL)
-	if err != nil || parsed.Scheme != "https" || parsed.Hostname() == "" {
-		return &shared.ValidationError{Field: "url", Message: "must be an absolute https URL with a host"}
+	if err := validateEndpointURL(p.URL); err != nil {
+		return err
 	}
 	if strings.TrimSpace(string(p.EventEpoch)) == "" {
 		return &shared.ValidationError{Field: "event_epoch", Message: "is required"}
+	}
+	return nil
+}
+
+// validateEndpointURL returns a *shared.ValidationError with Field "url"
+// when endpointURL is blank or is not an absolute https URL with a host, and
+// nil otherwise. The error never contains the URL.
+func validateEndpointURL(endpointURL string) error {
+	if strings.TrimSpace(endpointURL) == "" {
+		return &shared.ValidationError{Field: "url", Message: "is required"}
+	}
+	parsed, err := url.Parse(endpointURL)
+	if err != nil || parsed.Scheme != "https" || parsed.Hostname() == "" {
+		return &shared.ValidationError{Field: "url", Message: "must be an absolute https URL with a host"}
 	}
 	return nil
 }
