@@ -167,7 +167,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 - [x] **WHM-01**: Developer can create a webhook endpoint (`POST /webhooks`, required key) with an https URL, event epoch and event categories, getting its `public_key` PEM. It feeds straight into `webhook.ParsePublicKey`.
 - [x] **WHM-02**: Developer can list webhook endpoints (`GET /webhooks`, a `{data}` envelope with no cursor). There is no single-endpoint get, because Bridge has none.
-- [ ] **WHM-03**: Developer can update a webhook endpoint's URL, status (`active`, `disabled`) and event categories (`PUT /webhooks/{id}`). An empty category list is sent as `[]`, not omitted.
+- [x] **WHM-03**: Developer can update a webhook endpoint's URL, status (`active`, `disabled`) and event categories (`PUT /webhooks/{id}`). An empty category list is sent as `[]`, not omitted.
 - [ ] **WHM-04**: Developer can delete a webhook endpoint (`DELETE /webhooks/{id}`).
 - [ ] **WHM-05**: Developer can see a webhook endpoint's upcoming events and recent delivery logs (`GET /webhooks/{id}/events`, `GET /webhooks/{id}/logs`).
 - [ ] **WHM-06**: Developer can redeliver one event to a webhook endpoint (`POST /webhooks/{id}/send` with `{event_id}`). Whether Bridge accepts or refuses an idempotency key there is probed in the sandbox. The transport requires a key until the probe says otherwise, and the outcome is recorded in `CONTRACT-DECISIONS.md`.
@@ -344,7 +344,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PFA-03 | Phase 5 | Complete |
 | WHM-01 | Phase 6 | Complete |
 | WHM-02 | Phase 6 | Complete |
-| WHM-03 | Phase 6 | Pending |
+| WHM-03 | Phase 6 | Complete |
 | WHM-04 | Phase 6 | Pending |
 | WHM-05 | Phase 6 | Pending |
 | WHM-06 | Phase 6 | Pending |
