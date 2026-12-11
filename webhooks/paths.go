@@ -2,3 +2,12 @@ package webhooks
 
 // pathWebhooks is the base path of every webhook endpoint route.
 const pathWebhooks = "/webhooks"
+
+// Path segments of the routes under one webhook endpoint.
+const (
+	// segmentEvents is the upcoming events segment of
+	// /webhooks/{webhookID}/events.
+	segmentEvents = "events"
+	// segmentLogs is the delivery logs segment of /webhooks/{webhookID}/logs.
+	segmentLogs = "logs"
+)
