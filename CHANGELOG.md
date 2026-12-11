@@ -114,3 +114,4 @@ All notable changes to this project are documented in this file. The format is b
 - `Webhooks.Create` creates a webhook endpoint through a keyed `POST /webhooks` with an https URL, an event epoch and event categories, refusing a non-https URL before any request, and returns an `Endpoint` whose `PublicKey` feeds `webhook.ParsePublicKey`, with open `EventEpoch`, `EventCategory` and `Status` enums (WHM-01).
 - `Webhooks.List` lists the developer's webhook endpoints through `GET /webhooks` as a `shared.Page[webhooks.Endpoint]`, with no cursor, no `All` and no single-endpoint get (WHM-02).
 - `Webhooks.Update` changes a webhook endpoint's URL, status and event categories through a keyless `PUT /webhooks/{id}` with partial params, sending a nil category list as nothing and an empty one as `[]` (WHM-03).
+- `Webhooks.Delete` deletes a webhook endpoint through a keyless `DELETE /webhooks/{id}` and returns the deleted `Endpoint` with status `deleted` (WHM-04).
