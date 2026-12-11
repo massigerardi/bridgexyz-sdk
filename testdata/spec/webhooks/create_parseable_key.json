@@ -1,0 +1,10 @@
+{
+  "id": "wep_123",
+  "url": "https://example.com/hooks",
+  "status": "disabled",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5HYuQI6cgXXNSTAi8yMe\nvDWW4o2bpHtQE4HFim5FW0kMkeySliy4I/S9O+spER/FnMY/7L2ssqUSUl3Mkmu/\n7wdkt6nDdnG5O3U5M+a0Zz/Ymv1uDEtR9Jy+EAzG25a06GfRhFwZ8MLOjMS9m44C\n8WcoIrvLjnP+6iZTCq1JfIQJl7i/9+yXgUsnk63oqb13BkywUacadqGkUCiRsqNf\nqMTB2ZowydirNehL7y6rDLWTp8w8BY4adRO1+N5PFhpW/m7SW2BjJ/TGf31nBfRV\nPqEWLaHHFI8O+3RAympEg6Q93pJL2CxxEiL3l39De7CJLDycG5KQyr1/yVrBGNH7\nwQIDAQAB\n-----END PUBLIC KEY-----\n",
+  "event_categories": [
+    "transfer",
+    "customer"
+  ]
+}
