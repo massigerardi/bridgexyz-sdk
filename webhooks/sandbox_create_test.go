@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
 	"github.com/massigerardi/bridge-sdk/webhook"
 	"github.com/massigerardi/bridge-sdk/webhooks"
 )
@@ -25,7 +24,7 @@ func TestSandboxCreate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
-	t.Cleanup(func() { deleteEndpoint(t, client, endpoint.ID) })
+	t.Cleanup(func() { deleteEndpoint(t, service, endpoint.ID) })
 	t.Logf("created webhook endpoint %s with status %s", endpoint.ID, endpoint.Status)
 	if endpoint.ID == "" {
 		t.Error("ID is empty")
@@ -44,15 +43,14 @@ func TestSandboxCreate(t *testing.T) {
 	}
 }
 
-// deleteEndpoint deletes the webhook endpoint id through the transport,
-// because an account holds at most five endpoints and the service's Delete is
-// a later requirement.
-func deleteEndpoint(t *testing.T, client *transport.Client, id string) {
+// deleteEndpoint deletes the webhook endpoint id through service, because an
+// account holds at most five endpoints (CD-99).
+func deleteEndpoint(t *testing.T, service *webhooks.Service, id string) {
 	t.Helper()
 	if id == "" {
 		return
 	}
-	if err := client.Delete(context.Background(), "/webhooks/"+id, nil); err != nil {
+	if _, err := service.Delete(context.Background(), id); err != nil {
 		t.Errorf("delete webhook endpoint %s: %v", id, err)
 		return
 	}
