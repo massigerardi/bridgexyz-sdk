@@ -165,7 +165,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Webhooks: Management
 
-- [ ] **WHM-01**: Developer can create a webhook endpoint (`POST /webhooks`, required key) with an https URL, event epoch and event categories, getting its `public_key` PEM. It feeds straight into `webhook.ParsePublicKey`.
+- [x] **WHM-01**: Developer can create a webhook endpoint (`POST /webhooks`, required key) with an https URL, event epoch and event categories, getting its `public_key` PEM. It feeds straight into `webhook.ParsePublicKey`.
 - [ ] **WHM-02**: Developer can list webhook endpoints (`GET /webhooks`, a `{data}` envelope with no cursor). There is no single-endpoint get, because Bridge has none.
 - [ ] **WHM-03**: Developer can update a webhook endpoint's URL, status (`active`, `disabled`) and event categories (`PUT /webhooks/{id}`). An empty category list is sent as `[]`, not omitted.
 - [ ] **WHM-04**: Developer can delete a webhook endpoint (`DELETE /webhooks/{id}`).
@@ -342,7 +342,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PFA-01 | Phase 5 | Complete |
 | PFA-02 | Phase 5 | Complete |
 | PFA-03 | Phase 5 | Complete |
-| WHM-01 | Phase 6 | Pending |
+| WHM-01 | Phase 6 | Complete |
 | WHM-02 | Phase 6 | Pending |
 | WHM-03 | Phase 6 | Pending |
 | WHM-04 | Phase 6 | Pending |
