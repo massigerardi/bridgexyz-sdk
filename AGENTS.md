@@ -54,6 +54,10 @@ golangci-lint run ./...
 go mod tidy -diff
 ```
 
+`.github/workflows/ci.yml` runs build, vet, offline `go test -race`,
+golangci-lint, govulncheck and the example build on Go 1.26 and 1.27 for every
+push and pull request.
+
 Sandbox (opt-in, hits `https://api.sandbox.bridge.xyz/v0`):
 
 ```bash
