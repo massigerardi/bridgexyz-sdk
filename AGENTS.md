@@ -31,6 +31,7 @@ examples run as documented). `reviewer-ui` passes when nothing visual applies.
 - Contract decisions: `docs/CONTRACT-DECISIONS.md`, the log of
   spec-versus-sandbox disagreements and the SDK behaviour chosen for each, with
   stable `CD-n` ids
+- Contributor guide: `CONTRIBUTING.md`, with the sandbox test bootstrap
 
 ## Setup
 
