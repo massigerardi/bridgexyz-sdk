@@ -32,11 +32,11 @@ var errNoObject = errors.New("bridge: webhook event has no object")
 //	customer                         customers             Customer                   customers.Customer
 //	kyc_link                         kyclinks              IndividualKycLinkResponse  kyclinks.KYCLink
 //	external_account                 externalaccounts      ExternalAccountResponse    externalaccounts.ExternalAccount
-//	bridge_wallet.activity           wallets               BridgeWalletEventResponse  wallets.HistoryEvent
-//	virtual_account.activity         virtualaccounts       VirtualAccountEvent        virtualaccounts.HistoryEvent
+//	bridge_wallet.activity           wallets               BridgeWalletEventResponse  wallets.Event
+//	virtual_account.activity         virtualaccounts       VirtualAccountEvent        virtualaccounts.Event
 //	transfer                         transfers             TransferResponse           transfers.Transfer
 //	liquidation_address.drain        liquidationaddresses  Drain                      liquidationaddresses.Drain
-//	static_memo.activity             staticmemos           StaticMemoEvent            staticmemos.HistoryEvent
+//	static_memo.activity             staticmemos           StaticMemoEvent            staticmemos.Event
 //	card_account                     no SDK type in this release
 //	card_transaction                 no SDK type in this release
 //	card_withdrawal                  no SDK type in this release
