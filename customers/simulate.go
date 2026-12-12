@@ -27,7 +27,7 @@ type SimulateKYCApprovalResult struct {
 	// CustomerID is the id of the customer the approval applies to.
 	CustomerID string `json:"customer_id"`
 	// KYCStatus is the status Bridge reports for the approval, observed in
-	// sandbox on 2026-10-27 as "active" (CD-33).
+	// sandbox on 2026-12-05 as "active" (CD-33).
 	KYCStatus shared.KYCStatus `json:"kyc_status"`
 	// Message is Bridge's free-text description of the approval. It is never
 	// printed.
