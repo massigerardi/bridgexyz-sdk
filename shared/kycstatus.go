@@ -5,8 +5,8 @@ package shared
 // unchanged and are never normalized, and IsKnown reports whether the SDK
 // names the value. Values come from the spec schema KycStatus
 // (docs/SCHEMA-MAP.md, shared types). The simulate approval answered
-// "active", observed in sandbox on 2026-10-27, which decodes without error but
-// is not known (CD-5).
+// "active", observed in sandbox on 2026-12-05, which decodes without error but
+// is not known (CD-33).
 type KYCStatus string
 
 // KYC statuses the SDK names.
