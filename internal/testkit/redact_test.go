@@ -1,8 +1,10 @@
 package testkit_test
 
 import (
+	"encoding/json"
 	"maps"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
@@ -26,6 +28,25 @@ func TestRedactionOutputs(t *testing.T) {
 	for _, key := range []string{"%d", "slog-json"} {
 		if !testkit.ContainsSecret(byteOutputs[key], secret) {
 			t.Errorf("leaky []byte under %s not flagged: %s", key, byteOutputs[key])
+		}
+	}
+}
+
+func TestRedactionOutputsOmitTime(t *testing.T) {
+	outputs := testkit.RedactionOutputs(struct{ Key string }{Key: secret})
+	if strings.Contains(outputs["slog-text"], "time=") {
+		t.Errorf("slog-text carries a time attribute: %s", outputs["slog-text"])
+	}
+	var record map[string]any
+	if err := json.Unmarshal([]byte(outputs["slog-json"]), &record); err != nil {
+		t.Fatalf("slog-json does not decode: %v", err)
+	}
+	if _, ok := record["time"]; ok {
+		t.Errorf("slog-json carries a time key: %s", outputs["slog-json"])
+	}
+	for _, key := range []string{"msg", "value"} {
+		if _, ok := record[key]; !ok {
+			t.Errorf("slog-json misses the %s key: %s", key, outputs["slog-json"])
 		}
 	}
 }

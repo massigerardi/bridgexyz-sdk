@@ -125,3 +125,4 @@ All notable changes to this project are documented in this file. The format is b
 - Every exported identifier, struct fields included, has godoc, enforced by `TestExportedIdentifiersHaveGodoc`; godoc phrases sandbox observations as "observed in sandbox on <date>", and the `webhook.DecodeObject` category table names the real event types `wallets.Event`, `virtualaccounts.Event` and `staticmemos.Event` (REL-04).
 - `docs/BLINX-PARITY.md` maps each of the 41 Blinx facade methods to its Go SDK method, with the semantic differences a port needs to know (REL-06).
 - The fixture leak scan also catches PEM private keys and fails on stale allowances, so every allowlist entry justifies a current finding (REL-07).
+- Redaction tests no longer fail intermittently: testkit.RedactionOutputs drops slog's time attribute, which numeric sentinels such as 11.111 could match (121-flaky-redaction-tests).
