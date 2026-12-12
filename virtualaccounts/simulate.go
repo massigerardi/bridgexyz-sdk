@@ -57,14 +57,15 @@ type SimulateDepositResult struct {
 }
 
 // SimulateDeposit deposits params.Amount of params.Currency into the virtual
-// account virtualAccountID of the customer customerID in the sandbox. It
+// account virtualAccountID of the customer customerID on the sandbox host. It
 // sends one POST with key as its Idempotency-Key, unchanged, and params as
 // the body, and returns Bridge's result.
 //
 // The method is sandbox only: a live client refuses it with
 // shared.ErrSandboxOnly before any request (CD-26). The route is undocumented
-// by Bridge, so its response shape is taken from a sandbox capture (CD-3). A
-// virtual account that is not active answers 422 unprocessable_entity
+// by Bridge, so its response shape is taken from a response observed in
+// sandbox on 2026-11-09 (CD-3). A virtual account that was not active
+// answered 422 unprocessable_entity, observed in sandbox on 2026-11-09
 // (CD-3). The deposit settles asynchronously: read the account's history for
 // the funds_received event (CD-67).
 //

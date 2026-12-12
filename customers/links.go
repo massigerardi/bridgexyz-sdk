@@ -37,8 +37,8 @@ type Link struct {
 // exist yet. It sends a bodiless POST with key as its Idempotency-Key and
 // returns the link. Bridge answers 201, and any 2xx is success (CD-9).
 //
-// The sandbox answers a flat {url}, although the spec example wraps it in
-// data; Link decodes the flat shape (CD-38).
+// The answer was a flat {url}, observed in sandbox on 2026-12-05, although the
+// spec example wraps it in data; Link decodes the flat shape (CD-38).
 func (s *Service) CreateTosLink(ctx context.Context, key shared.IdempotencyKey) (*Link, error) {
 	var link Link
 	if err := s.client.PostBodiless(ctx, request.Path(pathCustomers, pathTosLinks), key, &link); err != nil {

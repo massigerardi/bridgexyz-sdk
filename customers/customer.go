@@ -20,8 +20,8 @@ type Customer struct {
 	shared.Raw
 	// ID is the customer's id.
 	ID string `json:"id"`
-	// Type is the customer's type. It is observed in sandbox and absent from
-	// the spec's Customer schema (D-06, CD-37).
+	// Type is the customer's type. It was observed in sandbox on 2026-12-05
+	// and is absent from the spec's Customer schema (D-06, CD-37).
 	Type Type `json:"type"`
 	// Status is the customer's onboarding status. Only StatusActive means
 	// approved.

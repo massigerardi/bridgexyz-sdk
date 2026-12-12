@@ -6,8 +6,8 @@ import "github.com/massigerardi/bridge-sdk/shared"
 // CreateBridgeWalletResponse, BridgeWalletWithBalances and BridgeWallet, the
 // list item. On create, customer_id, name, tags and balances were observed in
 // sandbox on 2026-10-30 although the spec's create response lacks them
-// (CD-56). List items carry them too in the sandbox although the spec's
-// BridgeWallet lacks them (CD-58).
+// (CD-56). List items carried them too, observed in sandbox on 2026-12-05,
+// although the spec's BridgeWallet lacks them (CD-58).
 //
 // String, GoString, Format and LogValue show only ID, CustomerID, Chain and
 // Address, never the name, tags, balances, timestamps or raw bytes. RawJSON

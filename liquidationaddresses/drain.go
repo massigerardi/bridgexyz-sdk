@@ -7,9 +7,9 @@ import "github.com/massigerardi/bridge-sdk/shared"
 // swift_tracking, the SWIFT gpi tracking of a BNY payout, which is not
 // modelled and is reachable through RawJSON (CD-89).
 //
-// The spec's list schema is malformed (CD-8). The sandbox produced no drain
-// when observed in sandbox on 2026-12-07, so the fields follow the spec
-// schema and are not sandbox-verified (CD-89). Drains are listed with the
+// The spec's list schema is malformed (CD-8). No drain was produced,
+// observed in sandbox on 2026-12-07, so the fields follow the spec schema
+// and are not sandbox-verified (CD-89). Drains are listed with the
 // CD-25 paging rules.
 //
 // String, GoString, Format and LogValue show only ID, CustomerID,

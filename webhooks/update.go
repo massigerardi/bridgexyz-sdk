@@ -21,7 +21,8 @@ type UpdateParams struct {
 	// EventCategories replaces the event categories the endpoint receives,
 	// from the update onwards. A nil list is not sent and leaves the
 	// categories unchanged; a non-nil empty list is sent as [], which the
-	// spec allows and the sandbox refused (CD-101).
+	// spec allows and which was refused, observed in sandbox on 2026-12-11
+	// (CD-101).
 	EventCategories []EventCategory `json:"event_categories,omitzero"`
 }
 
@@ -60,7 +61,7 @@ func (p UpdateParams) Validate() error {
 // example.com endpoint was activated, and URL, status and categories were
 // echoed as sent. Bridge refused an empty category list with 400
 // invalid_parameters on event_categories ("must be filled"), although the
-// spec allows it, so the sandbox cannot clear an endpoint's categories. It
+// spec allows it, so an endpoint's categories could not be cleared. It
 // also refused status deleted and unknown statuses with 400
 // invalid_parameters, and accepted an empty body that UpdateParams.Validate
 // refuses locally.

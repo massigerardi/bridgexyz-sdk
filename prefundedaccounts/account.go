@@ -21,13 +21,13 @@ type PrefundedAccount struct {
 	// counterparty. It is never printed.
 	Name string `json:"name"`
 	// CreatedAt is when the account was created. It appears in the spec
-	// example but not in the schema. The sandbox list was empty on
-	// 2026-12-07, so it was not observed there (CD-96); it is the zero
-	// Timestamp when Bridge omits it.
+	// example but not in the schema. The list was empty, observed in
+	// sandbox on 2026-12-07, so the field was not seen (CD-96); it is the
+	// zero Timestamp when Bridge omits it.
 	CreatedAt shared.Timestamp `json:"created_at"`
 	// UpdatedAt is when the account was last updated. It appears in the spec
-	// example but not in the schema. The sandbox list was empty on
-	// 2026-12-07, so it was not observed there (CD-96); it is the zero
-	// Timestamp when Bridge omits it.
+	// example but not in the schema. The list was empty, observed in
+	// sandbox on 2026-12-07, so the field was not seen (CD-96); it is the
+	// zero Timestamp when Bridge omits it.
 	UpdatedAt shared.Timestamp `json:"updated_at"`
 }

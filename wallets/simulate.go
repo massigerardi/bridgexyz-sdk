@@ -37,15 +37,16 @@ func (p SimulateDepositParams) Validate() error {
 }
 
 // SimulateDeposit credits the wallet walletID of the customer customerID
-// with params.Amount of params.Currency in the sandbox and returns the
+// with params.Amount of params.Currency on the sandbox host and returns the
 // wallet. It sends one POST with key as its Idempotency-Key, unchanged, and
 // params as the body.
 //
 // The method is sandbox only: a live client refuses it with
 // shared.ErrSandboxOnly before any request (CD-26). The route is
-// undocumented by Bridge, so its request and response shapes come from
-// sandbox captures (CD-2, CD-57). The returned wallet already shows the
-// credited balance, as observed in sandbox on 2026-12-05.
+// undocumented by Bridge, so its request and response shapes come from what
+// was observed in sandbox on 2026-11-03 and 2026-12-05 (CD-2, CD-57). The
+// returned wallet already shows the credited balance, as observed in sandbox
+// on 2026-12-05.
 //
 // A blank or malformed customerID or walletID, or params that fail Validate,
 // return *shared.ValidationError before any request. The method sends one

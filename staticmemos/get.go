@@ -11,7 +11,7 @@ import (
 // no query, no body and no Idempotency-Key.
 //
 // The returned memo carries its customer id and status, which the spec omits
-// and the sandbox sends, observed in sandbox on 2026-12-06 (CD-72), plus its
+// and which were observed in sandbox on 2026-12-06 (CD-72), plus its
 // deposit instructions and destination. It prints only its id, customer id,
 // status, currencies and payment rails. Its RawJSON() holds the unredacted
 // response, including the deposit message, the bank details and the

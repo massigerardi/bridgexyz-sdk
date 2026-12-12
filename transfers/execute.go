@@ -30,8 +30,8 @@ const segmentExecute = "execute"
 //
 // Execute on an awaiting_funds wire onramp, which has no pending trade, was
 // refused with 400 invalid_parameters and no field names, observed in
-// sandbox on 2026-12-06. The sandbox cannot produce a pending trade, so the
-// 200 path is unverified (CD-84).
+// sandbox on 2026-12-06. No pending trade could be produced, observed in
+// sandbox on 2026-12-06, so the 200 path is unverified (CD-84).
 func (s *Service) Execute(ctx context.Context, transferID string, key shared.IdempotencyKey) (*Transfer, error) {
 	segment, err := request.PathSegment("transfer_id", transferID)
 	if err != nil {

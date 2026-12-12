@@ -12,8 +12,8 @@ import (
 // the updated person. The request is a PUT with no Idempotency-Key whose body
 // holds only the fields set in params; fields left unset keep their stored
 // values. The spec reuses the full AssociatedPerson schema for this route,
-// but the sandbox accepts partial bodies (CD-42). Update never modifies
-// *params.
+// but partial bodies were accepted, observed in sandbox on 2026-12-05
+// (CD-42). Update never modifies *params.
 //
 // Before any request, a blank customerID or associatedPersonID, ".", ".." or
 // an id containing "/" returns *shared.ValidationError for customer_id or
@@ -36,8 +36,8 @@ func (s *Service) Update(ctx context.Context, customerID, associatedPersonID str
 // updated person. The request is a PUT with no Idempotency-Key whose body
 // holds only the fields set in params; fields left unset keep their stored
 // values. The spec reuses the full AssociatedPerson schema for this route,
-// but the sandbox accepts partial bodies (CD-42). UpdateByID never modifies
-// *params.
+// but partial bodies were accepted, observed in sandbox on 2026-12-05
+// (CD-42). UpdateByID never modifies *params.
 //
 // Before any request, a blank associatedPersonID, ".", ".." or an id
 // containing "/" returns *shared.ValidationError for associated_person_id,

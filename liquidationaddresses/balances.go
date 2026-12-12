@@ -12,8 +12,8 @@ import (
 const segmentBalances = "balances"
 
 // Balance is the balance of a liquidation address, the spec schema Balance.
-// It is modelled on the spec example, because the sandbox refuses the route
-// (CD-90).
+// It is modelled on the spec example, because the route was refused,
+// observed in sandbox on 2026-12-07 (CD-90).
 //
 // String, GoString, Format and LogValue print only
 // liquidationaddresses.Balance{[REDACTED]}, never the balances or raw bytes.
@@ -37,9 +37,9 @@ type Balance struct {
 // It sends a GET with no query, no body and no Idempotency-Key, and never
 // retries or polls.
 //
-// The sandbox refused the route with 401 not_allowed, for an existing and an
-// unknown address alike, as observed in sandbox on 2026-12-07, so the 200
-// path is unverified and Balance follows the spec example (CD-90).
+// The route was refused with 401 not_allowed, for an existing and an unknown
+// address alike, observed in sandbox on 2026-12-07, so the 200 path is
+// unverified and Balance follows the spec example (CD-90).
 //
 // The returned Balance never prints its balances. Its RawJSON() holds the
 // unredacted response; do not log it.

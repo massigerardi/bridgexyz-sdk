@@ -58,8 +58,8 @@ func (s DryRunState) IsKnown() bool {
 // to Create.
 //
 // The dry-run key must differ from the key of the real Create for the same
-// transfer. A dry run sent after a create with the same key has not been
-// tested in the sandbox and could replay the real transfer. Only the other
+// transfer. A dry run sent after a create with the same key is not
+// sandbox-verified (CD-76) and could replay the real transfer. Only the other
 // order has been seen: a create that reused a dry-run key was observed in
 // sandbox on 2026-10-27 to create a real transfer, because Bridge does not
 // store dry runs under their key. The SDK cannot enforce distinct keys across calls

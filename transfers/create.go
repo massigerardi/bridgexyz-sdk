@@ -82,9 +82,10 @@ func (p CreateParams) Validate() error {
 // returns the transfer the first attempt created (CD-73).
 //
 // A transfer from a Bridge wallet starts in in_review and debits the wallet
-// at create, observed in sandbox on 2026-11-01 (Blinx P59). The sandbox
-// refused more than 2 decimals on a usdc wallet-to-address amount; the SDK
-// does not check precision. ClientReferenceID is not unique.
+// at create, observed in sandbox on 2026-11-01 (Blinx P59). More than 2
+// decimals on a usdc wallet-to-address amount was refused, observed in
+// sandbox on 2026-11-01 (CD-73); the SDK does not check precision.
+// ClientReferenceID is not unique.
 func (s *Service) Create(ctx context.Context, params CreateParams, key shared.IdempotencyKey) (*Transfer, error) {
 	if err := params.Validate(); err != nil {
 		return nil, err

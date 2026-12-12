@@ -9,8 +9,9 @@ import (
 
 // PaymentRails lists the payment rails deposit instructions accept. The spec
 // types payment_rails as a single string on the EUR and GBP variants and as
-// an array elsewhere, and the sandbox sends an array on every currency
-// observed (CD-4). PaymentRails decodes both forms, and null, into a list.
+// an array elsewhere. An array arrived on every currency tried, observed in
+// sandbox on 2026-11-09 (CD-4). PaymentRails decodes both forms, and null,
+// into a list.
 type PaymentRails []shared.PaymentRail
 
 // UnmarshalJSON decodes a JSON array of rails, a single rail string as a

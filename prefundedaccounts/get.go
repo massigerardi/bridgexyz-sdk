@@ -16,7 +16,8 @@ import (
 // A blank id, ".", ".." or an id containing "/" returns
 // *shared.ValidationError for prefunded_account_id before any request.
 //
-// The sandbox list was empty, so no account could be read. A made-up id was
+// The list was empty, observed in sandbox on 2026-12-07, so no account could
+// be read (CD-96). A made-up id was
 // refused with 400 not_found, not the spec's 404, so shared.IsNotFound is
 // false for it, observed in sandbox on 2026-12-07 (CD-97).
 func (s *Service) Get(ctx context.Context, prefundedAccountID string) (*PrefundedAccount, error) {

@@ -34,17 +34,21 @@ type AssociatedPerson struct {
 	// from false (CD-40).
 	IsSigner *bool `json:"is_signer"`
 	// AttestedOwnershipStructureAt is when the ownership structure was
-	// attested, zero when Bridge sends null. The sandbox sends RFC 3339
-	// strings and the spec integer milliseconds; both decode (CD-39).
+	// attested, zero when Bridge sends null. RFC 3339 strings were observed
+	// in sandbox on 2026-12-05, and the spec says integer milliseconds; both
+	// decode (CD-39).
 	AttestedOwnershipStructureAt shared.Timestamp `json:"attested_ownership_structure_at"`
 	// RelationshipEstablishedAt is when the relationship with the person was
-	// established, zero when Bridge sends null. The sandbox sends RFC 3339
-	// strings and the spec integer milliseconds; both decode (CD-39).
+	// established, zero when Bridge sends null. RFC 3339 strings were
+	// observed in sandbox on 2026-12-05, and the spec says integer
+	// milliseconds; both decode (CD-39).
 	RelationshipEstablishedAt shared.Timestamp `json:"relationship_established_at"`
-	// CreatedAt is when the person was created. The sandbox sends RFC 3339
-	// strings and the spec integer milliseconds; both decode (CD-39).
+	// CreatedAt is when the person was created. RFC 3339 strings were
+	// observed in sandbox on 2026-12-05, and the spec says integer
+	// milliseconds; both decode (CD-39).
 	CreatedAt shared.Timestamp `json:"created_at"`
-	// UpdatedAt is when the person was last updated. The sandbox sends
-	// RFC 3339 strings and the spec integer milliseconds; both decode (CD-39).
+	// UpdatedAt is when the person was last updated. RFC 3339 strings were
+	// observed in sandbox on 2026-12-05, and the spec says integer
+	// milliseconds; both decode (CD-39).
 	UpdatedAt shared.Timestamp `json:"updated_at"`
 }

@@ -8,8 +8,8 @@ import (
 
 // Bridge error codes matched by the predicates.
 const (
-	// codeBadIdempotencyKey is the error Bridge's sandbox returns for a reused
-	// idempotency key (CD-14).
+	// codeBadIdempotencyKey is the error answered for a reused idempotency
+	// key, observed in sandbox on 2026-10-27 (CD-14).
 	codeBadIdempotencyKey = "Bad Idempotency Key"
 	// codeDeveloperLimitsExceeded is Bridge's transaction-volume limit (CD-13).
 	codeDeveloperLimitsExceeded = "developer_limits_exceeded"

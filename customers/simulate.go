@@ -14,9 +14,9 @@ import (
 // SimulateKYCApprovalResult is the sandbox KYC approval's answer. It is its
 // own small type, not a Customer (CD-5).
 //
-// The sandbox reports KYCStatus "active", which is not a shared.KYCStatus
-// value, so KYCStatus.IsKnown() is false (CD-33). Callers read the
-// customer's status for the outcome: only "active" means approved.
+// KYCStatus was "active", observed in sandbox on 2026-12-05, which is not a
+// shared.KYCStatus value, so KYCStatus.IsKnown() is false (CD-33). Callers
+// read the customer's status for the outcome: only "active" means approved.
 //
 // String, GoString, Format and LogValue show only CustomerID, KYCStatus and
 // Success. RawJSON returns the unredacted response; do not log it.
@@ -34,7 +34,7 @@ type SimulateKYCApprovalResult struct {
 	Message string `json:"message"`
 }
 
-// SimulateKYCApproval approves customerID's KYC in the sandbox. It sends a
+// SimulateKYCApproval approves customerID's KYC on the sandbox host. It sends a
 // bodiless POST with key as its Idempotency-Key and returns Bridge's
 // approval result, not the customer.
 //

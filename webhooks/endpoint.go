@@ -20,8 +20,8 @@ type Endpoint struct {
 	Status Status `json:"status"`
 	// PublicKey is the PEM public key that verifies the endpoint's events.
 	// Pass it to webhook.ParsePublicKey to build a webhook.Verifier. The
-	// spec example holds literal \n escapes instead of newlines, while the
-	// sandbox sent real newlines when observed on 2026-12-11 (CD-99);
+	// spec example holds literal \n escapes instead of newlines, while real
+	// newlines were observed in sandbox on 2026-12-11 (CD-99);
 	// ParsePublicKey accepts both.
 	PublicKey string `json:"public_key"`
 	// EventCategories lists the event categories the endpoint receives.
