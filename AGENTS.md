@@ -66,6 +66,15 @@ BRIDGE_SANDBOX=1 go test -count=1 -run Sandbox ./...
 BRIDGE_SANDBOX=1 BRIDGE_SANDBOX_WRITE=1 go test -count=1 -run Sandbox ./...   # also state-changing tests
 ```
 
+Sandbox examples (read-only, one per service, run from the module root; they
+read `BRIDGE_API_KEY` from the environment or `.env.test` and need no gate
+flag):
+
+```bash
+go run ./examples/<group>                                  # e.g. go run ./examples/exchangerates
+go run ./examples/associatedpersons -customer <business customer id>
+```
+
 Spec drift check, manual only and never run in CI (D-13):
 `go run ./internal/cmd/specdrift`.
 
@@ -91,7 +100,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | `internal/schemamap` | Reads `docs/SCHEMA-MAP.md` for the drift check |
   | `internal/cmd/scrubfixtures` | The fixture scrub tool (D-09) |
   | `internal/cmd/specdrift` | The manual spec drift check (D-13) |
-  | `examples/...` | Runnable examples |
+  | `examples/...` | One read-only sandbox example per service, `examples/<group>/main.go` |
 
 - Import direction: root → services → internal → shared; webhook → shared only; services never import each other
 
@@ -110,7 +119,7 @@ Spec drift check, manual only and never run in CI (D-13):
   | the 12 services | `shared`, `internal/transport`, `internal/request`, `internal/pagination` |
   | `webhook` | `shared` |
   | `webhook/webhooktest` | `webhook`, `shared` |
-  | `examples/...` | root, `shared`, the 12 services |
+  | `examples/...` | root, `shared`, the 12 services, `internal/dotenv` |
 
   `_test.go` files are exempt, so tests in any package may also import
   `internal/testkit`, `internal/fakeserver` and `internal/sandboxtest`. A

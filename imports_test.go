@@ -42,8 +42,9 @@ func rootRule(imported string) bool {
 // examplesPrefix marks the only package family matched by prefix.
 const examplesPrefix = "examples/"
 
-// examplesRule lets examples import the root, shared and the services.
-var examplesRule = allowOnly(append([]string{"", "shared"}, servicePackages...)...)
+// examplesRule lets examples import the root, shared, the services and the
+// .env.test loader.
+var examplesRule = allowOnly(append([]string{"", "shared", "internal/dotenv"}, servicePackages...)...)
 
 // layout maps every planned package, by path relative to the module root
 // ("" is the root package), to the module packages it may import. It is the
