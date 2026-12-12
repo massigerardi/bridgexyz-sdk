@@ -60,11 +60,11 @@ func validateEndpointURL(endpointURL string) error {
 // request. Bridge answers 201; any 2xx is success (CD-9). A new endpoint
 // starts disabled, as the spec says and as observed in sandbox on
 // 2026-12-11, and receives no events until Update enables it. An account
-// holds at most 5 endpoints (CD-99). The sandbox can create endpoints but
-// sends no events. An unknown epoch passes Validate and Bridge refuses it with
-// 400 invalid_parameters on event_epoch, observed in sandbox on 2026-12-11. The SDK never generates a key and never retries:
-// retry a failed or interrupted create with the same key and the same
-// params.
+// holds at most 5 endpoints (CD-99). The spec's description says the sandbox
+// host delivers no events (CD-99). An unknown epoch passes Validate and was
+// refused with 400 invalid_parameters on event_epoch, observed in sandbox on
+// 2026-12-11 (CD-99). The SDK never generates a key and never retries: retry a
+// failed or interrupted create with the same key and the same params.
 func (s *Service) Create(ctx context.Context, params CreateParams, key shared.IdempotencyKey) (*Endpoint, error) {
 	if err := params.Validate(); err != nil {
 		return nil, err

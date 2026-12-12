@@ -12,7 +12,8 @@ import (
 // customer's whole list in one response, with no cursor, so there is no All.
 // Items keep Bridge's order.
 //
-// The spec's envelope is {data}; the sandbox also sends count (CD-41). Count
+// The spec's envelope is {data}; count arrived too, observed in sandbox on
+// 2026-12-05 (CD-41). Count
 // is 0 when Bridge omits it. Each item's RawJSON() holds the unredacted
 // response, including names and emails; do not log it.
 //

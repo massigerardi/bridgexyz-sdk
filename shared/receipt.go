@@ -6,8 +6,8 @@ package shared
 // transfers share.
 //
 // The spec requires the four base amounts and their currencies, but virtual
-// account history receipts omit every currency field, observed in Blinx
-// sandbox captures (CD-47), so no currency field is ever required. Optional
+// account history receipts omitted every currency field, observed in sandbox
+// on 2026-11-09 (CD-47), so no currency field is ever required. Optional
 // amounts are nil when Bridge omits them or sends null.
 //
 // Receipt does not embed Raw: it is nested, and the parent object carries the

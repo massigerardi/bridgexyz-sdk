@@ -21,10 +21,10 @@ const segmentVerify = "verify"
 // key, and Bridge refuses one on this route (CD-1). It sends one request and
 // never retries.
 //
-// Only AccountType and AccountVerification are guaranteed on the result. The
-// spec documents only those two fields, and the sandbox answered with only
-// those two on 2026-12-05, so the other fields, ID included, are usually
-// zero. An answer that carries the whole account decodes in full (CD-55).
+// The spec documents only AccountType and AccountVerification on the
+// result, and the answer carried only those two, observed in sandbox on
+// 2026-12-05, so the other fields, ID included, are usually zero. An answer
+// that carries the whole account decodes in full (CD-55).
 //
 // A 409 means a check is already running on the account; shared.IsConflict
 // reports it. Bridge's other errors return as *shared.APIError.

@@ -26,8 +26,8 @@ func NewService(client *transport.Client) *Service {
 // with key as its Idempotency-Key, and never modifies *params.
 //
 // A nil params, or params that fail Validate, return *shared.ValidationError
-// before any request. The spec documents a 200 answer, while the sandbox was
-// observed on 2026-10-27 to answer 201; any 2xx is success (CD-9, CD-43).
+// before any request. The spec documents a 200 answer, while a 201 answer
+// was observed in sandbox on 2026-10-27; any 2xx is success (CD-9, CD-43).
 func (s *Service) Create(ctx context.Context, params *CreateParams, key shared.IdempotencyKey) (*KYCLink, error) {
 	if err := params.Validate(); err != nil {
 		return nil, err

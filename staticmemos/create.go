@@ -95,8 +95,8 @@ func (p CreateParams) Validate() error {
 // Idempotency-Key, unchanged, and params as the body.
 //
 // A blank or malformed customerID, or params that fail Validate, return
-// *shared.ValidationError before any request. The spec documents 200 and the
-// sandbox answered 201, observed in sandbox on 2026-12-06; any 2xx is success
+// *shared.ValidationError before any request. The spec documents 200, and a
+// 201 answer was observed in sandbox on 2026-12-06; any 2xx is success
 // (CD-9, CD-72). The SDK never generates a key and never retries: retry a
 // failed or interrupted create with the same key and the same params, and
 // Bridge returns the memo the first attempt created, with the same id (CD-72).

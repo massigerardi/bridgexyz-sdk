@@ -7,8 +7,8 @@ import "github.com/massigerardi/bridge-sdk/shared"
 // spec schema VirtualAccountEvent.
 //
 // Which optional fields Bridge sends depends on Type. Receipt and
-// DestinationTxHash appear on payment events, observed in Blinx sandbox
-// captures on payment_submitted and payment_processed. Refund appears on
+// DestinationTxHash appeared on payment_submitted and payment_processed
+// events, observed in sandbox on 2026-11-09 (CD-47). Refund appears on
 // refund events. AccruedFundsAmount appears on funds_below_threshold events,
 // and CombinedFrom and CombinedSubtotalAmount on payment events that combined
 // earlier remainders. DeveloperRejection appears on every event of a deposit

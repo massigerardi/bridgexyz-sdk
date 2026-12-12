@@ -14,7 +14,7 @@ const messageLegalIdentifierLength = "must be 4 to 35 characters"
 // It covers the spec schema CreateExternalAccountSwiftInput; the SDK sends
 // account_type "swift" and currency "usd". AccountOwnerName,
 // OwnerDetails.AccountOwnerType and Account are required. Bridge enables SWIFT
-// per developer account: the sandbox refused every swift create with 400
+// per developer account: every swift create was refused with 400
 // invalid_parameters on account_type, observed in sandbox on 2026-12-05
 // (CD-70).
 //

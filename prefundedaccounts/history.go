@@ -31,8 +31,8 @@ type HistoryListParams struct {
 //
 // The spec's 200 schema is a single PrefundedAccountHistory object, but its
 // example is {count, data}, so ListHistory decodes {count, data} (CD-8).
-// The sandbox had no prefunded account and answered 400 not_found for an
-// unknown id, observed in sandbox on 2026-12-07, so the item shape is
+// No prefunded account existed, and an unknown id was refused with 400
+// not_found, observed in sandbox on 2026-12-07, so the item shape is
 // verified only against the spec example (CD-98).
 //
 // A blank or malformed prefundedAccountID, or params that fail Validate,

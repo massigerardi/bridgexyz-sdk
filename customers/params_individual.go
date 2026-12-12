@@ -36,8 +36,8 @@ type CreateIndividualParams struct {
 	// Endorsements lists the endorsements requested for the customer.
 	Endorsements []shared.Endorsement `json:"endorsements,omitempty"`
 	// HasAcceptedTermsOfService reports that the customer accepted Bridge's
-	// terms of service. It is absent from the spec's request schemas, and
-	// the sandbox's handling of it is recorded in CD-35.
+	// terms of service. It is absent from the spec's request schemas. It was
+	// accepted without a 4xx, observed in sandbox on 2026-12-05 (CD-35).
 	HasAcceptedTermsOfService *bool `json:"has_accepted_terms_of_service,omitempty"`
 	// IdentifyingInformation lists the customer's identity documents and
 	// tax identification numbers.

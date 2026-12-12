@@ -36,8 +36,8 @@ const segmentExecute = "execute"
 // ExecuteDrain with a made-up drain id on an existing address was refused
 // with 400 not_found, so shared.IsNotFound is false for it, while an unknown
 // address was refused with 404 not_found, observed in sandbox on 2026-12-07.
-// The sandbox produces no drain (CD-89), so the 200 path is unverified
-// (CD-93).
+// No drain was produced, observed in sandbox on 2026-12-07 (CD-89), so the
+// 200 path is unverified (CD-93).
 func (s *Service) ExecuteDrain(ctx context.Context, customerID, liquidationAddressID, drainID string, key shared.IdempotencyKey) (*Drain, error) {
 	drains, err := drainsPath(customerID, liquidationAddressID)
 	if err != nil {
