@@ -171,7 +171,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **WHM-04**: Developer can delete a webhook endpoint (`DELETE /webhooks/{id}`).
 - [x] **WHM-05**: Developer can see a webhook endpoint's upcoming events and recent delivery logs (`GET /webhooks/{id}/events`, `GET /webhooks/{id}/logs`).
 - [x] **WHM-06**: Developer can redeliver one event to a webhook endpoint (`POST /webhooks/{id}/send` with `{event_id}`). Whether Bridge accepts or refuses an idempotency key there is probed in the sandbox. The transport requires a key until the probe says otherwise, and the outcome is recorded in `CONTRACT-DECISIONS.md`.
-- [ ] **WHM-07**: Developer can list webhook events across endpoints (`GET /webhook_events`) filtered by category, with cursor params and an `All` iterator that respects the ascending `event_sequence` order.
+- [x] **WHM-07**: Developer can list webhook events across endpoints (`GET /webhook_events`) filtered by category, with cursor params and an `All` iterator that respects the ascending `event_sequence` order.
 
 ### Release
 
@@ -348,7 +348,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WHM-04 | Phase 6 | Complete |
 | WHM-05 | Phase 6 | Complete |
 | WHM-06 | Phase 6 | Complete |
-| WHM-07 | Phase 6 | Pending |
+| WHM-07 | Phase 6 | Complete |
 | REL-01 | Phase 7 | Pending |
 | REL-02 | Phase 7 | Pending |
 | REL-03 | Phase 7 | Pending |
