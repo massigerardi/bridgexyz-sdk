@@ -175,7 +175,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Release
 
-- [ ] **REL-01**: GitHub Actions CI runs build, vet, `go test -race` (offline), golangci-lint, govulncheck and an example build on Go 1.26 and 1.27 for every push and PR.
+- [x] **REL-01**: GitHub Actions CI runs build, vet, `go test -race` (offline), golangci-lint, govulncheck and an example build on Go 1.26 and 1.27 for every push and PR.
 - [ ] **REL-02**: Developer can run one example per service under `examples/<group>/` against the sandbox using `.env.test`.
 - [ ] **REL-03**: Developer can read a README with installation, a quickstart, the idempotency and sandbox guidance, and a coverage table listing every endpoint with its SDK method and sandbox-verified status.
 - [ ] **REL-04**: Every exported identifier has godoc. Sandbox observations are phrased as "observed in sandbox on <date>", never as guarantees about live behaviour.
@@ -349,7 +349,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WHM-05 | Phase 6 | Complete |
 | WHM-06 | Phase 6 | Complete |
 | WHM-07 | Phase 6 | Complete |
-| REL-01 | Phase 7 | Pending |
+| REL-01 | Phase 7 | Complete |
 | REL-02 | Phase 7 | Pending |
 | REL-03 | Phase 7 | Pending |
 | REL-04 | Phase 7 | Pending |
