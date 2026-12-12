@@ -3,8 +3,8 @@ package webhooks_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/webhooks"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/webhooks"
 )
 
 func TestSandboxList(t *testing.T) {

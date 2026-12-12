@@ -3,19 +3,19 @@ package bridge
 import (
 	"net/http"
 
-	"github.com/massigerardi/bridge-sdk/associatedpersons"
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/exchangerates"
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/kyclinks"
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
-	"github.com/massigerardi/bridge-sdk/staticmemos"
-	"github.com/massigerardi/bridge-sdk/transfers"
-	"github.com/massigerardi/bridge-sdk/virtualaccounts"
-	"github.com/massigerardi/bridge-sdk/wallets"
-	"github.com/massigerardi/bridge-sdk/webhooks"
+	"github.com/massigerardi/bridgexyz-sdk/associatedpersons"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/exchangerates"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/kyclinks"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/staticmemos"
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
+	"github.com/massigerardi/bridgexyz-sdk/virtualaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/webhooks"
 )
 
 // Version is the SDK version sent in the User-Agent header as

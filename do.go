@@ -5,8 +5,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Do calls any Bridge endpoint, including one the SDK does not wrap yet,

@@ -8,8 +8,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
 )
 
 func TestRedactEvent(t *testing.T) {

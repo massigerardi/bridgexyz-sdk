@@ -2,7 +2,7 @@
 
 ## What This Is
 
-An open-source Go client library (`github.com/massigerardi/bridge-sdk`, package `bridge`) for the Bridge API (bridge.xyz), the stablecoin orchestration platform. It is for Go developers who use Bridge for customer onboarding (KYC/KYB), fiat on-ramp through virtual accounts, off-ramp to external bank accounts, custodial wallets, transfers and webhooks. The first public release (v0.x) covers the surface that Blinx's production TypeScript integration uses today, plus the obvious gaps around it, so that the Blinx integration can later be ported to Go on top of this SDK.
+An open-source Go client library (`github.com/massigerardi/bridgexyz-sdk`, package `bridge`) for the Bridge API (bridge.xyz), the stablecoin orchestration platform. It is for Go developers who use Bridge for customer onboarding (KYC/KYB), fiat on-ramp through virtual accounts, off-ramp to external bank accounts, custodial wallets, transfers and webhooks. The first public release (v0.x) covers the surface that Blinx's production TypeScript integration uses today, plus the obvious gaps around it, so that the Blinx integration can later be ported to Go on top of this SDK.
 
 ## Core Value
 
@@ -79,7 +79,7 @@ Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridg
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Module `github.com/massigerardi/bridge-sdk`, package `bridge` | User's personal GitHub namespace for the public release | ⚠️ Revisit — the GitHub repo is `massigerardi/bridgexyz-sdk`; module path and repo name must match before the first tag |
+| Module `github.com/massigerardi/bridgexyz-sdk`, package `bridge` | User's personal GitHub namespace for the public release | ✓ Good — module path renamed from `bridge-sdk` to match the GitHub repo `massigerardi/bridgexyz-sdk` (2026-12-12), before the first tag |
 | v0.x scope = Blinx facade + completion of its 9 groups + liquidation addresses + static memos + prefunded accounts | Real usage defines the core, and the gaps integrators expect come with it. Cards/Plaid/fees etc. come later | — Pending |
 | Required caller-supplied idempotency key on every POST, with a keyless allowlist | A replay is only safe when the key is deterministic. Blinx proved `verify` refuses a key | ✓ Good — enforced in `transport.Send` before any I/O (Phase 1, FND-08) |
 | Key/host guard and no base-URL override | Prevents sending a sandbox key to live or a live key to the sandbox. An override would bypass the guard | ✓ Good — guard + AST test; tests use an in-memory RoundTripper (Phase 1, FND-03/11) |

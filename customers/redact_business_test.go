@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // businessSentinels are the values no formatted CreateBusinessParams output

@@ -3,7 +3,7 @@ package prefundedaccounts
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // List returns the developer's prefunded accounts. It sends one GET with no

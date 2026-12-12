@@ -3,7 +3,7 @@ package transfers
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // dryRunBody is the body of DryRun: the Create body with "dry_run":true as

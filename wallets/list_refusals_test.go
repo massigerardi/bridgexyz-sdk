@@ -4,8 +4,8 @@ import (
 	"iter"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
 )
 
 // listCall calls one of the four list methods with customerID and params,

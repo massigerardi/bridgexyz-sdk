@@ -3,7 +3,7 @@ package wallets
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
 )
 
 // pathWalletByID is the base of GET /wallets/{walletID}.

@@ -1,6 +1,6 @@
 package webhooks
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Endpoint is a webhook endpoint: the URL Bridge sends events to and the key
 // that signs them. It covers the spec schema Webhook. Bridge also sends

@@ -13,8 +13,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
-	"github.com/massigerardi/bridge-sdk/webhook/webhooktest"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook/webhooktest"
 )
 
 // handlerCallbackErr is the error a failing callback returns.

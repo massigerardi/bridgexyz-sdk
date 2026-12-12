@@ -3,7 +3,7 @@ package customers
 import (
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Validate returns a *shared.ValidationError for the first malformed field,

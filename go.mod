@@ -1,4 +1,4 @@
-module github.com/massigerardi/bridge-sdk
+module github.com/massigerardi/bridgexyz-sdk
 
 go 1.26
 

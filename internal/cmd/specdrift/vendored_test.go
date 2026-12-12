@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 func TestRunVendoredSpec(t *testing.T) {

@@ -38,7 +38,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/massigerardi/bridge-sdk/internal/schemamap"
+	"github.com/massigerardi/bridgexyz-sdk/internal/schemamap"
 )
 
 // Exit codes (CD-27).

@@ -3,8 +3,8 @@ package customers
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // UpdateParams is the body of a customer update. It is implemented only by

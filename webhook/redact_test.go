@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // redactSentinels are the Object and ObjectChanges values no formatted output

@@ -11,10 +11,10 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
 )
 
 const (

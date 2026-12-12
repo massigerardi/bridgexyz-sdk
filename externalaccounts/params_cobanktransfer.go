@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // COBankTransferParams creates a Colombian bank account reached by CO bank
 // transfer. It covers the spec schema

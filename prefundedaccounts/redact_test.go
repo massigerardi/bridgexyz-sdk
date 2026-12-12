@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
 )
 
 func TestRedactPrefundedAccount(t *testing.T) {

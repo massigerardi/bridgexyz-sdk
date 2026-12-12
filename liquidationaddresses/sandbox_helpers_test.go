@@ -8,10 +8,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // sharedAccountNumber is the US account number of the external account

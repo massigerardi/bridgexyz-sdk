@@ -3,7 +3,7 @@ package externalaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
 )
 
 // assertIsKnown fails unless isKnown is true for every known value and false

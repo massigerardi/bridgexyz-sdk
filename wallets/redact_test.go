@@ -12,8 +12,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
 )
 
 // assertRedacted fails if value, pointer or zero leaks any of secrets, or if

@@ -5,7 +5,7 @@ import (
 	"io"
 	"log/slog"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // redactedRejectionReason is what fmt prints for a RejectionReason.

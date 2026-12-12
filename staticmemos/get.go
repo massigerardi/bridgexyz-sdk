@@ -3,7 +3,7 @@ package staticmemos
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
 )
 
 // Get reads the static memo staticMemoID of the customer customerID through

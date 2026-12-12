@@ -1,6 +1,6 @@
 package wallets
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // EventType is the kind of a wallet history event. It is an open enum:
 // values the SDK does not name decode without error and report IsKnown

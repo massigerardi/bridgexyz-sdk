@@ -9,9 +9,9 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/virtualaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/virtualaccounts"
 )
 
 // eventSourceSentinels are the values of sentinelEventSource's string

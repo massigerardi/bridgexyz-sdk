@@ -1,6 +1,6 @@
 package virtualaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // VirtualAccount is a Bridge virtual account: bank deposit instructions for a
 // customer, and the crypto destination Bridge sends the deposits to. It covers

@@ -3,9 +3,9 @@ package virtualaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/virtualaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/virtualaccounts"
 )
 
 func TestSandboxHistory(t *testing.T) {

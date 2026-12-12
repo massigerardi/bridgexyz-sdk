@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // kybBusinessParams returns params with only the 30 fields CUS-12 added set.

@@ -10,20 +10,20 @@ minor versions.
 ## Installation
 
 ```bash
-go get github.com/massigerardi/bridge-sdk
+go get github.com/massigerardi/bridgexyz-sdk
 ```
 
 Requires Go 1.26 or later. The only runtime dependency is
 `github.com/shopspring/decimal`.
 
-The module path ends in `bridge-sdk`, but the package name is `bridge`. Value
+The module path ends in `bridgexyz-sdk`, but the package name is `bridge`. Value
 types and enums live in `shared`, and each Bridge service has its own package:
 
 ```go
 import (
-	"github.com/massigerardi/bridge-sdk"        // used as bridge
-	"github.com/massigerardi/bridge-sdk/shared" // Currency, Amount, IdempotencyKey, errors
-	"github.com/massigerardi/bridge-sdk/transfers"
+	"github.com/massigerardi/bridgexyz-sdk"        // used as bridge
+	"github.com/massigerardi/bridgexyz-sdk/shared" // Currency, Amount, IdempotencyKey, errors
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
 )
 ```
 
@@ -41,8 +41,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/massigerardi/bridge-sdk"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func main() {

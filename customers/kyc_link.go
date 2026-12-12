@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/url"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathKYCLink is the hosted KYC link segment after a customer id.

@@ -1,6 +1,6 @@
 package customers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // CreateBusinessParams is the body of a business customer create.
 //

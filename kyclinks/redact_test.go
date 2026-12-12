@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/kyclinks"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/kyclinks"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // assertRedacted fails if value, pointer or zero leaks any of secrets, or if

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 const createBusinessFixture = "sandbox/customers/create_business.json"

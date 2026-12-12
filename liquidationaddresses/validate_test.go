@@ -3,8 +3,8 @@ package liquidationaddresses_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
 )
 
 // paramsWith returns externalAccountParams changed by change.

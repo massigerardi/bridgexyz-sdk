@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // BreBParams creates a Colombian Bre-B account. It covers the spec schema
 // CreateExternalAccountBreBInput; the SDK sends account_type "bre_b" and

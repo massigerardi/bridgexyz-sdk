@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestAddressDecode(t *testing.T) {

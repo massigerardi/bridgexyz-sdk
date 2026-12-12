@@ -1,6 +1,6 @@
 package prefundedaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // PrefundedAccount is a developer's prefunded account at Bridge. It covers the
 // spec schema PrefundedAccount.

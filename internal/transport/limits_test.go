@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestSend_Headers(t *testing.T) {

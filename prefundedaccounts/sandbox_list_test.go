@@ -3,8 +3,8 @@ package prefundedaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
 )
 
 func TestSandboxList(t *testing.T) {

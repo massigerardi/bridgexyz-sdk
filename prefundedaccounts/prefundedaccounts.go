@@ -2,7 +2,7 @@
 // API. Integrators reach it through bridge.Client.PrefundedAccounts.
 package prefundedaccounts
 
-import "github.com/massigerardi/bridge-sdk/internal/transport"
+import "github.com/massigerardi/bridgexyz-sdk/internal/transport"
 
 // Service covers the Prefunded Accounts group of the Bridge API.
 type Service struct{ client *transport.Client }

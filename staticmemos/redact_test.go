@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/staticmemos"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/staticmemos"
 )
 
 // instructionSentinels are the values of sentinelInstructions' string fields.

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/staticmemos"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/staticmemos"
 )
 
 // sandboxExternalAddress is the EVM address the destination update moves to.

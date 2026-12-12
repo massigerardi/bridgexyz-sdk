@@ -1,6 +1,6 @@
 package virtualaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Event is one entry of a virtual account's activity history: a deposit, a
 // payment to the destination, a refund or an account change. It covers the

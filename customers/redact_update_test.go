@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // updateSentinels are the values no formatted update params output may

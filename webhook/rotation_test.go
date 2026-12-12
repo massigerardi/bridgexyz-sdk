@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // rotationParse parses pemText with ParsePublicKey and fails the test on error.

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // SetString sets key to value in query. An empty value adds nothing.

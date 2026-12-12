@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // messageRequired is the validation message for a missing value. No

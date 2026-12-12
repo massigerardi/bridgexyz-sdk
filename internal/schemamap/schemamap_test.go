@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 // vendoredSpecSHA256 is the pinned hash of spec/bridge-openapi.json.

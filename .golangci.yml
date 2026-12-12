@@ -58,4 +58,4 @@ formatters:
   enable: [gofmt, goimports]
   settings:
     goimports:
-      local-prefixes: [github.com/massigerardi/bridge-sdk]
+      local-prefixes: [github.com/massigerardi/bridgexyz-sdk]

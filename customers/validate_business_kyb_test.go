@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Messages the SDK writes for a refused KYB number. None quotes the value.

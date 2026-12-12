@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // enumCase holds the typed operations the enum tests run on one enum type.

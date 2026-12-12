@@ -3,7 +3,7 @@ package externalaccounts
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
 )
 
 // segmentVerify is the path segment of the verify action.

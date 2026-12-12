@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/associatedpersons"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/associatedpersons"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // personSentinels are the personal and raw-byte values no formatted output of

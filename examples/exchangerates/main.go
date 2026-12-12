@@ -19,9 +19,9 @@ import (
 	"os"
 	"time"
 
-	bridge "github.com/massigerardi/bridge-sdk"
-	"github.com/massigerardi/bridge-sdk/internal/dotenv"
-	"github.com/massigerardi/bridge-sdk/shared"
+	bridge "github.com/massigerardi/bridgexyz-sdk"
+	"github.com/massigerardi/bridgexyz-sdk/internal/dotenv"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func main() {

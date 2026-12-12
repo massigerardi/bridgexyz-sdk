@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Source is the fiat side of a virtual account: the currency its deposits

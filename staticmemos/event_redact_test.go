@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/staticmemos"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/staticmemos"
 )
 
 // eventSourceSentinels are the values of sentinelEventSource's string

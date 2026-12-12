@@ -17,8 +17,8 @@ import (
 	"io/fs"
 	"os"
 
-	bridge "github.com/massigerardi/bridge-sdk"
-	"github.com/massigerardi/bridge-sdk/internal/dotenv"
+	bridge "github.com/massigerardi/bridgexyz-sdk"
+	"github.com/massigerardi/bridgexyz-sdk/internal/dotenv"
 )
 
 func main() {

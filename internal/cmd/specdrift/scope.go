@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/internal/schemamap"
+	"github.com/massigerardi/bridgexyz-sdk/internal/schemamap"
 )
 
 // operationKeys are the keys of an OpenAPI path item that hold operations.

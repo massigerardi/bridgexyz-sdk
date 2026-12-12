@@ -92,7 +92,7 @@ None yet.
 - [Phase 5]: Research needed on the real list shapes for drains, prefunded history and liquidation address balances, and on the terminal sets. A dry run after a real create with the same key is unprobed.
 - [Phase 6]: The `POST /webhooks/{id}/send` idempotency-key behaviour must be probed in the sandbox.
 - [All]: The live key prefix is unverified. The guard only tells `sk-test` from everything else (accepted risk AR-6 in 01-SECURITY.md).
-- [Release]: Module path `github.com/massigerardi/bridge-sdk` does not match the GitHub repo `massigerardi/bridgexyz-sdk`; decide before the first tag.
+- [Release]: Module path renamed from `github.com/massigerardi/bridge-sdk` to `github.com/massigerardi/bridgexyz-sdk` to match the GitHub repo (2026-12-12); resolved before the first tag.
 - [Phase 1 follow-ups, non-blocking]: `withoutQuery` recursion depth cap (R4); dotenv gate-flag check case-sensitive on Windows (U1); `TestClient_WithFlagReturnsClient` loads `.env.test` in-process (U6); vendored spec has drifted (specdrift exits 1); CD-21 provenance needs a correcting row; plan 01-09 revive wording; `01-VALIDATION.md` still draft with three filters that match no tests; `development` branch behind `main`.
 
 - [Phase 2 follow-ups, non-blocking]: review WR-01 strict envelope decode (real delivery decodes, UAT 20), WR-02 nil `*Verifier` panics, WR-03 `WithTolerance` has no upper cap; doc notes from UAT 18 (DecodeObject value-type T, Handler logging/rate-limit guidance, rename `handlerCallbackErr`); `02-VALIDATION.md` still draft (nyquist audit not run).

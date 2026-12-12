@@ -1,6 +1,6 @@
 package liquidationaddresses
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Drain is one payout of a liquidation address: the deposit Bridge received
 // and where it sent the funds. It covers the spec schema Drain except

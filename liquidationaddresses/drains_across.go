@@ -4,7 +4,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathDrainsAcrossCustomers is the path of the drain list across every

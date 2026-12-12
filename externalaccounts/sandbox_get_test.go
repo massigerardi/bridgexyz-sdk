@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 // sandboxIBAN is the full IBAN the sandbox IBAN creates send.

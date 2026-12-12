@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // historyPagePerCursor maps each starting_after value to the page that

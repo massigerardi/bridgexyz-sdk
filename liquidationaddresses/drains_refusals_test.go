@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // drainRefusalTime is a non-zero time for the time filter refusal cases.

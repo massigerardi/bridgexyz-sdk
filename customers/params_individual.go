@@ -1,6 +1,6 @@
 package customers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // CreateIndividualParams is the body of an individual customer create.
 //

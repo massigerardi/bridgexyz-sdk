@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/transfers"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
 )
 
 // sentinels are the PII values the sentinel parts carry.

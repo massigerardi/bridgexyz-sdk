@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
 )
 
 // validateCase changes valid params with mutate and expects Validate to

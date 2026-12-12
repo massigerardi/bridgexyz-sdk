@@ -2,7 +2,7 @@
 // Integrators reach it through bridge.Client.VirtualAccounts.
 package virtualaccounts
 
-import "github.com/massigerardi/bridge-sdk/internal/transport"
+import "github.com/massigerardi/bridgexyz-sdk/internal/transport"
 
 const (
 	// pathCustomers is the base path of every customer-scoped virtual

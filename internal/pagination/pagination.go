@@ -5,7 +5,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // All returns an iterator over every item of a cursor list, fetched one page

@@ -3,7 +3,7 @@ package customers
 import (
 	"encoding/json"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Customer is a Bridge customer, individual or business.

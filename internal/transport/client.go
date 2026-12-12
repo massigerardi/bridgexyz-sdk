@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 const (

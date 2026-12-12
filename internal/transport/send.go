@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // maxResponseBytes caps every response body at 10 MiB (CD-16).

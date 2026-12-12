@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // GBParams creates a UK bank account reached over Faster Payments. It covers
 // the spec schema CreateExternalAccountFPSInput; the SDK sends account_type

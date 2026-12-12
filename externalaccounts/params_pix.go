@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // PixKeyParams creates a Brazilian Pix account from a Pix key. It covers the
 // spec schema CreateExternalAccountPixKeyInput; the SDK sends account_type

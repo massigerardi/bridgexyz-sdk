@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // drainDestinationSentinels are the fields of sentinelDrainDestination.

@@ -1,6 +1,6 @@
 package prefundedaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Event is one entry of a prefunded account's funding history: a funding or
 // a refunded transfer. It covers the spec schema PrefundedAccountHistory.

@@ -2,7 +2,7 @@
 // reach it through bridge.Client.Transfers.
 package transfers
 
-import "github.com/massigerardi/bridge-sdk/internal/transport"
+import "github.com/massigerardi/bridgexyz-sdk/internal/transport"
 
 // pathTransfers is the collection path of transfers.
 const pathTransfers = "/transfers"

@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // PathSegment returns value escaped with url.PathEscape for use as one path

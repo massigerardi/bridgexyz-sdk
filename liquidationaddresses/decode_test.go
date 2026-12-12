@@ -7,8 +7,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // fixtureFields holds the fixture fields TestDecodeFixtures compares, read

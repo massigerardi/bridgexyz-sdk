@@ -3,8 +3,8 @@ package virtualaccounts
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 const (

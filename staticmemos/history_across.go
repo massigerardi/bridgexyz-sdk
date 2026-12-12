@@ -4,7 +4,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathStaticMemoHistory is the activity history of every customer's static

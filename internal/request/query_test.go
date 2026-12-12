@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestSetString(t *testing.T) {

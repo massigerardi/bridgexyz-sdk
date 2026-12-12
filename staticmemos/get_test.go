@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
 )
 
 const (

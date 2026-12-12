@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // keyEscaped replaces every newline in pemText with a literal \n, the form an

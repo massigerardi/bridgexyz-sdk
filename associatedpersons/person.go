@@ -1,6 +1,6 @@
 package associatedpersons
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // AssociatedPerson is an owner, controller or signer of a business customer,
 // as Bridge returns it. It covers the spec schema AssociatedPersonResponse.

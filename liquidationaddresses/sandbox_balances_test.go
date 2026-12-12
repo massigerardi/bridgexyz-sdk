@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // TestSandboxGetBalances pins the refusal the sandbox answered on 2026-12-07:

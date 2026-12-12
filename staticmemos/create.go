@@ -6,8 +6,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // maximumDeveloperFeePercent is the exclusive upper bound of

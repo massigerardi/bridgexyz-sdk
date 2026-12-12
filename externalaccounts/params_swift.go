@@ -3,7 +3,7 @@ package externalaccounts
 import (
 	"unicode/utf8"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // messageLegalIdentifierLength is the validation message for a legal

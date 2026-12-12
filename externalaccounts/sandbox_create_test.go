@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // sandboxOwner is the owner name every sandbox create sends.

@@ -5,8 +5,8 @@ package customers
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/transport"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Service covers the Customers group of the Bridge API.

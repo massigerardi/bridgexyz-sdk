@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // errNoObject is returned by DecodeObject when an event carries no object.

@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // historyPageFromFixture returns the page ListHistory decodes from fixture.

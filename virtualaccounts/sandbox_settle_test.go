@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
 )
 
 const (

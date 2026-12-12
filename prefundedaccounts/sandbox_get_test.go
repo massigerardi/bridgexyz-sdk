@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // probePrefundedAccountID is a well-formed prefunded account id that does not

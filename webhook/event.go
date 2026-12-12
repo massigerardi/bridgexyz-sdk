@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // ErrInvalidEvent is returned by ConstructEvent when a verified body is not a

@@ -3,8 +3,8 @@ package staticmemos_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/staticmemos"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/staticmemos"
 )
 
 // paramsWith returns addressParams changed by change.

@@ -1,6 +1,6 @@
 package transfers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Source is where a transfer takes its funds from: a Bridge wallet, an
 // external account, a crypto address or a fiat rail. It covers the writable

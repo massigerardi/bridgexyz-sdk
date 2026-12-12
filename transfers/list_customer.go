@@ -4,9 +4,9 @@ import (
 	"context"
 	"iter"
 
-	"github.com/massigerardi/bridge-sdk/internal/pagination"
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/pagination"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 const (

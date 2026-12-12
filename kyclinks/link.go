@@ -1,6 +1,6 @@
 package kyclinks
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // KYCLink is a hosted KYC link and the customer it onboards. It covers the
 // spec schema IndividualKycLinkResponse.

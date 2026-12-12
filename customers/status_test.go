@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
 )
 
 func TestStatusIsTerminal(t *testing.T) {

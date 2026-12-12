@@ -1,6 +1,6 @@
 package staticmemos
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // StaticMemo is a Bridge static memo: bank deposit instructions with a memo
 // that identifies the customer, and the crypto destination Bridge sends the

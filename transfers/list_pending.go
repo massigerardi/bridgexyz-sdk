@@ -4,7 +4,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathTransfersPending is the path of the list of transfers with pending

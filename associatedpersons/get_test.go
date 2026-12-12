@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/associatedpersons"
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/associatedpersons"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
 )
 
 const (

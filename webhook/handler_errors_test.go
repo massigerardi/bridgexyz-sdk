@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // handlerErrorsRecord is one call to the error handler.

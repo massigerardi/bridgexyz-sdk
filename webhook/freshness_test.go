@@ -10,7 +10,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // freshnessVerifier returns a Verifier over key, built with opts, whose clock

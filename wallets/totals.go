@@ -7,7 +7,7 @@ import (
 	"io"
 	"log/slog"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathTotalBalances is the developer-wide total balances route.

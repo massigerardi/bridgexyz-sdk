@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // IBANParams creates an account identified by its IBAN, used for SEPA. It
 // covers the spec schema CreateExternalAccountIbanInput; the SDK sends

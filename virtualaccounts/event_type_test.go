@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/virtualaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/virtualaccounts"
 )
 
 func TestEventTypeSpecValues(t *testing.T) {

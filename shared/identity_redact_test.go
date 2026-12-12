@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // identitySentinels are the field values no formatted output may contain.

@@ -3,7 +3,7 @@ package webhooks
 import (
 	"encoding/json"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Event is a webhook event Bridge has created for the developer. It covers

@@ -3,7 +3,7 @@ package transfers_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/transfers"
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
 )
 
 func TestTransferStateIsKnown(t *testing.T) {

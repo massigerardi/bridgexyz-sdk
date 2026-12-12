@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/webhook"
-	"github.com/massigerardi/bridge-sdk/webhooks"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhooks"
 )
 
 func TestSandboxCreate(t *testing.T) {

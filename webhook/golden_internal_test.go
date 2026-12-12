@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 // goldenProvenance is the exact provenance note of testdata/webhook/golden.json.

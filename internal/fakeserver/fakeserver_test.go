@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/fakeserver"
-	"github.com/massigerardi/bridge-sdk/internal/transport"
+	"github.com/massigerardi/bridgexyz-sdk/internal/fakeserver"
+	"github.com/massigerardi/bridgexyz-sdk/internal/transport"
 )
 
 // reportCapture is a testing.TB whose Errorf collects reports instead of

@@ -25,7 +25,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // generatedKey is the process-wide test key and its public half as SPKI PEM.

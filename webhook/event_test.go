@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
 )
 
 // eventVectorT is the t of the openssl vector, in Unix milliseconds.

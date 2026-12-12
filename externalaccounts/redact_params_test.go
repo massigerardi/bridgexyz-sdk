@@ -3,7 +3,7 @@ package externalaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
 )
 
 // Nested inputs filled with sentinels, shared by TestRedactParams and

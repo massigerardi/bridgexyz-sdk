@@ -3,8 +3,8 @@ package wallets_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/wallets"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/wallets"
 )
 
 // sandboxService skips the test unless sandbox reads and writes are enabled,

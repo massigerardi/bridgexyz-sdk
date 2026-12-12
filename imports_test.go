@@ -11,11 +11,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 // modulePath is the import path of the module root.
-const modulePath = "github.com/massigerardi/bridge-sdk"
+const modulePath = "github.com/massigerardi/bridgexyz-sdk"
 
 // servicePackages are the 12 packages that mirror Bridge's docs groups.
 var servicePackages = []string{

@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/prefundedaccounts"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/prefundedaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // historyCall calls ListHistory or AllHistory with prefundedAccountID and

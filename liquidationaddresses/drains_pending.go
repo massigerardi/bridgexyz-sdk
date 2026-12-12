@@ -5,7 +5,7 @@ import (
 	"iter"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathPendingDrains is the path of the list of drains with pending trades.

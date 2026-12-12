@@ -3,8 +3,8 @@ package transfers_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
-	"github.com/massigerardi/bridge-sdk/transfers"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
 )
 
 // sandboxService skips the test unless sandbox reads and writes are enabled,

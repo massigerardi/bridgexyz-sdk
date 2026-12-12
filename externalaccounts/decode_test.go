@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
 )
 
 // setDetails returns, in field order, the names of account's detail pointers

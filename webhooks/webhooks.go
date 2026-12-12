@@ -3,7 +3,7 @@
 // Integrators reach it through bridge.Client.Webhooks.
 package webhooks
 
-import "github.com/massigerardi/bridge-sdk/internal/transport"
+import "github.com/massigerardi/bridgexyz-sdk/internal/transport"
 
 // Service covers the Webhooks group of the Bridge API.
 type Service struct{ client *transport.Client }

@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
-	"github.com/massigerardi/bridge-sdk/webhook"
-	"github.com/massigerardi/bridge-sdk/webhook/webhooktest"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/webhook"
+	"github.com/massigerardi/bridgexyz-sdk/webhook/webhooktest"
 )
 
 // openSSLVector is testdata/webhook/openssl_vector.json: a header OpenSSL 3

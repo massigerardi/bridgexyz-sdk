@@ -2,7 +2,7 @@
 // reach it through bridge.Client.Wallets.
 package wallets
 
-import "github.com/massigerardi/bridge-sdk/internal/transport"
+import "github.com/massigerardi/bridgexyz-sdk/internal/transport"
 
 const (
 	// pathCustomers is the base path of every customer-scoped wallet route.

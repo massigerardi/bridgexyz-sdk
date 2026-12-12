@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/liquidationaddresses"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/liquidationaddresses"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // drainListRefusal is one set of params a drain list refuses with a

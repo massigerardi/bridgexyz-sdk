@@ -25,7 +25,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 // APIKey is the sandbox API key the fake server expects in every Api-Key

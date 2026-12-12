@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestPathSegment(t *testing.T) {

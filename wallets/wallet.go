@@ -1,6 +1,6 @@
 package wallets
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Wallet is a Bridge custodial wallet. It covers the spec schemas
 // CreateBridgeWalletResponse, BridgeWalletWithBalances and BridgeWallet, the

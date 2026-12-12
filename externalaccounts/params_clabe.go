@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // CLABEParams creates a Mexican CLABE account reached over SPEI. It covers the
 // spec schema CreateExternalAccountClabeInput; the SDK sends account_type

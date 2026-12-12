@@ -1,6 +1,6 @@
 package externalaccounts
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // USParams creates a US bank account reached over ACH or wire. It covers the
 // spec schema CreateExternalAccountUsInput; the SDK sends account_type "us"

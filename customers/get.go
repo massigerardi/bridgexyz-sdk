@@ -3,7 +3,7 @@ package customers
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
 )
 
 // Get returns the customer customerID with its status, endorsements and

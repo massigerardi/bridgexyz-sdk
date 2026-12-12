@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // Validation messages of the business KYB fields only. None echoes the value.

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/pagination"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/pagination"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // twoPages is a list of a full page of 2 and a last page of 1.

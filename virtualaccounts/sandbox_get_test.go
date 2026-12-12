@@ -3,7 +3,7 @@ package virtualaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestSandboxGet(t *testing.T) {

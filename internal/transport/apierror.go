@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // maxRetryAfter caps APIError.RetryAfter.

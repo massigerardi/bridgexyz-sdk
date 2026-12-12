@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/associatedpersons"
-	"github.com/massigerardi/bridge-sdk/internal/sandboxtest"
+	"github.com/massigerardi/bridgexyz-sdk/associatedpersons"
+	"github.com/massigerardi/bridgexyz-sdk/internal/sandboxtest"
 )
 
 func TestSandboxList(t *testing.T) {

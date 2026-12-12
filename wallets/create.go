@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // CreateParams is the body of Create. It covers the spec schema

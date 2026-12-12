@@ -1,6 +1,6 @@
 package transfers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Transfer is a Bridge transfer: funds moving from a source to a destination
 // on behalf of a customer. It covers the spec schema TransferResponse.

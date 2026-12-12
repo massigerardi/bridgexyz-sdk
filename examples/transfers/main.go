@@ -17,10 +17,10 @@ import (
 	"io/fs"
 	"os"
 
-	bridge "github.com/massigerardi/bridge-sdk"
-	"github.com/massigerardi/bridge-sdk/internal/dotenv"
-	"github.com/massigerardi/bridge-sdk/shared"
-	"github.com/massigerardi/bridge-sdk/transfers"
+	bridge "github.com/massigerardi/bridgexyz-sdk"
+	"github.com/massigerardi/bridgexyz-sdk/internal/dotenv"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/transfers"
 )
 
 func main() {

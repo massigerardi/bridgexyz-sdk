@@ -10,7 +10,7 @@ are binding: the job that implements a helper uses the name given here.
 
 ## What this is
 
-The Bridge Go SDK: module `github.com/massigerardi/bridge-sdk`, package
+The Bridge Go SDK: module `github.com/massigerardi/bridgexyz-sdk`, package
 `bridge`, an open-source client library for the Bridge API (bridge.xyz). Its
 core value is that every call works against the real sandbox
 `https://api.sandbox.bridge.xyz/v0`: auth, idempotency, paths and request and
@@ -213,7 +213,7 @@ Spec drift check, manual only and never run in CI (D-13):
   abbreviations except Go initialisms.
 - No commented-out code. Handle every error explicitly.
 - Imports grouped stdlib, external, internal (goimports local prefix
-  `github.com/massigerardi/bridge-sdk`).
+  `github.com/massigerardi/bridgexyz-sdk`).
 - Godoc on every exported identifier, exported struct fields and interface
   methods included (embedded fields are exempt). Enforced by
   `TestExportedIdentifiersHaveGodoc` in `godoc_test.go`.

@@ -3,7 +3,7 @@ package kyclinks
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
 )
 
 // Get reads the KYC link kycLinkID with its KYC and ToS statuses. It sends a

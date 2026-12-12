@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/internal/testkit"
+	"github.com/massigerardi/bridgexyz-sdk/internal/testkit"
 )
 
 const redactAPIKey = "sk-test-redact-SENTINEL"

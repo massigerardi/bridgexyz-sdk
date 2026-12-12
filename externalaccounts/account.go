@@ -3,7 +3,7 @@ package externalaccounts
 import (
 	"encoding/json"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // ExternalAccount is a customer's bank account outside Bridge. It covers the

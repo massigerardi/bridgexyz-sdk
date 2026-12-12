@@ -6,9 +6,9 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/massigerardi/bridge-sdk/internal/pagination"
-	"github.com/massigerardi/bridge-sdk/internal/request"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/internal/pagination"
+	"github.com/massigerardi/bridgexyz-sdk/internal/request"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // pathVirtualAccountHistory is the activity history of every customer's

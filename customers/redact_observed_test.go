@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/customers"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/customers"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // observedSentinels are the values of the fields CUS-02 added that no

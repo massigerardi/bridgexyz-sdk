@@ -1,6 +1,6 @@
 package customers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // BusinessAssociatedPerson is an owner, controller or signer sent inside a
 // business create (CreateBusinessParams.AssociatedPersons). It covers every

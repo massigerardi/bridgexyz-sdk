@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // keylessPostPaths lists the POST routes that never carry an idempotency key

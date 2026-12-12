@@ -3,7 +3,7 @@ package webhooks
 import (
 	"context"
 
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 // List returns the developer's webhook endpoints. It sends one GET with no

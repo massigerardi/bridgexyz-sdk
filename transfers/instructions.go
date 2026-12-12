@@ -1,6 +1,6 @@
 package transfers
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // DepositInstructions says where a customer sends the funds that start a
 // transfer. It is one union of the two variants of the spec schema

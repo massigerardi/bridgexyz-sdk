@@ -3,8 +3,8 @@ package externalaccounts_test
 import (
 	"testing"
 
-	"github.com/massigerardi/bridge-sdk/externalaccounts"
-	"github.com/massigerardi/bridge-sdk/shared"
+	"github.com/massigerardi/bridgexyz-sdk/externalaccounts"
+	"github.com/massigerardi/bridgexyz-sdk/shared"
 )
 
 func TestRedactAccountWithDetails(t *testing.T) {

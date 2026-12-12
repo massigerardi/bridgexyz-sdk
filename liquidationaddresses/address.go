@@ -1,6 +1,6 @@
 package liquidationaddresses
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // LiquidationAddress is a Bridge liquidation address: a crypto deposit
 // address whose deposits Bridge pays out to a fixed destination. It covers

@@ -1,6 +1,6 @@
 package staticmemos
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // Event is one entry of a static memo's activity history: a deposit, a
 // payment to the destination, a refund or a memo change. It covers the spec

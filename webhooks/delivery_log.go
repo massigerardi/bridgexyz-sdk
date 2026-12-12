@@ -1,6 +1,6 @@
 package webhooks
 
-import "github.com/massigerardi/bridge-sdk/shared"
+import "github.com/massigerardi/bridgexyz-sdk/shared"
 
 // DeliveryLog is one delivery of an event to a webhook endpoint. It covers
 // the spec schema WebhookEventDeliveryLog.
