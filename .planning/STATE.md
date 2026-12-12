@@ -3,15 +3,15 @@ gsd_state_version: "1.0"
 milestone: v0.1.0
 current_phase: 07
 current_phase_name: Release
-status: tag_pending
-stopped_at: All 7 phases' requirements merged; v0.1.0 tag not cut
+status: complete
+stopped_at: v0.1.0 tagged on 675c343 and pushed; milestone complete
 last_updated: "2026-12-12T10:46:51.000Z"
 last_activity: 2026-12-12
-last_activity_desc: REL-07 merged, module renamed to bridgexyz-sdk
-state_head: 3189f1034c6f53fd6a64b8cdd70b2e7fbdf548fc
+last_activity_desc: v0.1.0 tagged and pushed
+state_head: c511a9caae5fc838e5a0c019c5a9ac610f2229af
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 85
   completed_plans: 85
 ---
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-12)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 7 — Release (all requirements merged; the `v0.1.0` tag is not cut yet)
+**Current focus:** Milestone v0.1.0 complete — Phase 7 (Release) done, `v0.1.0` tagged and pushed
 
 ## Current Position
 
-Phase: 07 (Release) — all 7 requirements merged, tag pending
+Phase: 07 (Release) — complete, `v0.1.0` tagged
 Plan: None (Phases 5 to 7 were built through the factory without GSD plans)
-Status: Waiting for the pre-tag checklist and the `v0.1.0` tag, a human step
-Last activity: 2026-12-12 — REL-07 merged, module renamed to `bridgexyz-sdk`
+Status: Milestone complete; nothing queued
+Last activity: 2026-12-12 — `v0.1.0` tagged on 675c343 and pushed
 
-Progress: [█████████░] 86%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -85,7 +85,7 @@ Recent decisions affecting current work:
 - [Phase 4]: GSD planned 28 plans but the phase was built through the factory, one job per requirement. Only 04-01 has a SUMMARY.md: no retroactive SUMMARYs were written for 04-02..04-28, unlike Phases 1 to 3. All 25 requirements merged 2026-12-05 to 2026-12-06.
 - [Phase 5]: Built through the factory straight from the requirements, with no GSD plans. All 27 requirements merged 2026-12-06 to 2026-12-07.
 - [Phase 6]: Built through the factory as jobs 107 to 113 (WHM-01..07), merged 2026-12-11 to 2026-12-12. `POST /webhooks/{id}/send` needs an idempotency key (sandbox probe, CD-104), so the transport is unchanged.
-- [Phase 7]: Jobs 114 to 120 (REL-01..07), merged 2026-12-12. The `v0.1.0` tag is deliberately left to a human after the pre-tag checklist in the REL-07 spec, so Phase 7 is not marked complete.
+- [Phase 7]: Jobs 114 to 120 (REL-01..07), merged 2026-12-12. The annotated `v0.1.0` tag was cut on 675c343 (the commit CI passed on) and pushed with `main` on 2026-12-12, after the REL-07 pre-tag checklist. Phase 7 is complete.
 
 ### Pending Todos
 
@@ -96,7 +96,7 @@ None yet.
 - [Phases 4 and 6]: The research items listed here earlier (history cursor fields, `simulate_deposit` shapes, cursor/time-filter exclusion, the `/send` idempotency-key probe) were settled by the factory jobs and recorded in `docs/CONTRACT-DECISIONS.md` (for example CD-104).
 - [Phase 5]: A dry run after a real create with the same key is still unprobed (CD-76 records only the reverse order, a real create that reuses a dry-run key).
 - [All]: The live key prefix is unverified. The guard only tells `sk-test` from everything else (accepted risk AR-6 in 01-SECURITY.md).
-- [Release]: Before tagging: confirm CI is green on the tagged commit (`origin/main` was last pushed at the end of Phase 5), run `git ls-files testdata/webhook/test_key.pem` and expect no output, and fix or accept the flaky redaction tests `TestRedactVirtualAccount` and `TestRedactUpdateParams`.
+- [Release]: Pre-tag checklist done 2026-12-12: CI green on the tagged commit, `git ls-files testdata/webhook/test_key.pem` printed nothing, and the flaky redaction tests were fixed (job 121).
 - [Release]: Module path renamed from `github.com/massigerardi/bridge-sdk` to `github.com/massigerardi/bridgexyz-sdk` to match the GitHub repo (2026-12-12); resolved before the first tag.
 - [Phase 1 follow-ups, non-blocking]: `withoutQuery` recursion depth cap (R4); dotenv gate-flag check case-sensitive on Windows (U1); `TestClient_WithFlagReturnsClient` loads `.env.test` in-process (U6); vendored spec has drifted (specdrift exits 1); CD-21 provenance needs a correcting row; plan 01-09 revive wording; `01-VALIDATION.md` still draft with three filters that match no tests; `development` branch behind `main`.
 
@@ -120,5 +120,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-12T10:46:51.000Z
-Stopped at: All 7 phases' requirements merged; the `v0.1.0` tag is not cut
+Stopped at: `v0.1.0` tagged on 675c343 and pushed; milestone complete
 Resume file: None

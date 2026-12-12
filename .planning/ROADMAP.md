@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Accounts** - External accounts (including keyless `verify`), custodial wallets and virtual accounts, with sandbox deposits (completed 2026-12-06)
 - [x] **Phase 5: Money Movement** - Transfers with dry run, liquidation addresses and drains, static memos and prefunded accounts (completed 2026-12-07)
 - [x] **Phase 6: Webhook Management** - Endpoint management, events, logs, redelivery and global events, feeding each endpoint's public key to the verifier (completed 2026-12-12)
-- [ ] **Phase 7: Release** - CI, examples, README coverage table, godoc pass, Blinx parity map, fixture leak scan and the `v0.1.0` tag (all 7 requirements merged 2026-12-12; the tag is not cut yet)
+- [x] **Phase 7: Release** - CI, examples, README coverage table, godoc pass, Blinx parity map, fixture leak scan and the `v0.1.0` tag (completed 2026-12-12; `v0.1.0` tagged on 675c343 and pushed)
 
 ## Dependencies
 
@@ -301,7 +301,7 @@ Plans:
   5. The allowlist-based leak scan runs in CI and finds no real customer data, keys or unredacted ids under `testdata/`. Only then is the annotated `v0.1.0` tag cut locally; pushing stays a human step.
 **Factory queue**: `{REL-01, REL-02, REL-03, REL-04, REL-05} → REL-06 → REL-07` (tag last).
 **Research**: Not needed. STACK.md specifies CI and tooling, and the sibling SDK's release process applies.
-**Plans**: None. Built through the factory straight from the requirements as jobs 114 to 120, with no GSD phase plans. The `v0.1.0` tag is a human step after the pre-tag checklist in the REL-07 spec
+**Plans**: None. Built through the factory straight from the requirements as jobs 114 to 120, with no GSD phase plans. The annotated `v0.1.0` tag was cut by a human on 675c343 after the pre-tag checklist in the REL-07 spec
 
 ## Progress
 
@@ -316,4 +316,4 @@ Phase 1 starts alone. Once FND-04 and FND-05 merge, Phase 2 runs alongside the r
 | 4. Accounts | 28/28 | Complete | 2026-12-06 |
 | 5. Money Movement | 27/27 requirements | Complete | 2026-12-07 |
 | 6. Webhook Management | 7/7 requirements | Complete | 2026-12-12 |
-| 7. Release | 7/7 requirements | Tag pending | - |
+| 7. Release | 7/7 requirements | Complete | 2026-12-12 |
