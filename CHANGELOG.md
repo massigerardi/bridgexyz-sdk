@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 
 - Module `github.com/massigerardi/bridgexyz-sdk` on Go 1.26 with `shopspring/decimal` v1.6.0 as its only runtime dependency, golangci-lint config and CI on Go 1.26 and 1.27 (FND-01).
