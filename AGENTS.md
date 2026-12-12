@@ -32,6 +32,7 @@ examples run as documented). `reviewer-ui` passes when nothing visual applies.
   spec-versus-sandbox disagreements and the SDK behaviour chosen for each, with
   stable `CD-n` ids
 - Contributor guide: `CONTRIBUTING.md`, with the sandbox test bootstrap
+- Coverage table: `README.md`, one row per `docs/SCHEMA-MAP.md` operation
 
 ## Setup
 
@@ -338,6 +339,9 @@ client, err := transport.New(fakeserver.APIKey, true, server.HTTPClient())
   `yes (YYYY-MM-DD, REQ-ID)`.
 - `docs/SCHEMA-MAP.md` is the drift-scope source: a job updates its row when a
   method name changes.
+- A job that adds or renames an endpoint method, or changes whether its
+  sandbox test observes a 2xx, updates that endpoint's row in the `README.md`
+  coverage table.
 - Each requirement's job appends exactly one `CHANGELOG.md` line at the end of
   `## [Unreleased]` / `### Added`, ending with the requirement id in
   parentheses, for example `(FND-02)`.
