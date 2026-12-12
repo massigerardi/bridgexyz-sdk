@@ -124,3 +124,4 @@ All notable changes to this project are documented in this file. The format is b
 - `README.md` with installation, a quickstart, the idempotency and sandbox guidance, and a coverage table listing every `docs/SCHEMA-MAP.md` endpoint with its SDK method and whether a 2xx was observed in sandbox (REL-03).
 - Every exported identifier, struct fields included, has godoc, enforced by `TestExportedIdentifiersHaveGodoc`; godoc phrases sandbox observations as "observed in sandbox on <date>", and the `webhook.DecodeObject` category table names the real event types `wallets.Event`, `virtualaccounts.Event` and `staticmemos.Event` (REL-04).
 - `docs/BLINX-PARITY.md` maps each of the 41 Blinx facade methods to its Go SDK method, with the semantic differences a port needs to know (REL-06).
+- The fixture leak scan also catches PEM private keys and fails on stale allowances, so every allowlist entry justifies a current finding (REL-07).

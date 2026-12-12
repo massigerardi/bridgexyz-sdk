@@ -104,16 +104,21 @@ In the commands below, `$BLINX` is the root of a Blinx checkout.
 ## Leak scan (D-11)
 
 `TestFixtureLeakScan` in `fixtures_leak_test.go` runs in `go test ./...` and
-walks this folder, skipping only this README. It fails on emails (except the
-`example.invalid` and `example.com` domains), `sk-` or `sk_` tokens, UUIDs,
-`0x` wallet addresses, JSON strings of 6 to 17 digits and, under `sandbox/`
+walks this folder, skipping only this README and the gitignored private
+signing key `webhook/test_key.pem` (a test fails if `.gitignore` stops listing
+it). It fails on emails (except the `example.invalid` and `example.com`
+domains), `sk-` or `sk_` tokens, PEM private keys (any
+`-----BEGIN ... PRIVATE KEY-----` line), UUIDs, `0x` wallet addresses, JSON
+strings of 6 to 17 digits and, under `sandbox/`
 and `errors/`, unscrubbed Bridge-style ids, personal names in name fields
 (`first_name`, `full_name`, `business_legal_name` and the like, and the
 account owner, holder, beneficiary, sender, originator and recipient name
 fields such as `account_owner_name` and `bank_beneficiary_name`) and
 capitalized words inside a `message` after a lowercase letter, comma,
 semicolon or colon. An exception needs an entry in the test's
-`leakAllowances` list with a non-empty reason.
+`leakAllowances` list with a non-empty reason. The allowlist is exact: an
+allowance that matches no finding is stale and fails the test, so remove it
+when its fixture is rescrubbed, renamed or deleted.
 
 ## Provenance
 
