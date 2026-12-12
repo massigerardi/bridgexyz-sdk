@@ -211,7 +211,9 @@ Spec drift check, manual only and never run in CI (D-13):
 - No commented-out code. Handle every error explicitly.
 - Imports grouped stdlib, external, internal (goimports local prefix
   `github.com/massigerardi/bridge-sdk`).
-- Godoc on every exported identifier.
+- Godoc on every exported identifier, exported struct fields and interface
+  methods included (embedded fields are exempt). Enforced by
+  `TestExportedIdentifiersHaveGodoc` in `godoc_test.go`.
 - Use `new(expr)` instead of pointer helpers such as `String()` or `Ptr()`.
 - Compare decimals with `Equal`, never `==` or `reflect.DeepEqual`.
 - Error messages start with `bridge:` and never echo API keys, request or
