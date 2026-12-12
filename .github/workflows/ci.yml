@@ -1,5 +1,5 @@
 name: CI
-on: { push: { branches: [main] }, pull_request: {} }
+on: { push: {}, pull_request: {} }
 permissions: { contents: read }
 jobs:
   test:
@@ -12,14 +12,20 @@ jobs:
       - uses: actions/setup-go@v7
         with: { go-version: '${{ matrix.go }}', check-latest: true }
       - run: go mod tidy -diff
+      - run: go build ./...
       - run: go vet ./...                      # includes stdversion: catches 1.27-only APIs
       - run: go test -race -shuffle=on -count=1 -coverprofile=cover.out ./...
+      - if: hashFiles('examples/**/*.go') != ''   # examples/ lands with REL-02
+        run: go build ./examples/...
       - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
   lint:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { go: ['1.26.x', '1.27.x'] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.x' }
+        with: { go-version: '${{ matrix.go }}' }
       - uses: golangci/golangci-lint-action@v9
         with: { version: v2.15 }
