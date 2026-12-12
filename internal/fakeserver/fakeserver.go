@@ -46,20 +46,29 @@ const (
 // empty body. Header is copied onto the response (for example X-Request-Id or
 // Retry-After). ExpectEmptyBody reports any request body sent to the route.
 type Route struct {
-	Status          int
-	Fixture         string
-	Header          http.Header
+	// Status is the response status code.
+	Status int
+	// Fixture is the response body file, relative to testdata/.
+	Fixture string
+	// Header holds the response headers.
+	Header http.Header
+	// ExpectEmptyBody makes the server report a non-empty request body.
 	ExpectEmptyBody bool
 }
 
 // Request is one request as the fake server received it. Path is the escaped
 // path without the /v0 prefix and RawQuery the query without "?".
 type Request struct {
-	Method   string
-	Path     string
+	// Method is the HTTP method.
+	Method string
+	// Path is the escaped path without the /v0 prefix.
+	Path string
+	// RawQuery is the query without "?".
 	RawQuery string
-	Header   http.Header
-	Body     []byte
+	// Header holds the request headers.
+	Header http.Header
+	// Body is the request body.
+	Body []byte
 }
 
 // Server is an http.Handler that checks every request against the fake

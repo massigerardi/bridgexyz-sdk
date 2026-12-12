@@ -20,9 +20,12 @@ const maxResponseBytes = 10 << 20
 // Request describes one API call. Path is already escaped, starts with "/"
 // and carries neither the /v0 prefix nor a query.
 type Request struct {
+	// Method is the HTTP method.
 	Method string
-	Path   string
-	Query  url.Values
+	// Path is the escaped request path.
+	Path string
+	// Query holds the query parameters.
+	Query url.Values
 	// Body is encoded as the JSON request body. Nil means no body.
 	Body any
 	// IdempotencyKey is sent as the Idempotency-Key header. Only a POST
