@@ -31,6 +31,9 @@ examples run as documented). `reviewer-ui` passes when nothing visual applies.
 - Contract decisions: `docs/CONTRACT-DECISIONS.md`, the log of
   spec-versus-sandbox disagreements and the SDK behaviour chosen for each, with
   stable `CD-n` ids
+- Blinx parity: `docs/BLINX-PARITY.md`, mapping each Blinx facade method to
+  its Go SDK method with the semantic differences. Update it when a Go method
+  that a facade row names is renamed
 - Contributor guide: `CONTRIBUTING.md`, with the sandbox test bootstrap
 - Coverage table: `README.md`, one row per `docs/SCHEMA-MAP.md` operation
 
