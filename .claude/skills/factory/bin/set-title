@@ -1,0 +1,83 @@
+#!/bin/bash
+# Set the terminal title of the Claude session that runs the factory.
+#   set-title <job-id> <stage>   title becomes "<base> · <job-id> · <stage>"
+#   set-title --reset            title goes back to "<base>"
+# <base> is the session's current name up to the first " · ".
+# Outside iTerm2 the title is "<job-id> · <stage>"; the original title is pushed
+# on the xterm title stack on the first call and popped back by --reset.
+# Best effort: it never fails, so a title problem never stops a job.
+
+separator=" · "
+
+find_tty() {
+  local pid=$$ tty
+  while [ "${pid:-1}" -gt 1 ]; do
+    tty=$(ps -o tty= -p "$pid" | tr -d ' ')
+    if [ -n "$tty" ] && [ "$tty" != "??" ]; then
+      echo "/dev/$tty"
+      return
+    fi
+    pid=$(ps -o ppid= -p "$pid" | tr -d ' ')
+  done
+}
+
+set_iterm_name() {
+  osascript - "$1" "$2" "$separator" <<'EOF' 2>/dev/null
+on run argv
+  set ttyPath to item 1 of argv
+  set suffix to item 2 of argv
+  set separator to item 3 of argv
+  tell application "iTerm2"
+    repeat with w in windows
+      repeat with t in tabs of w
+        repeat with s in sessions of t
+          if tty of s is ttyPath then
+            tell s to set baseName to (variable named "session.autoName")
+            set AppleScript's text item delimiters to separator
+            set baseName to text item 1 of baseName
+            set AppleScript's text item delimiters to ""
+            set name of s to baseName & suffix
+            return "ok"
+          end if
+        end repeat
+      end repeat
+    end repeat
+  end tell
+end run
+EOF
+}
+
+set_escape_title() {
+  local saved_marker="${TMPDIR:-/tmp}/factory-title-saved${1//\//_}"
+  if [ -z "$2" ]; then
+    printf '\033]0;\007' > "$1"
+    if [ -e "$saved_marker" ]; then
+      printf '\033[23;0t' > "$1"
+      rm -f "$saved_marker"
+    fi
+    return
+  fi
+  if [ ! -e "$saved_marker" ]; then
+    printf '\033[22;0t' > "$1"
+    touch "$saved_marker"
+  fi
+  printf '\033]0;%s\007' "${2#"$separator"}" > "$1"
+}
+
+if [ "$1" = "--reset" ]; then
+  suffix=""
+elif [ $# -eq 2 ]; then
+  suffix="$separator$1$separator$2"
+else
+  echo "usage: set-title <job-id> <stage> | set-title --reset" >&2
+  exit 0
+fi
+
+tty=$(find_tty)
+[ -n "$tty" ] && [ -w "$tty" ] || exit 0
+
+if [ "$TERM_PROGRAM" = "iTerm.app" ] && [ "$(set_iterm_name "$tty" "$suffix")" = "ok" ]; then
+  exit 0
+fi
+set_escape_title "$tty" "$suffix"
+exit 0

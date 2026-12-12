@@ -1,0 +1,23 @@
+#!/bin/bash
+# Copy the main checkout's root .env.test and .env.sandbox into a job's
+# worktree, so tests that need them can run there. No other env file is copied.
+#   copy-env <repo> <worktree>
+# A file the worktree already has is never overwritten. Prints each file it
+# copies.
+
+set -euo pipefail
+
+if [ $# -ne 2 ] || [ ! -d "$1" ] || [ ! -d "$2" ]; then
+  echo "usage: copy-env <repo> <worktree>" >&2
+  exit 1
+fi
+
+repo=$1
+worktree=$2
+
+for file_name in .env.test .env.sandbox; do
+  [ -f "$repo/$file_name" ] || continue
+  [ -e "$worktree/$file_name" ] && continue
+  cp -p "$repo/$file_name" "$worktree/$file_name"
+  echo "copied $file_name"
+done

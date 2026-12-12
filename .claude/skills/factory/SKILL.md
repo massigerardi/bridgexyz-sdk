@@ -112,6 +112,16 @@ state that never lands in a commit.
   (`AUTH-03: ...`), otherwise `null`.
 - Rewrite the whole file on every change. `worktree` is always an absolute path.
 
+### Terminal title
+
+Each time you write `job.json` with a new `stage` or `round`, also run
+`<skill>/bin/set-title <job-id> "<label>"`, where `<skill>` is this skill's base
+directory. `<label>` is the stage, followed by ` r<round>` once `round` is 1 or
+more: `spec`, `build`, `review r1`, `build r1`, `approve r1`, `needs-human r2`.
+When the job reaches `merged`, run `<skill>/bin/set-title --reset` instead. The
+title becomes `<session name> · <job-id> · <label>`. The script never fails, so
+never retry it or report on it.
+
 ### Prompts
 
 Every agent prompt starts with the job's absolute paths:
@@ -140,6 +150,10 @@ gets `5102 + 10n`, appended as ` Port: <port>.`
    ```bash
    git worktree add -b factory/<job-id> <worktree> main
    ```
+   Then copy the env files the tests need, which git doesn't check out:
+   `<skill>/bin/copy-env <repo> <worktree>`. It copies `<repo>`'s root
+   `.env.test` and `.env.sandbox`, when they exist and the worktree lacks them,
+   and nothing else. If it fails, stop and tell the user.
    Then, in the worktree, run the setup AGENTS.md gives for a fresh checkout
    (installing dependencies, for example). If any of it fails, stop and tell
    the user.
@@ -276,7 +290,8 @@ The job must be in `needs-human`.
 
 1. Write the note, verbatim, to `factory/jobs/<job-id>/rework-<k>.md`, where `k`
    is the next unused number.
-2. Set `stage: "build"`.
+2. Set `stage: "build"`. Run `<skill>/bin/copy-env <repo> <worktree>` again, so
+   env files added to `<repo>` since the job started reach the worktree.
 3. Spawn a fresh `builder` named `builder-<job-id>` with the prompt
    `<paths> Rework: read rework-<k>.md and address it, then update build.md for round N+1. Port: <port>.`
    (`N` is the job's last round.) A rework run gets a fresh `MAX_RESUMES`.
