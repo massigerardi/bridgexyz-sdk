@@ -294,4 +294,4 @@ both the page method and its `All` iterator.
 
 ## License
 
-MIT. See [`LICENSE.md`](LICENSE.md).
+MIT. See [`LICENSE`](LICENSE).
