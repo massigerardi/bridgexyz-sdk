@@ -10,4 +10,7 @@ const (
 	segmentEvents = "events"
 	// segmentLogs is the delivery logs segment of /webhooks/{webhookID}/logs.
 	segmentLogs = "logs"
+	// segmentSend is the event redelivery segment of
+	// /webhooks/{webhookID}/send.
+	segmentSend = "send"
 )
