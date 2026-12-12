@@ -179,7 +179,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **REL-02**: Developer can run one example per service under `examples/<group>/` against the sandbox using `.env.test`.
 - [ ] **REL-03**: Developer can read a README with installation, a quickstart, the idempotency and sandbox guidance, and a coverage table listing every endpoint with its SDK method and sandbox-verified status.
 - [ ] **REL-04**: Every exported identifier has godoc. Sandbox observations are phrased as "observed in sandbox on <date>", never as guarantees about live behaviour.
-- [ ] **REL-05**: The repo has `CHANGELOG.md` (Keep a Changelog), `CONTRIBUTING.md` (with how to bootstrap sandbox tests), `LICENSE` and a version constant used in the `User-Agent`.
+- [x] **REL-05**: The repo has `CHANGELOG.md` (Keep a Changelog), `CONTRIBUTING.md` (with how to bootstrap sandbox tests), `LICENSE` and a version constant used in the `User-Agent`.
 - [ ] **REL-06**: Maintainer can read `docs/BLINX-PARITY.md`, which maps every Blinx facade method (41 methods, 40 endpoints) to its Go SDK method, with any semantic differences noted, so the TypeScript-to-Go port needs no SDK changes.
 - [ ] **REL-07**: Before the first public push, a leak scan confirms that no fixture under `testdata/` carries real customer data, keys or unredacted ids. The scan is allowlist-based and runs in CI. Then the v0.1.0 annotated tag is cut.
 
@@ -353,7 +353,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REL-02 | Phase 7 | Pending |
 | REL-03 | Phase 7 | Pending |
 | REL-04 | Phase 7 | Pending |
-| REL-05 | Phase 7 | Pending |
+| REL-05 | Phase 7 | Complete |
 | REL-06 | Phase 7 | Pending |
 | REL-07 | Phase 7 | Pending |
 
