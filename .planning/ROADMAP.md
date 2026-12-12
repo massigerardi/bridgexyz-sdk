@@ -15,10 +15,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundations** - Contract files, the transport choke point with every safety rule, shared types, test harnesses and a pre-wired client; the gate is a real sandbox exchange-rate GET (completed 2026-12-02)
 - [x] **Phase 2: Inbound Webhooks** - Signature verification with the Go double hash, staleness check, typed events, a verifying handler and signing test helpers (completed 2026-12-04)
 - [x] **Phase 3: Onboarding** - Customers, associated persons and KYC links, plus the sandbox KYC approval every later sandbox test builds on (completed 2026-12-05)
-- [ ] **Phase 4: Accounts** - External accounts (including keyless `verify`), custodial wallets and virtual accounts, with sandbox deposits
-- [ ] **Phase 5: Money Movement** - Transfers with dry run, liquidation addresses and drains, static memos and prefunded accounts
-- [ ] **Phase 6: Webhook Management** - Endpoint management, events, logs, redelivery and global events, feeding each endpoint's public key to the verifier
-- [ ] **Phase 7: Release** - CI, examples, README coverage table, godoc pass, Blinx parity map, fixture leak scan and the `v0.1.0` tag
+- [x] **Phase 4: Accounts** - External accounts (including keyless `verify`), custodial wallets and virtual accounts, with sandbox deposits (completed 2026-12-06)
+- [x] **Phase 5: Money Movement** - Transfers with dry run, liquidation addresses and drains, static memos and prefunded accounts (completed 2026-12-07)
+- [x] **Phase 6: Webhook Management** - Endpoint management, events, logs, redelivery and global events, feeding each endpoint's public key to the verifier (completed 2026-12-12)
+- [ ] **Phase 7: Release** - CI, examples, README coverage table, godoc pass, Blinx parity map, fixture leak scan and the `v0.1.0` tag (all 7 requirements merged 2026-12-12; the tag is not cut yet)
 
 ## Dependencies
 
@@ -214,50 +214,50 @@ Plans:
   5. Every endpoint passes its opt-in sandbox test with a customer from `sandboxtest.ApprovedCustomer(t)`, and every spec-versus-sandbox disagreement found (such as the `simulate_deposit` response shapes) is recorded in `docs/CONTRACT-DECISIONS.md`.
 **Factory queue**: `{FND-21, FND-22} → EXT-01 → {EXT-02, EXT-03, EXT-04, EXT-05, EXT-06}`; `EXT-02 → EXT-07`; `{FND-22, FND-23} → WAL-01 → WAL-06 → {WAL-02, WAL-03, WAL-04, WAL-05}`; `{FND-21, FND-22, FND-23} → VAC-01 → {VAC-02, VAC-03, VAC-04, VAC-05, VAC-08, VAC-09}`; `{VAC-08, VAC-09} → VAC-06 → VAC-07`. The three services run in parallel. WAL-06 precedes the other wallet reads so they run on a funded wallet; VAC-09 owns `virtualaccounts.EventType`, so VAC-06 waits for it. Queue with `factory/bin/gsd backlog 4 --force --after EXT-01=FND-21,FND-22 --after EXT-02=EXT-01 --after EXT-03=EXT-01 --after EXT-04=EXT-01 --after EXT-05=EXT-01 --after EXT-06=EXT-01 --after EXT-07=EXT-02 --after WAL-01=FND-22,FND-23 --after WAL-06=WAL-01 --after WAL-02=WAL-06 --after WAL-03=WAL-06 --after WAL-04=WAL-06 --after WAL-05=WAL-06 --after VAC-01=FND-21,FND-22,FND-23 --after VAC-02=VAC-01 --after VAC-03=VAC-01 --after VAC-04=VAC-01 --after VAC-05=VAC-01 --after VAC-08=VAC-01 --after VAC-09=VAC-01 --after VAC-06=VAC-08,VAC-09 --after VAC-07=VAC-06` (`--force` because plan 04-01 ran through GSD first).
 **Research**: Done (04-RESEARCH.md). Blinx captures settle the wallet history cursor (event id, combinable with the time window), the `simulate_deposit` shapes (CD-2, CD-3) and the cursor/time exclusion (all-customer virtual account history only); VAC-06's limit-1 sandbox page proves the per-account history cursor. `ApprovedCustomer` gains an address first (FND-21).
-**Plans:** 28 plans in 7 waves (04-01 runs on main through GSD; 04-02..04-28 run as one factory job per requirement, and the EXT-01 job carries 04-05 and 04-06, the VAC-01 job carries 04-19 and 04-20)
+**Plans:** 28/28 plans complete in 7 waves (04-01 runs on main through GSD; 04-02..04-28 run as one factory job per requirement, and the EXT-01 job carries 04-05 and 04-06, the VAC-01 job carries 04-19 and 04-20). Only 04-01 has a SUMMARY.md: 04-02..04-28 were merged through factory jobs and no retroactive SUMMARYs were written, unlike Phases 1 to 3
 
 Plans:
 **Wave 1**
-- [ ] 04-01-PLAN.md — Register FND-21..FND-23, reword WAL-06, VAC-07 and VAC-09, Phase 4 roadmap queue and AGENTS.md names (`.planning/`, AGENTS.md; run before `/factory from-gsd 4`)
+- [x] 04-01-PLAN.md — Register FND-21..FND-23, reword WAL-06, VAC-07 and VAC-09, Phase 4 roadmap queue and AGENTS.md names (`.planning/`, AGENTS.md; run before `/factory from-gsd 4`)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 04-02-PLAN.md — `sandboxtest.ApprovedCustomer` gains a residential address, CD-46 (FND-21)
-- [ ] 04-03-PLAN.md — Scrub keeps account enums and `_percent` keys; leak-scan name patterns and allowances (FND-22)
-- [ ] 04-04-PLAN.md — `ChainMonad`, `PaymentRailRTP`, `PaymentRailPrefunded`, `shared.Receipt` and `shared.DeveloperRejection`, CD-47 (FND-23)
+- [x] 04-02-PLAN.md — `sandboxtest.ApprovedCustomer` gains a residential address, CD-46 (FND-21)
+- [x] 04-03-PLAN.md — Scrub keeps account enums and `_percent` keys; leak-scan name patterns and allowances (FND-22)
+- [x] 04-04-PLAN.md — `ChainMonad`, `PaymentRailRTP`, `PaymentRailPrefunded`, `shared.Receipt` and `shared.DeveloperRejection`, CD-47 (FND-23)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 04-05-PLAN.md — `externalaccounts` package: sealed `CreateParams`, `us`/`iban`/`swift` create, `ExternalAccount`, redaction, CD-48 (EXT-01a)
-- [ ] 04-13-PLAN.md — `wallets` package: create on a chain, `Wallet` with balances, CD-56 (WAL-01)
-- [ ] 04-19-PLAN.md — `virtualaccounts` package: create, deposit instruction union with USD decoding, `FeeConfig`, redaction (VAC-01a)
+- [x] 04-05-PLAN.md — `externalaccounts` package: sealed `CreateParams`, `us`/`iban`/`swift` create, `ExternalAccount`, redaction, CD-48 (EXT-01a)
+- [x] 04-13-PLAN.md — `wallets` package: create on a chain, `Wallet` with balances, CD-56 (WAL-01)
+- [x] 04-19-PLAN.md — `virtualaccounts` package: create, deposit instruction union with USD decoding, `FeeConfig`, redaction (VAC-01a)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 04-06-PLAN.md — `clabe`, Pix key and BR code, `gb`, `bre_b` and `co_bank_transfer` create, sandbox per type, CD-49 (EXT-01b)
-- [ ] 04-14-PLAN.md — `Wallets.SimulateDeposit` and `sandboxtest.FundedWallet(t)`, CD-57 (WAL-06)
-- [ ] 04-20-PLAN.md — Deposit instruction variants decoded from fixtures, CD-61; sandbox virtual account helpers, USD create and replay, best-effort currencies, CD-62, CD-63 (VAC-01b)
+- [x] 04-06-PLAN.md — `clabe`, Pix key and BR code, `gb`, `bre_b` and `co_bank_transfer` create, sandbox per type, CD-49 (EXT-01b)
+- [x] 04-14-PLAN.md — `Wallets.SimulateDeposit` and `sandboxtest.FundedWallet(t)`, CD-57 (WAL-06)
+- [x] 04-20-PLAN.md — Deposit instruction variants decoded from fixtures, CD-61; sandbox virtual account helpers, USD create and replay, best-effort currencies, CD-62, CD-63 (VAC-01b)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 04-07-PLAN.md — `ExternalAccounts.Get` with per-type detail structs, CD-50 (EXT-02)
-- [ ] 04-08-PLAN.md — External account lists and `All` iterators, CD-51 (EXT-03)
-- [ ] 04-09-PLAN.md — `ExternalAccounts.Update` partial params, CD-52 (EXT-04)
-- [ ] 04-10-PLAN.md — `ExternalAccounts.Delete`, CD-53 (EXT-05)
-- [ ] 04-11-PLAN.md — External account deactivate and reactivate, CD-54 (EXT-06)
-- [ ] 04-15-PLAN.md — `Wallets.Get` and `GetByID` (WAL-02)
-- [ ] 04-16-PLAN.md — Wallet lists and `All` iterators, CD-58 (WAL-03)
-- [ ] 04-17-PLAN.md — `Wallets.GetTotalBalances`, CD-59 (WAL-04)
-- [ ] 04-18-PLAN.md — Wallet history with the `starting_time`/`ending_time` window, CD-60 (WAL-05)
-- [ ] 04-21-PLAN.md — `VirtualAccounts.Get` (VAC-02)
-- [ ] 04-22-PLAN.md — Virtual account lists by status and `All` iterators, CD-64 (VAC-03)
-- [ ] 04-23-PLAN.md — `VirtualAccounts.Update` partial params, shared fee validator, CD-65 (VAC-04)
-- [ ] 04-24-PLAN.md — Virtual account deactivate and reactivate, CD-66 (VAC-05)
-- [ ] 04-25-PLAN.md — `VirtualAccounts.SimulateDeposit`, live refusal, settle poll helper, CD-67 (VAC-08)
-- [ ] 04-26-PLAN.md — `virtualaccounts.EventType` (13 values) and status `IsKnown` (VAC-09)
+- [x] 04-07-PLAN.md — `ExternalAccounts.Get` with per-type detail structs, CD-50 (EXT-02)
+- [x] 04-08-PLAN.md — External account lists and `All` iterators, CD-51 (EXT-03)
+- [x] 04-09-PLAN.md — `ExternalAccounts.Update` partial params, CD-52 (EXT-04)
+- [x] 04-10-PLAN.md — `ExternalAccounts.Delete`, CD-53 (EXT-05)
+- [x] 04-11-PLAN.md — External account deactivate and reactivate, CD-54 (EXT-06)
+- [x] 04-15-PLAN.md — `Wallets.Get` and `GetByID` (WAL-02)
+- [x] 04-16-PLAN.md — Wallet lists and `All` iterators, CD-58 (WAL-03)
+- [x] 04-17-PLAN.md — `Wallets.GetTotalBalances`, CD-59 (WAL-04)
+- [x] 04-18-PLAN.md — Wallet history with the `starting_time`/`ending_time` window, CD-60 (WAL-05)
+- [x] 04-21-PLAN.md — `VirtualAccounts.Get` (VAC-02)
+- [x] 04-22-PLAN.md — Virtual account lists by status and `All` iterators, CD-64 (VAC-03)
+- [x] 04-23-PLAN.md — `VirtualAccounts.Update` partial params, shared fee validator, CD-65 (VAC-04)
+- [x] 04-24-PLAN.md — Virtual account deactivate and reactivate, CD-66 (VAC-05)
+- [x] 04-25-PLAN.md — `VirtualAccounts.SimulateDeposit`, live refusal, settle poll helper, CD-67 (VAC-08)
+- [x] 04-26-PLAN.md — `virtualaccounts.EventType` (13 values) and status `IsKnown` (VAC-09)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 04-12-PLAN.md — `ExternalAccounts.Verify`, keyless and bodiless, `AccountVerification`, CD-55 (EXT-07)
-- [ ] 04-27-PLAN.md — Virtual account history with deposit, tx hash and event type filters, `Event`, CD-68 (VAC-06)
+- [x] 04-12-PLAN.md — `ExternalAccounts.Verify`, keyless and bodiless, `AccountVerification`, CD-55 (EXT-07)
+- [x] 04-27-PLAN.md — Virtual account history with deposit, tx hash and event type filters, `Event`, CD-68 (VAC-06)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 04-28-PLAN.md — All-customer virtual account history with `updated_*_ms` filters, A5 window probe, CD-69 (VAC-07)
+- [x] 04-28-PLAN.md — All-customer virtual account history with `updated_*_ms` filters, A5 window probe, CD-69 (VAC-07)
 
 **Cross-cutting constraints:** <!-- gsd:generated -->
 - A blank or `/`-containing customer or virtual account id is refused with *shared.ValidationError and zero requests
@@ -274,7 +274,7 @@ Plans:
   5. Every endpoint passes its opt-in sandbox test, or the reason the sandbox cannot exercise it is recorded in `docs/CONTRACT-DECISIONS.md`, together with the terminal sets for transfer and drain states.
 **Factory queue**: `TRF-01 → {TRF-02, TRF-03, TRF-04, TRF-05, TRF-06, TRF-07, TRF-08, TRF-09, TRF-10}`; `LIQ-01 → {LIQ-02, LIQ-03, LIQ-04, LIQ-05, LIQ-06}`; `LIQ-06 → {LIQ-07, LIQ-08, LIQ-09}` (drain type); `MEM-01 → {MEM-02, MEM-03, MEM-04, MEM-05}`; `PFA-01 → {PFA-02, PFA-03}` (the list yields the ids the other sandbox tests need). The four services run in parallel.
 **Research**: Needed. Confirm the real list shapes for drains, prefunded account history and liquidation address balances; settle the transfer and drain terminal sets; note that a dry run after a real create with the same key is unprobed; check whether routes accept more than two decimals.
-**Plans**: TBD
+**Plans**: None. Built through the factory straight from the requirements, one job per requirement, with no GSD phase plans
 
 ### Phase 6: Webhook Management
 **Goal**: Developer can register and operate webhook endpoints from Go and hand each endpoint's public key straight to the inbound verifier.
@@ -287,7 +287,7 @@ Plans:
   4. The sandbox probe of whether `POST /webhooks/{id}/send` accepts an idempotency key is recorded in `docs/CONTRACT-DECISIONS.md`, and the transport's rule for that route matches the outcome (a key stays required until the probe says otherwise). Every endpoint passes its opt-in sandbox test.
 **Factory queue**: `WHM-01 → {WHM-02, WHM-03, WHM-04, WHM-05, WHM-06, WHM-07}`; `WHM-05 → {WHM-06, WHM-07}` (the event type, and the event id the `Send` probe redelivers).
 **Research**: Needed. Probe the `/send` idempotency-key behaviour. Endpoints are created disabled and an account holds at most five, so sandbox tests must delete what they create.
-**Plans**: TBD
+**Plans**: None. Built through the factory straight from the requirements as jobs 107 to 113, with no GSD phase plans
 
 ### Phase 7: Release
 **Goal**: The SDK ships as a locally tagged `v0.1.0` open-source release that a Go developer can install and learn from, that carries no leaked data, and that the Blinx port can adopt without SDK changes.
@@ -301,7 +301,7 @@ Plans:
   5. The allowlist-based leak scan runs in CI and finds no real customer data, keys or unredacted ids under `testdata/`. Only then is the annotated `v0.1.0` tag cut locally; pushing stays a human step.
 **Factory queue**: `{REL-01, REL-02, REL-03, REL-04, REL-05} → REL-06 → REL-07` (tag last).
 **Research**: Not needed. STACK.md specifies CI and tooling, and the sibling SDK's release process applies.
-**Plans**: TBD
+**Plans**: None. Built through the factory straight from the requirements as jobs 114 to 120, with no GSD phase plans. The `v0.1.0` tag is a human step after the pre-tag checklist in the REL-07 spec
 
 ## Progress
 
@@ -313,7 +313,7 @@ Phase 1 starts alone. Once FND-04 and FND-05 merge, Phase 2 runs alongside the r
 | 1. Foundations | 21/21 | Complete    | 2026-12-02 |
 | 2. Inbound Webhooks | 9/9 | Complete    | 2026-12-04 |
 | 3. Onboarding | 27/27 | Complete    | 2026-12-05 |
-| 4. Accounts | 0/TBD | Not started | - |
-| 5. Money Movement | 0/TBD | Not started | - |
-| 6. Webhook Management | 0/TBD | Not started | - |
-| 7. Release | 0/TBD | Not started | - |
+| 4. Accounts | 28/28 | Complete | 2026-12-06 |
+| 5. Money Movement | 27/27 requirements | Complete | 2026-12-07 |
+| 6. Webhook Management | 7/7 requirements | Complete | 2026-12-12 |
+| 7. Release | 7/7 requirements | Tag pending | - |

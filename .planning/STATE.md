@@ -1,43 +1,43 @@
 ---
 gsd_state_version: "1.0"
 milestone: v0.1.0
-current_phase: 04
-current_phase_name: Accounts
-status: executing
-stopped_at: Phase 4 context gathered
-last_updated: "2026-12-05T16:30:43.685Z"
-last_activity: 2026-12-05
-last_activity_desc: Phase 3 complete, transitioned to Phase 4
-state_head: ee165d0300f7a25f6c42382a29fb990f3918bf32
+current_phase: 07
+current_phase_name: Release
+status: tag_pending
+stopped_at: All 7 phases' requirements merged; v0.1.0 tag not cut
+last_updated: "2026-12-12T10:46:51.000Z"
+last_activity: 2026-12-12
+last_activity_desc: REL-07 merged, module renamed to bridgexyz-sdk
+state_head: 3189f1034c6f53fd6a64b8cdd70b2e7fbdf548fc
 progress:
   total_phases: 7
-  completed_phases: 3
+  completed_phases: 6
   total_plans: 85
-  completed_plans: 57
+  completed_plans: 85
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-05)
+See: .planning/PROJECT.md (updated 2026-12-12)
 
 **Core value:** Every SDK call works against the real Bridge sandbox (`https://api.sandbox.bridge.xyz/v0`): auth, idempotency, paths and request/response shapes match what Bridge actually accepts and returns.
-**Current focus:** Phase 4 — Accounts
+**Current focus:** Phase 7 — Release (all requirements merged; the `v0.1.0` tag is not cut yet)
 
 ## Current Position
 
-Phase: 04 (Accounts) — READY TO EXECUTE
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 3 complete, transitioned to Phase 4
+Phase: 07 (Release) — all 7 requirements merged, tag pending
+Plan: None (Phases 5 to 7 were built through the factory without GSD plans)
+Status: Waiting for the pre-tag checklist and the `v0.1.0` tag, a human step
+Last activity: 2026-12-12 — REL-07 merged, module renamed to `bridgexyz-sdk`
 
-Progress: [████░░░░░░] 43%
+Progress: [█████████░] 86%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 57
+- Total plans completed: 85
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -48,6 +48,7 @@ Progress: [████░░░░░░] 43%
 | 01 | 21 | - | - |
 | 02 | 9 | - | - |
 | 3 | 27 | - | - |
+| 4 | 28 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -81,6 +82,10 @@ Recent decisions affecting current work:
 - [Phase 03]: Phase 3 prerequisites FND-17..FND-20 queue ahead of CUS-08; CUS-01 split into CUS-01, CUS-10, CUS-11, CUS-12 (D-02)
 - [Phase 03]: docs/CONTRACT-DECISIONS.md and testdata/README.md are merge=union; jobs only append to union-merged files
 - [Phase 3]: Built through the factory (jobs 028-051) plus gap closure 03-27 (job 052) and security fix job 053 (`shared.Page[T].LogValue`, T-03-48); retroactive SUMMARYs as before. UAT 25 tests (24 pass, 1 resolved by 03-27), SECURITY 49/49 closed, VALIDATION nyquist-compliant, verification passed 32/32 (re-verified after job 053).
+- [Phase 4]: GSD planned 28 plans but the phase was built through the factory, one job per requirement. Only 04-01 has a SUMMARY.md: no retroactive SUMMARYs were written for 04-02..04-28, unlike Phases 1 to 3. All 25 requirements merged 2026-12-05 to 2026-12-06.
+- [Phase 5]: Built through the factory straight from the requirements, with no GSD plans. All 27 requirements merged 2026-12-06 to 2026-12-07.
+- [Phase 6]: Built through the factory as jobs 107 to 113 (WHM-01..07), merged 2026-12-11 to 2026-12-12. `POST /webhooks/{id}/send` needs an idempotency key (sandbox probe, CD-104), so the transport is unchanged.
+- [Phase 7]: Jobs 114 to 120 (REL-01..07), merged 2026-12-12. The `v0.1.0` tag is deliberately left to a human after the pre-tag checklist in the REL-07 spec, so Phase 7 is not marked complete.
 
 ### Pending Todos
 
@@ -88,10 +93,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 4]: Research needed on the history cursor fields, the `simulate_deposit` response shapes, and the cursor/time-filter exclusion beyond transfers and virtual account history.
-- [Phase 5]: Research needed on the real list shapes for drains, prefunded history and liquidation address balances, and on the terminal sets. A dry run after a real create with the same key is unprobed.
-- [Phase 6]: The `POST /webhooks/{id}/send` idempotency-key behaviour must be probed in the sandbox.
+- [Phases 4 and 6]: The research items listed here earlier (history cursor fields, `simulate_deposit` shapes, cursor/time-filter exclusion, the `/send` idempotency-key probe) were settled by the factory jobs and recorded in `docs/CONTRACT-DECISIONS.md` (for example CD-104).
+- [Phase 5]: A dry run after a real create with the same key is still unprobed (CD-76 records only the reverse order, a real create that reuses a dry-run key).
 - [All]: The live key prefix is unverified. The guard only tells `sk-test` from everything else (accepted risk AR-6 in 01-SECURITY.md).
+- [Release]: Before tagging: confirm CI is green on the tagged commit (`origin/main` was last pushed at the end of Phase 5), run `git ls-files testdata/webhook/test_key.pem` and expect no output, and fix or accept the flaky redaction tests `TestRedactVirtualAccount` and `TestRedactUpdateParams`.
 - [Release]: Module path renamed from `github.com/massigerardi/bridge-sdk` to `github.com/massigerardi/bridgexyz-sdk` to match the GitHub repo (2026-12-12); resolved before the first tag.
 - [Phase 1 follow-ups, non-blocking]: `withoutQuery` recursion depth cap (R4); dotenv gate-flag check case-sensitive on Windows (U1); `TestClient_WithFlagReturnsClient` loads `.env.test` in-process (U6); vendored spec has drifted (specdrift exits 1); CD-21 provenance needs a correcting row; plan 01-09 revive wording; `01-VALIDATION.md` still draft with three filters that match no tests; `development` branch behind `main`.
 
@@ -114,6 +119,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:10:37.426Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-accounts/04-CONTEXT.md
+Last session: 2026-12-12T10:46:51.000Z
+Stopped at: All 7 phases' requirements merged; the `v0.1.0` tag is not cut
+Resume file: None
