@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-12T13:27:12.573Z",
+  "timestamp": "2026-12-12T14:02:24.000Z",
   "phase": "07",
   "phase_name": "Release",
   "phase_dir": ".planning/phases/07-release",
@@ -9,29 +9,104 @@
   "total_tasks": null,
   "status": "paused",
   "completed_tasks": [
-    {"id": 1, "name": "REL-01..REL-07 merged through the factory (jobs 114 to 120)", "status": "done", "commit": "5622452"},
-    {"id": 2, "name": "Module renamed to github.com/massigerardi/bridgexyz-sdk", "status": "done", "commit": "723f126"},
-    {"id": 3, "name": "Flaky redaction tests fixed (job 121)", "status": "done", "commit": "5622452"},
-    {"id": 4, "name": "Annotated v0.1.0 tag cut on 675c343 and pushed with main", "status": "done", "commit": "675c343"},
-    {"id": 5, "name": "STATE.md and ROADMAP.md mark Phase 7 and the milestone complete", "status": "done", "commit": "1e9480c"}
+    {
+      "id": 1,
+      "name": "REL-01..REL-07 merged through the factory (jobs 114 to 120)",
+      "status": "done",
+      "commit": "5622452"
+    },
+    {
+      "id": 2,
+      "name": "Module renamed to github.com/massigerardi/bridgexyz-sdk",
+      "status": "done",
+      "commit": "723f126"
+    },
+    {
+      "id": 3,
+      "name": "Flaky redaction tests fixed (job 121)",
+      "status": "done",
+      "commit": "5622452"
+    },
+    {
+      "id": 4,
+      "name": "Annotated v0.1.0 tag cut on 675c343 and pushed with main",
+      "status": "done",
+      "commit": "675c343"
+    },
+    {
+      "id": 5,
+      "name": "STATE.md and ROADMAP.md mark Phase 7 and the milestone complete",
+      "status": "done",
+      "commit": "1e9480c"
+    },
+    {
+      "id": 6,
+      "name": "Pushed planning commits to origin/main and confirmed CI green",
+      "status": "done",
+      "commit": "acf19a2"
+    },
+    {
+      "id": 7,
+      "name": "Cut CHANGELOG [Unreleased] into 0.1.0 and pushed",
+      "status": "done",
+      "commit": "acf19a2"
+    },
+    {
+      "id": 8,
+      "name": "Confirmed v0.1.0 resolves through the Go proxy (go get in a scratch module)",
+      "status": "done",
+      "commit": "675c343"
+    }
   ],
   "remaining_tasks": [
-    {"id": 6, "name": "Push 1e9480c (planning docs only) to origin/main", "status": "not_started"},
-    {"id": 7, "name": "Check CI on c511a9c, the pushed head after the tag", "status": "not_started"},
-    {"id": 8, "name": "Optional: cut [Unreleased] in CHANGELOG.md into a 0.1.0 section and write GitHub release notes", "status": "not_started"},
-    {"id": 9, "name": "Optional: confirm go list -m github.com/massigerardi/bridgexyz-sdk@v0.1.0 resolves through the Go proxy", "status": "not_started"}
+    {
+      "id": 9,
+      "name": "Optional: create a GitHub release for v0.1.0 (user skipped it for now; notes must be rewritten from CHANGELOG.md and the README coverage table)",
+      "status": "not_started"
+    },
+    {
+      "id": 10,
+      "name": "Optional: start a v0.2.0 milestone with /gsd-new-milestone from the V2-01..V2-07 candidates in REQUIREMENTS.md",
+      "status": "not_started"
+    }
   ],
   "blockers": [],
   "async_jobs": [],
   "human_actions_pending": [
-    {"action": "git push origin main (1e9480c is local only)", "context": "Planning docs only; CI should be unaffected", "blocking": false},
-    {"action": "Decide whether to create a GitHub release for v0.1.0", "context": "The tag is pushed, but no release page or release notes exist", "blocking": false}
+    {
+      "action": "Decide whether to create a GitHub release for v0.1.0",
+      "context": "The tag is pushed and resolves through the Go proxy, but no release page exists",
+      "blocking": false
+    },
+    {
+      "action": "Decide whether and when to start the next milestone",
+      "context": "Project parked on purpose; suggestion is to wait for a real consumer such as the Blinx port",
+      "blocking": false
+    }
   ],
   "decisions": [
-    {"decision": "Tag v0.1.0 on 675c343, not on the later commits", "rationale": "675c343 is the commit CI passed on; c511a9c (comment fix) and 1e9480c (planning docs) came after and do not change the release", "phase": "07"},
-    {"decision": "The tag is annotated and was created locally, then pushed on the user's instruction", "rationale": "AGENTS.md: pushing and tagging are human steps", "phase": "07"}
+    {
+      "decision": "Tag v0.1.0 on 675c343, not on the later commits",
+      "rationale": "675c343 is the commit CI passed on; c511a9c (comment fix) and 1e9480c (planning docs) came after and do not change the release",
+      "phase": "07"
+    },
+    {
+      "decision": "The tag is annotated and was created locally, then pushed on the user's instruction",
+      "rationale": "AGENTS.md: pushing and tagging are human steps",
+      "phase": "07"
+    },
+    {
+      "decision": "Skip the GitHub release for now",
+      "rationale": "User decision 2026-12-12",
+      "phase": "07"
+    },
+    {
+      "decision": "Park the project after v0.1.0; no v0.2.0 milestone started",
+      "rationale": "User decision 2026-12-12; v2 candidates are unscoped and unused by Blinx today",
+      "phase": "07"
+    }
   ],
   "uncommitted_files": [],
-  "next_action": "Run git push origin main if the planning commit should reach origin, then decide on the CHANGELOG 0.1.0 cut and a GitHub release. There is no factory backlog left and no active phase.",
-  "context_notes": "Milestone v0.1.0 is complete. Phases 4 to 7 were built through the factory without retroactive GSD SUMMARYs (only 04-01 has one). GSD health is healthy. The local golangci-lint in /usr/local/bin is v1.51.2 and cannot read the repo's v2 config; use ~/go/bin/golangci-lint v2.15.0."
+  "next_action": "Run git status -sb to confirm a clean, synced tree, then ask whether to create the v0.1.0 GitHub release or start a v0.2.0 milestone. Otherwise do nothing.",
+  "context_notes": "Milestone v0.1.0 is complete and parked. main and origin/main are at acf19a2, CI green. Phases 4 to 7 were built through the factory without retroactive GSD SUMMARYs (only 04-01 has one). The local golangci-lint in /usr/local/bin is v1.51.2 and cannot read the repo's v2 config; use ~/go/bin/golangci-lint v2.15.0. AGENTS.md CHANGELOG rule: new jobs append under [Unreleased], which now sits above ## [0.1.0]."
 }
